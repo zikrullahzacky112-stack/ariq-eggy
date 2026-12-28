@@ -6,91 +6,92 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="theme-color" content="#110D0A" />
-  <title>The Wedding of Ariq Ghufran &amp; Eggy Fegri</title>
+  <title>Ariq Ghufran &amp; Eggy Fegri — Undangan Pernikahan</title>
+  <meta name="description" content="Undangan Pernikahan Ariq Ghufran &amp; Eggy Fegri — 27–28 Maret 2027, Banda Aceh." />
+  <meta name="theme-color" content="#1B1512" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
+    /* ============================================================
+       PALET 5 WARNA: CANDLELIT LUXURY BALLROOM
+       1. Champagne Gold / Warm Gold
+       2. Ivory / Off-White
+       3. Taupe / Greige
+       4. Mocha / Warm Brown
+       5. Espresso / Charcoal Black
+       ============================================================ */
     :root {
-      /* 1. Deep Obsidian-Espresso */
-      --obsidian: #110D0A;
-      --espresso-deep: #1B1510;
-      --espresso: #261D17;
+      /* 1. Champagne Gold / Warm Gold */
+      --gold-50: #FAF1DF;
+      --gold-100: #EBD3A3;
+      --gold-200: #D8B77A;
+      --gold-300: #B99455;
+      --gold-400: #96743B;
+      --gold-grad: linear-gradient(135deg, #F6E6C4 0%, #D8B77A 48%, #B48E4E 100%);
 
-      /* 2. Burnished Bronze & Toffee-Amber */
-      --bronze-deep: #3D2818;
-      --bronze-mid: #5E3E23;
-      --toffee: #8C6036;
-      --amber-bronze: #BC8B4F;
+      /* 2. Ivory / Off-White */
+      --ivory-pure: #FFFDF9;
+      --ivory: #FCF8F1;
+      --ivory-soft: #F3ECE0;
+      --ivory-edge: #E5D9C6;
 
-      /* 3. Radiant Champagne & Honey-Gold */
-      --gold-honey: #DFB977;
-      --champagne: #EED198;
-      --gold-bright: #FBE6B7;
-      --gold-cream: #FFF4D4;
+      /* 3. Taupe / Greige */
+      --taupe-light: #EAE2D6;
+      --taupe-soft: #D6C9B9;
+      --taupe: #B5A592;
+      --taupe-mid: #8F7F6D;
+      --taupe-dark: #695B4C;
 
-      /* 4. Pure Pearl Ivory & Alabaster Satin */
-      --pure-white: #FFFFFF;
-      --ivory: #FCF9F4;
-      --satin: #F5EEE3;
+      /* 4. Mocha / Warm Brown */
+      --mocha-light: #6B513D;
+      --mocha: #4F3A2B;
+      --mocha-mid: #3C2B20;
+      --mocha-deep: #2B1E16;
 
-      /* 5. Cool Dove Linen & Warm Pewter-Taupe */
-      --dove-light: #F5F2EC;
-      --dove-linen: #EDEAE5;
-      --dove-silk: #DFDAD2;
-      --pewter-soft: #ABA399;
-      --pewter: #6D6258;
+      /* 5. Espresso / Charcoal Black */
+      --espresso-soft: #241C17;
+      --espresso: #1B1512;
+      --espresso-deep: #120E0C;
+      --charcoal: #0C0908;
 
-      /* 6. Smoked Walnut & Antique Taupe */
-      --walnut-deep: #241C17;
-      --walnut: #2B221B;
-      --walnut-mid: #3F3228;
-      --antique-taupe: #554437;
-
-      /* Text Inks */
-      --ink-dark: #211913;
-      --ink-muted: #5E5349;
-      --ink-light: #FCF7EE;
-      --ink-cream: #EDE1CE;
-
-      /* Fonts */
-      --font-script: 'Great Vibes', cursive;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-      /* Elevation & Motion */
-      --shadow-card: 0 20px 46px rgba(17, 13, 10, 0.14);
-      --shadow-dark: 0 26px 64px rgba(8, 6, 4, 0.64);
-      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-card: 24px;
+      --radius-sm: 14px;
+      --shadow-lux: 0 18px 44px rgba(12, 9, 8, 0.34);
+      --shadow-soft: 0 12px 30px rgba(27, 21, 18, 0.14);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     html {
       scroll-behavior: smooth;
-      background: var(--obsidian);
-      color: var(--ink-dark);
-      font-family: var(--font-ui);
+      background-color: var(--charcoal);
+      overflow-x: hidden;
     }
 
     body {
-      margin: 0;
-      padding: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(107, 81, 61, 0.32), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(181, 165, 146, 0.16), transparent 48%),
+        linear-gradient(160deg, #0C0908 0%, #1B1512 52%, #120E0C 100%);
+      color: var(--ivory);
       min-height: 100vh;
       min-height: 100dvh;
-      background:
-        radial-gradient(ellipse at 14% 12%, rgba(188, 139, 79, 0.18), transparent 44%),
-        radial-gradient(ellipse at 86% 24%, rgba(94, 62, 35, 0.34), transparent 50%),
-        radial-gradient(ellipse at 18% 82%, rgba(140, 96, 54, 0.22), transparent 52%),
-        radial-gradient(ellipse at 84% 88%, rgba(223, 185, 119, 0.14), transparent 46%),
-        radial-gradient(circle at 50% 50%, var(--espresso-deep) 0%, var(--obsidian) 100%);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     body.gate-locked {
@@ -99,943 +100,938 @@
       height: 100dvh;
     }
 
-    @keyframes flickerGlow {
-      0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(0.95); }
-      50% { opacity: 1; transform: translateX(-50%) scale(1.07); }
-    }
-
-    @keyframes floatOrb {
-      0%, 100% { opacity: 0.54; transform: translateY(0) scale(0.95); }
-      50% { opacity: 0.94; transform: translateY(-10px) scale(1.07); }
-    }
-
-    @keyframes spinDisc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes audioPulseRing {
-      0% { transform: scale(1); opacity: 0.65; }
-      100% { transform: scale(1.42); opacity: 0; }
-    }
-
-    @keyframes gentleBounce {
-      0%, 100% { transform: translateY(0); opacity: 0.78; }
-      50% { transform: translateY(6px); opacity: 1; }
-    }
-
-    @keyframes digitGlow {
-      0%, 100% { text-shadow: 0 0 10px rgba(251, 230, 183, 0.22); }
-      50% { text-shadow: 0 0 22px rgba(223, 185, 119, 0.56); }
-    }
-
-    #particlesCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 4;
-    }
-
-    .reading-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      z-index: 120;
-      background: linear-gradient(90deg, var(--toffee), var(--gold-honey), var(--gold-bright), var(--gold-cream));
-      box-shadow: 0 0 12px rgba(251, 230, 183, 0.68);
-      transition: width 0.08s linear;
-    }
-
-    .invitation-shell {
+    /* ============================================================
+       LAYOUT SHELL (MOBILE-FIRST, CENTERED 480PX ON DESKTOP)
+       ============================================================ */
+    .app-shell {
       position: relative;
-      z-index: 10;
       width: 100%;
       max-width: 480px;
-      margin: 0 auto;
-      background: var(--ivory);
-      box-shadow: 0 0 92px rgba(0, 0, 0, 0.76);
       min-height: 100vh;
       min-height: 100dvh;
-      overflow-x: clip;
+      margin: 0 auto;
+      background: var(--espresso);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(216, 183, 122, 0.16);
+      overflow-x: hidden;
     }
 
-    @media (min-width: 520px) {
-      .invitation-shell {
-        border-left: 1px solid rgba(223, 185, 119, 0.34);
-        border-right: 1px solid rgba(223, 185, 119, 0.34);
-        box-shadow: 0 0 98px rgba(0, 0, 0, 0.8), 0 0 48px rgba(223, 185, 119, 0.12);
-      }
+    /* ============================================================
+       REUSABLE STACKED COUPLE LOCKUP (3 LINES)
+       ============================================================ */
+    .couple-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      gap: 0.08em;
     }
 
-    /* Ambient Candlelight Orbs */
-    .candle-orb {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      animation: floatOrb 5.4s ease-in-out infinite;
-      z-index: 1;
-    }
-    .candle-orb.amber {
-      background: radial-gradient(circle, rgba(251, 230, 183, 0.32) 0%, rgba(188, 139, 79, 0.16) 42%, transparent 72%);
-    }
-    .candle-orb.cream {
-      background: radial-gradient(circle, rgba(255, 244, 212, 0.28) 0%, rgba(223, 185, 119, 0.12) 44%, transparent 72%);
-      animation-duration: 6.4s;
-      animation-delay: -2.1s;
-    }
-    .candle-orb.pewter {
-      background: radial-gradient(circle, rgba(237, 234, 229, 0.2) 0%, rgba(171, 163, 153, 0.1) 46%, transparent 72%);
-      animation-duration: 4.8s;
-      animation-delay: -1.2s;
+    .couple-lockup .cname {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      line-height: 1.08;
+      white-space: nowrap;
+      font-size: clamp(1.95rem, 8.6vw, 2.7rem);
     }
 
-    .drapery-top-svg {
+    .couple-lockup .camp {
+      display: block;
+      font-family: var(--font-script);
+      font-weight: 400;
+      line-height: 0.92;
+      font-size: clamp(1.85rem, 7.6vw, 2.45rem);
+      color: var(--gold-200);
+      margin: 2px 0;
+    }
+
+    .couple-lockup.gold-text .cname {
+      background: linear-gradient(180deg, #FFF5E2 0%, #EBD3A3 48%, #C6A162 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .couple-lockup.compact .cname {
+      font-size: clamp(1.55rem, 6.2vw, 1.95rem);
+    }
+
+    .couple-lockup.compact .camp {
+      font-size: clamp(1.45rem, 5.4vw, 1.8rem);
+    }
+
+    .couple-lockup.hero-size .cname {
+      font-size: clamp(2.1rem, 9.2vw, 2.85rem);
+    }
+
+    .couple-lockup.hero-size .camp {
+      font-size: clamp(2rem, 8vw, 2.6rem);
+    }
+
+    /* ============================================================
+       DECORATIVE ELEMENTS: DRAPERY, CHANDELIER, BOKEH, DIVIDER
+       ============================================================ */
+    .drapery-layer {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: auto;
       pointer-events: none;
-      z-index: 2;
+      z-index: 1;
+      opacity: 0.94;
     }
 
-    .section-drape-divider {
-      position: relative;
-      display: block;
+    .drapery-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
       width: 100%;
-      height: 40px;
-      margin: 0;
-      z-index: 3;
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+      transform: scaleY(-1);
+      opacity: 0.55;
+    }
+
+    .chandelier-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      margin: 0 auto;
       pointer-events: none;
     }
 
-    /* ==================== COVER GATE (Obsidian-Espresso + Caramel-Bronze Drapery) ==================== */
-    .cover-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
+    .chandelier-glow {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      width: 190px;
+      height: 150px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(235, 211, 163, 0.34) 0%, rgba(216, 183, 122, 0.1) 46%, transparent 72%);
+      border-radius: 50%;
+      animation: candlePulse 4.6s ease-in-out infinite;
+    }
+
+    .chandelier-svg {
+      position: relative;
+      z-index: 1;
+      width: 122px;
+      height: auto;
+      filter: drop-shadow(0 8px 20px rgba(216, 183, 122, 0.32));
+    }
+
+    @keyframes candlePulse {
+      0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.96); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    .ornament-divider {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(22px + env(safe-area-inset-bottom, 0px));
-      background:
-        radial-gradient(ellipse at 50% 14%, rgba(188, 139, 79, 0.24) 0%, rgba(38, 29, 23, 0.92) 48%, var(--obsidian) 90%),
-        linear-gradient(180deg, var(--obsidian) 0%, #211811 100%);
-      transition: transform 0.95s var(--ease-editorial), opacity 0.85s ease, visibility 0.95s;
+      gap: 12px;
+      margin: 14px auto;
+      width: 100%;
+      max-width: 240px;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-200), transparent);
+    }
+
+    .ornament-divider span {
+      width: 7px;
+      height: 7px;
+      background: var(--gold-200);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(216, 183, 122, 0.65);
+    }
+
+    .ornament-divider.dark::before,
+    .ornament-divider.dark::after {
+      background: linear-gradient(90deg, transparent, var(--taupe-mid), transparent);
+    }
+
+    .ornament-divider.dark span {
+      background: var(--gold-300);
+      box-shadow: none;
+    }
+
+    /* Ambient Candlelight Bokeh Particles */
+    .bokeh-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 3;
       overflow: hidden;
     }
 
-    .cover-gate.is-opened {
-      transform: translateY(-104%);
+    .bokeh-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 241, 223, 0.85) 0%, rgba(216, 183, 122, 0.38) 45%, transparent 72%);
+      animation: floatBokeh linear infinite;
       opacity: 0;
+    }
+
+    @keyframes floatBokeh {
+      0% { transform: translateY(105vh) scale(0.7); opacity: 0; }
+      18% { opacity: 0.55; }
+      82% { opacity: 0.35; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+
+    /* ============================================================
+       BUTTONS (CHAMPAGNE GOLD SATIN & OUTLINE)
+       ============================================================ */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background 0.25s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-gold {
+      background: var(--gold-grad);
+      color: var(--charcoal);
+      box-shadow: 0 8px 22px rgba(216, 183, 122, 0.28), inset 0 1px 0 rgba(255, 253, 249, 0.55);
+    }
+
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -110%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 253, 249, 0.55), transparent);
+      transform: skewX(-22deg);
+      animation: satinSheen 4.4s ease-in-out infinite;
+    }
+
+    @keyframes satinSheen {
+      0%, 58% { left: -110%; }
+      100% { left: 165%; }
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(216, 183, 122, 0.36);
+    }
+
+    .btn-outline-gold {
+      background: rgba(27, 21, 18, 0.42);
+      color: var(--gold-100);
+      border: 1px solid rgba(216, 183, 122, 0.65);
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(216, 183, 122, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .btn-espresso {
+      background: linear-gradient(135deg, #2B211B 0%, #16110E 100%);
+      color: var(--ivory);
+      box-shadow: 0 8px 18px rgba(18, 14, 12, 0.24);
+    }
+
+    .btn-outline-espresso {
+      background: transparent;
+      color: var(--espresso);
+      border: 1px solid var(--taupe-mid);
+    }
+
+    .btn-outline-espresso:hover {
+      background: rgba(79, 58, 43, 0.08);
+    }
+
+    /* ============================================================
+       COVER GATE OVERLAY (UNIVERSAL — ESPRESSO & DRAPERY)
+       ============================================================ */
+    .cover-gate {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: calc(28px + env(safe-area-inset-top)) 26px calc(32px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse at 50% 24%, rgba(107, 81, 61, 0.5) 0%, transparent 56%),
+        radial-gradient(ellipse at 50% 82%, rgba(181, 165, 146, 0.16) 0%, transparent 50%),
+        linear-gradient(180deg, #0D0A08 0%, #1D1612 48%, #100C0A 100%);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out), visibility 0.9s;
+      overflow: hidden;
+    }
+
+    .cover-gate.is-open {
+      opacity: 0;
+      transform: translate(-50%, -6%);
       visibility: hidden;
       pointer-events: none;
     }
 
     .gate-frame {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      max-width: 406px;
-      min-height: min(650px, 90dvh);
-      padding: 24px 24px 36px;
-      border: 1.5px solid rgba(238, 209, 152, 0.64);
-      border-radius: 210px 210px 26px 26px;
-      background: linear-gradient(180deg, rgba(94, 62, 35, 0.5) 0%, rgba(38, 29, 23, 0.92) 52%, rgba(17, 13, 10, 0.98) 100%);
-      box-shadow:
-        var(--shadow-dark),
-        inset 0 0 0 6px rgba(17, 13, 10, 0.58),
-        inset 0 0 0 7px rgba(251, 230, 183, 0.24);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      color: var(--ink-light);
-      overflow: hidden;
-    }
-
-    .gate-chandelier-wrap {
-      position: relative;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      margin-top: -8px;
-      margin-bottom: 2px;
-      z-index: 3;
-    }
-
-    .chandelier-halo {
       position: absolute;
-      top: 8px;
-      left: 50%;
-      width: 176px;
-      height: 120px;
-      transform: translateX(-50%);
-      background: radial-gradient(ellipse, rgba(255, 244, 212, 0.42) 0%, rgba(223, 185, 119, 0.18) 44%, transparent 74%);
-      pointer-events: none;
-      animation: flickerGlow 4.2s ease-in-out infinite;
-    }
-
-    .corner-flourish {
-      position: absolute;
-      width: 78px;
-      height: 78px;
+      inset: 14px;
+      border: 1px solid rgba(216, 183, 122, 0.34);
+      border-radius: 26px;
       pointer-events: none;
       z-index: 2;
-      opacity: 0.84;
     }
-    .corner-flourish.bl { bottom: 6px; left: 6px; }
-    .corner-flourish.br { bottom: 6px; right: 6px; transform: scaleX(-1); }
 
-    .monogram-seal {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold-bright);
-      background: radial-gradient(circle at 30% 28%, rgba(223, 185, 119, 0.34), rgba(61, 40, 24, 0.94) 64%, rgba(17, 13, 10, 0.98));
-      box-shadow: 0 0 0 4px rgba(238, 209, 152, 0.18), 0 0 26px rgba(223, 185, 119, 0.24), 0 10px 24px rgba(0, 0, 0, 0.48);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-serif);
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--gold-cream);
-      margin: 0 auto 12px;
+    .gate-frame::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(216, 183, 122, 0.14);
+      border-radius: 20px;
+    }
+
+    .gate-content {
       position: relative;
-      z-index: 3;
-    }
-
-    .gate-eyebrow {
-      font-family: var(--font-serif);
-      font-size: 12.5px;
-      letter-spacing: 3.6px;
-      text-transform: uppercase;
-      color: var(--champagne);
-      margin: 4px 0 8px;
-      position: relative;
-      z-index: 3;
-    }
-
-    /* ==================== STACKED 3-LINE COUPLE LOCKUP ==================== */
-    .couple-lockup {
+      z-index: 4;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
       width: 100%;
-      gap: 2px;
-      position: relative;
-      z-index: 3;
-    }
-    .couple-lockup .name-line {
-      display: block;
-      white-space: nowrap;
-      font-family: var(--font-script);
-      font-weight: 400;
-      line-height: 1.08;
-    }
-    .couple-lockup .name-amp {
-      display: block;
-      font-family: var(--font-script);
-      color: var(--gold-bright);
-      line-height: 0.92;
     }
 
-    .gate-names {
-      margin: 4px 0 10px;
-      color: var(--gold-cream);
-      text-shadow: 0 4px 26px rgba(223, 185, 119, 0.34);
-    }
-    .gate-names.couple-lockup .name-line { font-size: clamp(2.2rem, 9.8vw, 3.1rem); }
-    .gate-names.couple-lockup .name-amp { font-size: clamp(1.85rem, 7.2vw, 2.4rem); margin: 2px 0; color: var(--champagne); }
-
-    .hero-names {
-      margin: 4px 0 16px;
-      color: var(--gold-cream);
-      text-shadow: 0 4px 28px rgba(223, 185, 119, 0.32);
-    }
-    .hero-names.couple-lockup .name-line { font-size: clamp(2.3rem, 10.2vw, 3.2rem); }
-    .hero-names.couple-lockup .name-amp { font-size: clamp(1.95rem, 7.8vw, 2.55rem); margin: 2px 0; color: var(--gold-honey); }
-
-    .qr-caption {
-      margin: 0 0 18px;
-      color: var(--gold-bright);
-    }
-    .qr-caption.couple-lockup .name-line {
-      font-family: var(--font-serif);
-      font-size: clamp(1.4rem, 5.2vw, 1.72rem);
-      font-weight: 600;
-      line-height: 1.16;
-    }
-    .qr-caption.couple-lockup .name-amp {
-      font-size: clamp(1.38rem, 5vw, 1.68rem);
-      margin: 1px 0;
-      color: var(--champagne);
-    }
-
-    .footer-names {
-      margin: 10px 0 18px;
-      color: var(--gold-bright);
-      text-shadow: 0 4px 24px rgba(223, 185, 119, 0.28);
-    }
-    .footer-names.couple-lockup .name-line { font-size: clamp(2.15rem, 9.2vw, 2.95rem); }
-    .footer-names.couple-lockup .name-amp { font-size: clamp(1.85rem, 7.2vw, 2.4rem); margin: 2px 0; color: var(--champagne); }
-
-    .gate-date {
-      font-family: var(--font-serif);
-      font-size: 16.5px;
-      letter-spacing: 1.2px;
-      color: var(--gold-bright);
-      margin: 0;
-      position: relative;
-      z-index: 3;
-    }
-
-    .gate-divider {
+    .monogram-ring {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-200);
+      background: radial-gradient(circle, rgba(79, 58, 43, 0.55) 0%, rgba(18, 14, 12, 0.85) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 170px;
-      margin: 14px auto 12px;
-      color: var(--champagne);
-    }
-    .gate-divider::before,
-    .gate-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-honey), transparent);
+      margin: 12px auto 16px;
+      box-shadow: 0 0 0 5px rgba(216, 183, 122, 0.12), 0 12px 26px rgba(0, 0, 0, 0.45);
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-100);
     }
 
-    .gate-general-invite {
-      width: 100%;
-      max-width: 314px;
-      margin: 0 auto 18px;
-      text-align: center;
-      position: relative;
-      z-index: 3;
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-200);
+      margin-bottom: 10px;
     }
 
-    .gate-lead {
-      font-size: 12px;
-      line-height: 1.6;
-      color: var(--ink-cream);
-      margin: 0 0 5px;
+    .gate-date {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--taupe-light);
+      margin-top: 10px;
     }
 
     .gate-audience {
-      font-family: var(--font-serif);
-      font-size: 21px;
-      font-weight: 600;
-      line-height: 1.26;
-      color: var(--gold-cream);
-      margin: 0;
+      margin: 18px auto 26px;
+      max-width: 310px;
     }
 
-    /* ==================== SATIN CHAMPAGNE & BRONZE BUTTONS ==================== */
-    .btn-champagne {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 13px 28px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-cream);
-      background: linear-gradient(135deg, var(--amber-bronze) 0%, var(--gold-bright) 48%, var(--gold-honey) 100%);
-      color: var(--obsidian);
-      font-family: var(--font-ui);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(188, 139, 79, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-      transition: transform 0.2s var(--ease-editorial), filter 0.2s ease;
-      text-decoration: none;
-      z-index: 3;
+    .gate-audience .lead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--taupe-soft);
+      line-height: 1.5;
+      margin-bottom: 6px;
     }
-    .btn-champagne::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.48) 50%, transparent 78%);
-      transform: translateX(-115%);
-      transition: transform 0.65s var(--ease-editorial);
+
+    .gate-audience .who {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--ivory);
+      line-height: 1.35;
+    }
+
+    /* ============================================================
+       FLOATING TOP AUDIO BAR
+       ============================================================ */
+    .floating-top-bar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: calc(14px + env(safe-area-inset-top)) 14px 0;
+      display: flex;
+      justify-content: flex-end;
       pointer-events: none;
+      z-index: 65;
     }
-    .btn-champagne:hover { filter: brightness(1.06); transform: translateY(-2px); }
-    .btn-champagne:hover::after { transform: translateX(115%); }
-    .btn-champagne:active { transform: scale(0.97); }
 
-    .btn-bronze {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--champagne);
-      background: linear-gradient(135deg, var(--bronze-deep) 0%, var(--toffee) 100%);
-      color: var(--gold-cream);
-      font-family: var(--font-ui);
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(38, 29, 23, 0.26);
-      transition: transform 0.2s var(--ease-editorial), filter 0.2s ease;
-      text-decoration: none;
-    }
-    .btn-bronze:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-bronze:active { transform: scale(0.97); }
-
-    .btn-outline-bronze {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 11px 20px;
-      border-radius: 999px;
-      border: 1px solid var(--toffee);
-      background: transparent;
-      color: var(--bronze-deep);
-      font-family: var(--font-ui);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-    .btn-outline-bronze:hover { background: rgba(140, 96, 54, 0.12); }
-
-    .btn-outline-pewter {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 11px 20px;
-      border-radius: 999px;
-      border: 1px solid var(--pewter);
-      background: transparent;
-      color: var(--espresso);
-      font-family: var(--font-ui);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-    .btn-outline-pewter:hover { background: rgba(109, 98, 88, 0.14); }
-
-    .btn-outline-pearl {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-bright);
-      background: rgba(255, 244, 212, 0.08);
-      color: var(--gold-cream);
-      font-family: var(--font-ui);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease;
-      text-decoration: none;
-    }
-    .btn-outline-pearl:hover { background: rgba(255, 244, 212, 0.18); }
-
-    /* ==================== SECTIONS & RHYTHM ==================== */
-    .section {
+    .audio-btn {
+      pointer-events: auto;
       position: relative;
-      padding: 64px 22px;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .sec-eyebrow {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2.8px;
-      text-transform: uppercase;
-      margin: 0 0 8px;
-    }
-    .sec-title {
-      font-family: var(--font-serif);
-      font-size: clamp(30px, 7.5vw, 39px);
-      font-weight: 600;
-      line-height: 1.15;
-      margin: 0 0 12px;
-    }
-
-    .sec-divider {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-200);
+      background: linear-gradient(145deg, rgba(43, 30, 22, 0.92), rgba(18, 14, 12, 0.92));
+      color: var(--gold-100);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin: 0 auto 28px;
-      max-width: 220px;
-      color: var(--gold-honey);
-    }
-    .sec-divider::before,
-    .sec-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-honey), transparent);
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.25s ease;
     }
 
-    .body-copy {
-      font-size: 13.5px;
-      line-height: 1.84;
-      color: var(--ink-muted);
-      margin: 0 auto 24px;
-      max-width: 390px;
+    .audio-btn:active {
+      transform: scale(0.92);
     }
 
+    .audio-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .audio-btn.is-playing svg {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    .audio-btn.is-playing::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 183, 122, 0.55);
+      animation: ringPulse 2.2s ease-out infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes ringPulse {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    /* ============================================================
+       FLOATING BOTTOM NAVIGATION (5 TABS)
+       ============================================================ */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 446px;
+      z-index: 65;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(20, 15, 12, 0.88);
+      border: 1px solid rgba(216, 183, 122, 0.34);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .bottom-nav.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 999px;
+      color: var(--taupe-soft);
+      text-decoration: none;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-item svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .nav-item.active {
+      color: var(--charcoal);
+      background: var(--gold-grad);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       SCROLL REVEAL
+       ============================================================ */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
-      transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
-      position: relative;
-      z-index: 3;
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
     }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* ==================== AUDIO TOGGLE ==================== */
-    .audio-btn {
-      position: fixed;
-      top: calc(16px + env(safe-area-inset-top, 0px));
-      right: max(16px, calc(50% - 224px));
-      z-index: 150;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold-bright);
-      background: radial-gradient(circle, var(--bronze-mid) 0%, var(--obsidian) 82%);
-      color: var(--gold-bright);
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       SECTIONS & VISUAL RHYTHM (5 EXACT COLOR HARMONY)
+       ============================================================ */
+    section {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      scroll-margin-top: 0;
+    }
+
+    .section-inner {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      padding: 64px 22px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      line-height: 1.68;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    /* --- SECTION 1: HERO (MOCHA / WARM BROWN BALLROOM) --- */
+    .sec-hero {
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56);
-      transition: transform 0.2s ease;
-    }
-    .audio-btn::before {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(251, 230, 183, 0.65);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .audio-btn.playing::before { animation: audioPulseRing 2s ease-out infinite; }
-    .audio-btn.playing .audio-disc { animation: spinDisc 5s linear infinite; }
-    .audio-btn:active { transform: scale(0.93); }
-
-    /* ==================== 1. BERANDA / HERO (Caramel-Bronze & Espresso Ballroom Stage) ==================== */
-    .hero-section {
-      padding: calc(76px + env(safe-area-inset-top, 0px)) 22px 58px;
       background:
-        radial-gradient(ellipse at 50% 16%, rgba(223, 185, 119, 0.28), transparent 56%),
-        radial-gradient(ellipse at 86% 68%, rgba(140, 96, 54, 0.26), transparent 50%),
-        linear-gradient(180deg, #21160F 0%, #3E2A1B 52%, #17110C 100%);
-      color: var(--ink-light);
+        radial-gradient(ellipse at 50% 18%, rgba(216, 183, 122, 0.22) 0%, transparent 50%),
+        radial-gradient(ellipse at 12% 85%, rgba(181, 165, 146, 0.16) 0%, transparent 45%),
+        linear-gradient(180deg, #1B1410 0%, #3F2D21 48%, #261B14 100%);
+      padding: calc(36px + env(safe-area-inset-top)) 20px 88px;
     }
 
     .hero-arch {
       position: relative;
       z-index: 4;
       width: 100%;
-      max-width: 350px;
-      margin: 0 auto 28px;
-      padding: 18px 22px 38px;
-      border-radius: 205px 205px 24px 24px;
-      border: 1.5px solid var(--champagne);
-      background: linear-gradient(180deg, rgba(238, 209, 152, 0.14) 0%, rgba(38, 29, 23, 0.72) 54%, rgba(17, 13, 10, 0.94) 100%);
-      box-shadow: 0 0 0 6px rgba(17, 13, 10, 0.76), 0 0 0 7px rgba(223, 185, 119, 0.34), var(--shadow-dark);
-      overflow: hidden;
+      padding: 36px 20px 32px;
+      border-radius: 210px 210px 28px 28px;
+      background:
+        linear-gradient(180deg, rgba(252, 248, 241, 0.08) 0%, rgba(18, 14, 12, 0.56) 100%);
+      border: 1px solid rgba(216, 183, 122, 0.42);
+      box-shadow: var(--shadow-lux), inset 0 0 0 6px rgba(252, 248, 241, 0.05);
+      text-align: center;
     }
 
-    .hero-chandelier {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      margin: -12px auto 6px;
-    }
-
-    .hero-kicker {
-      font-size: 11px;
-      letter-spacing: 3.4px;
-      text-transform: uppercase;
-      color: var(--champagne);
-      margin: 0 0 8px;
-    }
-
-    .hero-date-badge {
+    .hero-date-pill {
       display: inline-block;
-      padding: 7px 19px;
+      margin-top: 16px;
+      padding: 7px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(251, 230, 183, 0.62);
-      background: rgba(61, 40, 24, 0.62);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      font-family: var(--font-serif);
-      font-size: 16px;
-      letter-spacing: 0.7px;
-      color: var(--gold-cream);
+      background: rgba(18, 14, 12, 0.46);
+      border: 1px solid rgba(216, 183, 122, 0.45);
+      color: var(--gold-100);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
     .hero-quote {
-      position: relative;
-      z-index: 4;
-      max-width: 362px;
-      margin: 0 auto 26px;
-      padding: 16px 18px;
-      border-radius: 18px;
-      background: rgba(252, 247, 238, 0.06);
-      border: 1px solid rgba(238, 209, 152, 0.22);
-    }
-    .hero-quote p {
+      margin: 22px auto 0;
+      max-width: 315px;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 15.5px;
-      line-height: 1.74;
-      color: var(--ink-cream);
-      margin: 0 0 8px;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--ivory-soft);
     }
-    .hero-quote span {
-      font-size: 11px;
+
+    .hero-quote-ref {
+      display: block;
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 2.2px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--gold-honey);
+      color: var(--gold-200);
     }
 
     .scroll-cue {
-      position: relative;
-      z-index: 4;
+      margin: 24px auto 0;
       display: inline-flex;
-      color: var(--gold-bright);
-      text-decoration: none;
-      animation: gentleBounce 2.2s ease-in-out infinite;
-    }
-
-    /* ==================== 2. MEMPELAI (Pure Pearl Ivory + Warm Alabaster vs. Cool Dove Linen) ==================== */
-    .mempelai-section {
-      padding-top: 46px;
-      background:
-        radial-gradient(circle at 0% 10%, #FFFFFF 0%, transparent 46%),
-        radial-gradient(circle at 100% 90%, #EFE6D8 0%, transparent 50%),
-        linear-gradient(180deg, var(--ivory) 0%, #F4ECE0 100%);
-      color: var(--ink-dark);
-    }
-
-    .salam-title {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 25px;
-      font-weight: 600;
-      color: var(--bronze-deep);
-      margin: 0 0 10px;
-      line-height: 1.3;
-    }
-
-    .couple-card {
-      position: relative;
-      overflow: hidden;
-      padding: 34px 20px 30px;
-      border-radius: 24px;
-      box-shadow: var(--shadow-card);
-    }
-    .couple-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-    }
-
-    /* Ariq: Crisp Alabaster White + Honey-Amber Gold */
-    .couple-card.groom {
-      background: var(--pure-white);
-      border: 1.5px solid #C89B54;
-      box-shadow: var(--shadow-card), inset 0 0 0 5px var(--ivory), inset 0 0 0 6px rgba(200, 155, 84, 0.34);
-    }
-    .couple-card.groom::before {
-      background: linear-gradient(90deg, var(--toffee), var(--gold-honey), var(--gold-bright), var(--amber-bronze));
-    }
-
-    /* Eggy: Cool Dove Linen / Champagne-Silver Silk + Brushed Pewter */
-    .couple-card.bride {
-      background: linear-gradient(180deg, #ECE8E1 0%, #E4DFD7 100%);
-      border: 1.5px solid #9C9184;
-      box-shadow: var(--shadow-card), inset 0 0 0 5px rgba(245, 242, 236, 0.72), inset 0 0 0 6px rgba(156, 145, 132, 0.38);
-    }
-    .couple-card.bride::before {
-      background: linear-gradient(90deg, var(--pewter), var(--pewter-soft), var(--champagne), var(--pewter));
-    }
-
-    .portrait-wrap {
-      width: 132px;
-      height: 132px;
-      margin: 0 auto 16px;
-      border-radius: 50%;
-      padding: 4px;
-      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      color: var(--gold-100);
+      text-decoration: none;
+      opacity: 0.85;
+      animation: bounceCue 2.4s ease-in-out infinite;
+    }
+
+    .scroll-cue svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    /* --- SECTION 2: MEMPELAI (IVORY / OFF-WHITE CONTRAST) --- */
+    .sec-mempelai {
+      background:
+        radial-gradient(circle at 85% 10%, rgba(216, 183, 122, 0.18), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(181, 165, 146, 0.2), transparent 44%),
+        linear-gradient(180deg, #FCF8F1 0%, #F4ECE0 100%);
+      color: var(--espresso);
+    }
+
+    .sec-mempelai .eyebrow {
+      color: var(--mocha-light);
+    }
+
+    .sec-mempelai .section-title {
+      color: var(--espresso);
+    }
+
+    .sec-mempelai .section-subtitle {
+      color: var(--taupe-dark);
+    }
+
+    .salam-ar {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--mocha);
+      margin-bottom: 10px;
+    }
+
+    .couple-cards {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .person-card {
+      width: 100%;
+      border-radius: var(--radius-card);
+      padding: 30px 22px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
       position: relative;
+      overflow: hidden;
     }
-    .portrait-wrap.groom-ring {
-      border: 2px solid #C89B54;
-      background: radial-gradient(circle, var(--gold-bright), var(--toffee));
-      box-shadow: 0 0 0 4px rgba(223, 185, 119, 0.38), 0 12px 26px rgba(38, 29, 23, 0.2);
-    }
-    .portrait-wrap.bride-ring {
-      border: 2px solid #9C9184;
-      background: radial-gradient(circle, var(--dove-light), #9C9184);
-      box-shadow: 0 0 0 4px rgba(171, 163, 153, 0.38), 0 12px 26px rgba(38, 29, 23, 0.18);
-    }
-    .portrait-wrap.has-photo { cursor: pointer; }
 
-    .portrait-img {
-      position: absolute;
-      inset: 4px;
-      width: calc(100% - 8px);
-      height: calc(100% - 8px);
+    .person-card.groom {
+      background: var(--ivory-pure);
+      border: 1px solid var(--gold-100);
+    }
+
+    .person-card.bride {
+      background: linear-gradient(160deg, #EFE8DE 0%, #E5DBD0 100%);
+      border: 1px solid var(--taupe-soft);
+    }
+
+    .portrait-ring {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 18px;
+      padding: 5px;
       border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      display: none;
+      background: linear-gradient(145deg, var(--gold-100), var(--gold-300));
+      box-shadow: 0 12px 26px rgba(27, 21, 18, 0.16);
     }
-    .portrait-img.loaded { display: block; }
 
-    .portrait-monogram {
+    .portrait-circle {
       width: 100%;
       height: 100%;
       border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 35% 30%, #3E2D22 0%, #1B1512 100%);
+      border: 3px solid var(--ivory-pure);
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+    }
+
+    .portrait-circle img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      cursor: pointer;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .portrait-circle img:hover {
+      transform: scale(1.05);
+    }
+
+    .portrait-monogram {
       font-family: var(--font-serif);
-      font-size: 46px;
-      font-weight: 700;
-    }
-    .portrait-monogram.groom-bg {
-      background: linear-gradient(145deg, var(--bronze-mid), var(--espresso-deep));
-      color: var(--gold-cream);
-    }
-    .portrait-monogram.bride-bg {
-      background: linear-gradient(145deg, var(--pewter), var(--walnut-deep));
-      color: var(--dove-light);
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--gold-100);
+      line-height: 1;
+      user-select: none;
     }
 
     .person-name {
       font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--ink-dark);
-      margin: 0 0 10px;
-      line-height: 1.2;
+      font-size: 1.95rem;
+      font-weight: 600;
+      color: var(--espresso);
+      line-height: 1.15;
     }
 
     .person-role {
-      display: inline-block;
-      padding: 5px 16px;
-      border-radius: 999px;
-      font-size: 10.5px;
+      margin-top: 6px;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 2px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      margin: 0;
-    }
-    .person-role.groom-pill {
-      background: var(--espresso);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold-honey);
-    }
-    .person-role.bride-pill {
-      background: var(--pewter);
-      color: var(--pure-white);
-      border: 1px solid var(--dove-silk);
+      color: var(--mocha-light);
     }
 
     .person-parents {
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--ink-muted);
-      max-width: 300px;
-      margin: 10px auto 0;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--taupe-dark);
     }
 
-    .amp-floral-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 14px 0;
-    }
-    .couple-amp {
+    .couple-and {
       font-family: var(--font-script);
-      font-size: 62px;
-      color: var(--amber-bronze);
+      font-size: 3.1rem;
       line-height: 1;
-      text-shadow: 0 2px 10px rgba(188, 139, 79, 0.28);
+      color: var(--gold-300);
+      margin: -2px 0;
     }
 
-    /* ==================== 3. ACARA & COUNTDOWN (Burnished Bronze & Toffee-Amber) ==================== */
-    .acara-section {
-      padding-top: 50px;
+    /* --- SECTION 3: ACARA & COUNTDOWN (MOCHA / WARM BROWN) --- */
+    .sec-acara {
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(251, 230, 183, 0.24), transparent 54%),
-        linear-gradient(180deg, #2C1D12 0%, #563821 52%, #322014 100%);
-      color: var(--ink-light);
+        radial-gradient(ellipse at 50% 0%, rgba(216, 183, 122, 0.2) 0%, transparent 52%),
+        linear-gradient(180deg, #2D2017 0%, #4E392A 50%, #2B1F16 100%);
+      color: var(--ivory);
     }
-    .acara-section .sec-eyebrow { color: var(--champagne); }
-    .acara-section .sec-title { color: var(--gold-cream); }
 
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin: 18px 0 24px;
+      margin: 24px auto 22px;
+      max-width: 360px;
     }
+
     .cd-box {
-      padding: 14px 6px;
-      border-radius: 15px;
-      border: 1px solid rgba(251, 230, 183, 0.56);
-      background: rgba(252, 247, 238, 0.1);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      box-shadow: 0 8px 20px rgba(17, 13, 10, 0.24), inset 0 1px 0 rgba(255, 244, 212, 0.3);
+      background: rgba(18, 14, 12, 0.45);
+      border: 1px solid rgba(216, 183, 122, 0.48);
+      border-radius: 16px;
+      padding: 14px 6px 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 253, 249, 0.1);
     }
+
     .cd-num {
-      display: block;
       font-family: var(--font-serif);
-      font-size: clamp(29px, 7.2vw, 35px);
+      font-size: 1.9rem;
       font-weight: 700;
-      color: var(--gold-cream);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-      animation: digitGlow 2.8s ease-in-out infinite;
+      line-height: 1;
+      color: var(--gold-100);
     }
-    .cd-label {
-      font-size: 10px;
-      letter-spacing: 1.5px;
+
+    .cd-lbl {
+      margin-top: 5px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--champagne);
-      margin-top: 4px;
-      display: block;
+      color: var(--taupe-light);
     }
-    .countdown-actions {
+
+    .cd-status {
+      display: none;
+      margin: -10px auto 18px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--gold-100);
+    }
+
+    .event-cards {
       display: flex;
-      justify-content: center;
-      margin-bottom: 32px;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 32px;
     }
 
     .event-card {
-      position: relative;
-      overflow: hidden;
-      padding: 32px 22px 26px;
-      border-radius: 22px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 22px;
-      color: var(--ink-dark);
-    }
-    .event-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
+      width: 100%;
+      border-radius: var(--radius-card);
+      padding: 28px 22px 24px;
+      text-align: center;
+      color: var(--espresso);
+      box-shadow: var(--shadow-lux);
     }
 
-    /* Akad: Pearl Ivory + Warm Honey-Gold */
     .event-card.akad {
-      background: #FFFDF9;
-      border: 1.5px solid rgba(200, 155, 84, 0.68);
-    }
-    .event-card.akad::before {
-      background: linear-gradient(90deg, var(--toffee), var(--gold-honey), var(--gold-bright), var(--amber-bronze));
+      background: var(--ivory);
+      border: 1px solid var(--gold-100);
     }
 
-    /* Resepsi: Warm Sand / Champagne-Taupe Silk + Antique Bronze */
     .event-card.resepsi {
-      background: linear-gradient(180deg, #F3ECE2 0%, #EFE8DD 100%);
-      border: 1.5px solid rgba(140, 96, 54, 0.56);
-    }
-    .event-card.resepsi::before {
-      background: linear-gradient(90deg, var(--bronze-deep), var(--toffee), var(--champagne), var(--pewter));
+      background: linear-gradient(160deg, #ECE4D9 0%, #DFD5C7 100%);
+      border: 1px solid var(--taupe);
     }
 
     .event-icon {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       margin: 0 auto 12px;
       border-radius: 50%;
+      background: var(--espresso);
+      color: var(--gold-100);
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 6px 16px rgba(18, 14, 12, 0.24);
     }
-    .event-card.akad .event-icon {
-      border: 1.5px solid var(--amber-bronze);
-      background: rgba(223, 185, 119, 0.22);
-      color: var(--toffee);
-    }
-    .event-card.resepsi .event-icon {
-      border: 1.5px solid var(--pewter);
-      background: rgba(171, 163, 153, 0.24);
-      color: var(--bronze-deep);
+
+    .event-icon svg {
+      width: 22px;
+      height: 22px;
     }
 
     .event-title {
       font-family: var(--font-serif);
-      font-size: 31px;
-      font-weight: 700;
-      color: var(--ink-dark);
-      margin: 0 0 10px;
-    }
-    .event-meta {
-      font-size: 13.5px;
+      font-size: 1.78rem;
       font-weight: 600;
-      color: var(--ink-dark);
-      margin: 0 0 4px;
+      color: var(--espresso);
+      line-height: 1.15;
     }
+
+    .event-date {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--mocha);
+    }
+
     .event-time {
-      font-size: 13.5px;
+      display: inline-block;
+      margin-top: 4px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(79, 58, 43, 0.09);
+      font-size: 0.8rem;
       font-weight: 600;
-      margin: 0;
+      color: var(--mocha);
     }
-    .event-card.akad .event-time { color: var(--toffee); }
-    .event-card.resepsi .event-time { color: var(--pewter); }
 
     .event-venue {
+      margin-top: 14px;
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 1.32rem;
       font-weight: 700;
-      color: var(--bronze-deep);
-      margin: 14px 0 4px;
+      color: var(--espresso);
     }
+
     .event-address {
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--ink-muted);
-      margin: 0 0 18px;
+      margin: 6px auto 20px;
+      max-width: 310px;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--taupe-dark);
     }
+
     .event-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1043,1383 +1039,1726 @@
       gap: 10px;
     }
 
-    /* ==================== 4. GALERI (Cool Dove Linen / Woven Pearl Mist) ==================== */
-    .galeri-section {
-      padding-top: 48px;
-      background-color: var(--dove-linen);
-      background-image:
-        repeating-linear-gradient(0deg, rgba(109, 98, 88, 0.03) 0px, rgba(109, 98, 88, 0.03) 1px, transparent 1px, transparent 4px),
-        repeating-linear-gradient(90deg, rgba(109, 98, 88, 0.025) 0px, rgba(109, 98, 88, 0.025) 1px, transparent 1px, transparent 4px),
-        linear-gradient(180deg, #EAE5DE 0%, #F5F2EC 100%);
-      color: var(--ink-dark);
+    /* --- SECTION 4: GALERI (TAUPE / GREIGE WOVEN LINEN) --- */
+    .sec-galeri {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(79, 58, 43, 0.025) 0px,
+          rgba(79, 58, 43, 0.025) 1px,
+          transparent 1px,
+          transparent 6px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(79, 58, 43, 0.02) 0px,
+          rgba(79, 58, 43, 0.02) 1px,
+          transparent 1px,
+          transparent 6px
+        ),
+        linear-gradient(180deg, #E8E0D4 0%, #DCD2C4 100%);
+      color: var(--espresso);
     }
-    .galeri-section .sec-title { color: var(--espresso); }
+
+    .sec-galeri .eyebrow {
+      color: var(--mocha-light);
+    }
+
+    .sec-galeri .section-title {
+      color: var(--espresso);
+    }
 
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-top: 10px;
+      margin-top: 26px;
     }
-    .gallery-item {
+
+    .gallery-tile {
       position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--espresso-deep);
-      box-shadow: 0 12px 26px rgba(17, 13, 10, 0.14);
+      width: 100%;
       aspect-ratio: 4 / 5;
-      transition: transform 0.3s var(--ease-editorial);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--espresso-soft);
+      border: 1.5px solid rgba(255, 253, 249, 0.7);
+      box-shadow: 0 10px 24px rgba(27, 21, 18, 0.16);
+      padding: 0;
+      display: block;
     }
-    .gallery-item:nth-child(odd) { border: 1.5px solid rgba(200, 155, 84, 0.65); }
-    .gallery-item:nth-child(even) { border: 1.5px solid rgba(156, 145, 132, 0.72); }
-    .gallery-item.has-photo { cursor: pointer; }
-    .gallery-item.has-photo:hover { transform: translateY(-3px); }
-    .gallery-item img {
+
+    .gallery-tile.has-photo {
+      cursor: pointer;
+    }
+
+    .gallery-tile svg.tile-art {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .gallery-tile img {
+      display: none;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      transition: transform 0.55s var(--ease-out);
     }
 
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 320;
-      background: rgba(17, 13, 10, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    .gallery-tile.has-photo:hover img {
+      transform: scale(1.06);
     }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 92vw;
-      max-height: 84dvh;
-      object-fit: contain;
-      border-radius: 14px;
-      border: 1.5px solid rgba(238, 209, 152, 0.55);
-      box-shadow: var(--shadow-dark);
-    }
-    .lb-ctrl {
-      position: fixed;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-bright);
-      background: rgba(38, 29, 23, 0.92);
-      color: var(--gold-cream);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    #lbClose { top: calc(18px + env(safe-area-inset-top, 0px)); right: 18px; }
-    #lbPrev { left: 14px; top: 50%; transform: translateY(-50%); }
-    #lbNext { right: 14px; top: 50%; transform: translateY(-50%); }
 
-    /* ==================== 5. KADO DIGITAL (Smoked Walnut & Warm Pewter-Taupe) ==================== */
-    .kado-section {
-      padding: 54px 22px 58px;
+    /* --- SECTION 5: KADO DIGITAL (ESPRESSO & MOCHA + CENTERED QR) --- */
+    .sec-kado {
       background:
-        radial-gradient(ellipse at 50% 42%, rgba(223, 185, 119, 0.16), transparent 60%),
-        linear-gradient(180deg, #2A211B 0%, #44362C 54%, #241C17 100%);
-      color: var(--ink-light);
+        radial-gradient(circle at 50% 35%, rgba(107, 81, 61, 0.36) 0%, transparent 60%),
+        linear-gradient(180deg, #16110E 0%, #2A1F18 52%, #130F0C 100%);
+      color: var(--ivory);
     }
 
-    .qr-gift-card {
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-      padding: 36px 22px 30px;
-      border-radius: 24px;
-      background: linear-gradient(160deg, rgba(43, 34, 27, 0.94) 0%, rgba(63, 50, 40, 0.9) 54%, rgba(27, 21, 16, 0.96) 100%);
-      border: 1.5px solid var(--champagne);
-      color: var(--ink-light);
-      box-shadow: var(--shadow-dark), inset 0 0 0 5px rgba(238, 209, 152, 0.14);
-    }
-    .qr-gift-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--toffee), var(--gold-bright), var(--gold-honey), var(--toffee));
-    }
-
-    .qr-title {
-      position: relative;
-      z-index: 3;
-      font-family: var(--font-serif);
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--gold-cream);
-      margin: 0 0 6px;
-    }
-    .qr-subtitle {
-      position: relative;
-      z-index: 3;
-      font-size: 12.5px;
-      line-height: 1.65;
-      color: var(--ink-cream);
-      margin: 0 auto 22px;
-      max-width: 290px;
-    }
-    .qr-halo-wrap {
-      position: relative;
-      width: fit-content;
-      margin: 0 auto 14px;
-      padding: 6px;
-      border-radius: 24px;
-      background: radial-gradient(circle, rgba(251, 230, 183, 0.34), rgba(188, 139, 79, 0.2), transparent 72%);
-      z-index: 3;
-    }
-    .qr-frame {
-      width: min(100%, 228px);
-      aspect-ratio: 1 / 1;
-      padding: 16px;
-      border-radius: 18px;
-      background: var(--pure-white);
-      border: 2px solid var(--gold-bright);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .qr-frame img {
+    .gift-card {
       width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .qr-actions {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .qr-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 330;
-      background: rgba(17, 13, 10, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .qr-modal.open { display: flex; }
-    .qr-modal-box {
-      width: min(92vw, 350px);
-      padding: 22px;
-      border-radius: 22px;
-      background: var(--pure-white);
-      border: 2px solid var(--gold-bright);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow-dark);
-    }
-    .qr-modal-box img {
-      width: 100%;
-      max-height: 68dvh;
-      object-fit: contain;
-      display: block;
-    }
-    #qrModalClose { top: calc(18px + env(safe-area-inset-top, 0px)); right: 18px; }
-
-    /* ==================== FOOTER (Deep Obsidian-Espresso) ==================== */
-    .footer-section {
-      padding: 46px 24px calc(116px + env(safe-area-inset-bottom, 0px));
+      margin: 24px auto 0;
+      padding: 34px 22px 30px;
+      border-radius: 28px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(223, 185, 119, 0.16), transparent 52%),
-        linear-gradient(180deg, #1B1510 0%, var(--obsidian) 100%);
-      color: var(--ink-light);
-    }
-
-    /* ==================== BOTTOM NAV DOCK (5 TABS) ==================== */
-    .bottom-dock {
-      position: fixed;
-      left: 50%;
-      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%);
-      z-index: 130;
-      width: min(94vw, 430px);
-      padding: 6px 8px;
-      border-radius: 999px;
-      background: rgba(27, 21, 16, 0.9);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(238, 209, 152, 0.45);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.64);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 2px;
-    }
-    .dock-link {
+        radial-gradient(ellipse at 50% 0%, rgba(216, 183, 122, 0.14) 0%, transparent 55%),
+        linear-gradient(180deg, #271E18 0%, #19130F 100%);
+      border: 1px solid rgba(216, 183, 122, 0.52);
+      box-shadow: var(--shadow-lux);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 6px 2px;
-      border-radius: 999px;
-      text-decoration: none;
-      color: var(--ink-cream);
-      font-size: 9.5px;
-      font-weight: 500;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .dock-link.active {
-      background: linear-gradient(135deg, rgba(223, 185, 119, 0.28), rgba(140, 96, 54, 0.24));
-      color: var(--gold-cream);
+      text-align: center;
     }
 
-    /* Toast */
+    .gift-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--gold-100);
+      line-height: 1.15;
+    }
+
+    .gift-card-desc {
+      margin: 10px auto 0;
+      max-width: 300px;
+      font-size: 0.84rem;
+      line-height: 1.62;
+      color: var(--taupe-light);
+    }
+
+    /* Precision-centered QR container */
+    .qr-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 24px auto 24px;
+    }
+
+    .qr-stage::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 284px;
+      height: 284px;
+      max-width: 96%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216, 183, 122, 0.34) 0%, rgba(216, 183, 122, 0.1) 46%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .qr-frame {
+      position: relative;
+      z-index: 1;
+      width: min(236px, calc(100% - 16px));
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      padding: 12px;
+      background: var(--ivory-pure);
+      border: 2px solid var(--gold-200);
+      border-radius: 22px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.54), 0 0 0 5px rgba(216, 183, 122, 0.13);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-out);
+    }
+
+    .qr-frame:hover {
+      transform: translateY(-2px);
+    }
+
+    .qr-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: #FFFFFF;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-inner img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center;
+      margin: auto;
+    }
+
+    .qr-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      border: 1.5px dashed var(--gold-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ivory);
+    }
+
+    .qr-placeholder svg {
+      width: 68%;
+      height: 68%;
+      display: block;
+      margin: auto;
+    }
+
+    .gift-lockup-wrap {
+      width: 100%;
+      margin: 0 auto 22px;
+    }
+
+    .gift-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    /* --- FOOTER (ESPRESSO / CHARCOAL BLACK) --- */
+    .sec-footer {
+      background:
+        radial-gradient(ellipse at 50% 80%, rgba(107, 81, 61, 0.26) 0%, transparent 62%),
+        linear-gradient(180deg, #130F0C 0%, #0C0908 100%);
+      color: var(--ivory);
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .footer-note {
+      max-width: 320px;
+      margin: 0 auto 18px;
+      font-size: 0.85rem;
+      line-height: 1.68;
+      color: var(--taupe-light);
+    }
+
+    .footer-salam {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--gold-100);
+      margin-bottom: 16px;
+    }
+
+    .footer-by {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 12px;
+    }
+
+    /* ============================================================
+       MODALS: FULLSCREEN LIGHTBOX & QR ZOOM (CENTERED)
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(12, 9, 8, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .modal-overlay.is-open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-close {
+      position: fixed;
+      top: calc(18px + env(safe-area-inset-top));
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 183, 122, 0.65);
+      background: rgba(27, 21, 18, 0.88);
+      color: var(--gold-100);
+      font-size: 1.5rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 210;
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 16px;
+      border: 1.5px solid rgba(216, 183, 122, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      object-fit: contain;
+    }
+
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 183, 122, 0.6);
+      background: rgba(27, 21, 18, 0.84);
+      color: var(--gold-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 205;
+    }
+
+    .lb-nav.prev { left: 12px; }
+    .lb-nav.next { right: 12px; }
+    .lb-nav.hidden { display: none; }
+
+    .qr-modal-box {
+      width: min(340px, 88vw);
+      aspect-ratio: 1 / 1;
+      margin: auto;
+      padding: 18px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--gold-200);
+      border-radius: 26px;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68), 0 0 0 8px rgba(216, 183, 122, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-modal-box img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center;
+      margin: auto;
+    }
+
+    .qr-modal-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      border: 2px dashed var(--gold-200);
+      background: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-modal-placeholder svg {
+      width: 68%;
+      height: 68%;
+      display: block;
+      margin: auto;
+    }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+       ============================================================ */
     .toast {
       position: fixed;
-      top: calc(18px + env(safe-area-inset-top, 0px));
+      bottom: calc(84px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      z-index: 350;
-      padding: 10px 18px;
+      transform: translate(-50%, 16px);
+      z-index: 250;
+      padding: 11px 20px;
       border-radius: 999px;
-      background: var(--espresso);
-      color: var(--gold-cream);
-      border: 1px solid var(--gold-honey);
-      font-size: 12.5px;
-      font-weight: 600;
-      box-shadow: var(--shadow-dark);
+      background: rgba(20, 15, 12, 0.94);
+      border: 1px solid var(--gold-200);
+      color: var(--ivory);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
       white-space: nowrap;
+      max-width: 90vw;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .hidden { display: none !important; }
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .bokeh-layer { display: none; }
+    }
   </style>
 </head>
 <body class="gate-locked">
 
-  <canvas id="particlesCanvas" aria-hidden="true"></canvas>
-  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+  <!-- Ambient Candlelight Bokeh -->
+  <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
 
-  <!-- COVER GATE -->
-  <div id="coverGate" class="cover-gate" role="dialog" aria-modal="true" aria-label="Buka Undangan">
-    <!-- Burnished Caramel-Bronze Grand Drapery -->
-    <svg class="drapery-top-svg" viewBox="0 0 480 132" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <!-- Floating Audio Control -->
+  <div class="floating-top-bar">
+    <button type="button" class="audio-btn" id="audioBtn" aria-label="Putar atau jeda musik">
+      <svg id="audioIconPlay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <svg id="audioIconMute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       UNIVERSAL COVER GATE
+       ============================================================ -->
+  <div class="cover-gate" id="coverGate" role="dialog" aria-modal="true" aria-label="Pembuka Undangan">
+    <!-- Pleated Grand Drapery SVG -->
+    <svg class="drapery-layer" viewBox="0 0 480 130" fill="none" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="gdBronze" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8C6036"/>
-          <stop offset="60%" stop-color="#5E3E23"/>
-          <stop offset="100%" stop-color="#110D0A" stop-opacity="0"/>
+        <linearGradient id="drapeGateL" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3C2B20" />
+          <stop offset="65%" stop-color="#5C4433" />
+          <stop offset="100%" stop-color="#B5A592" stop-opacity="0.65" />
         </linearGradient>
-        <linearGradient id="gdChamp" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#EED198" stop-opacity="0.54"/>
-          <stop offset="100%" stop-color="#3D2818" stop-opacity="0.08"/>
+        <linearGradient id="drapeGateC" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2B1E16" />
+          <stop offset="70%" stop-color="#7A6958" />
+          <stop offset="100%" stop-color="#D8B77A" stop-opacity="0.55" />
         </linearGradient>
       </defs>
-      <path d="M0,0 L240,0 C186,66 94,98 0,122 Z" fill="url(#gdBronze)"/>
-      <path d="M480,0 L240,0 C294,66 386,98 480,122 Z" fill="url(#gdBronze)"/>
-      <path d="M0,0 C76,48 158,72 240,26 C168,80 80,96 0,90 Z" fill="url(#gdChamp)"/>
-      <path d="M480,0 C404,48 322,72 240,26 C312,80 400,96 480,90 Z" fill="url(#gdChamp)"/>
-      <path d="M0,50 Q120,96 240,30 Q360,96 480,50" fill="none" stroke="#FBE6B7" stroke-width="1" opacity="0.54"/>
+      <path d="M0,0 L480,0 L480,44 C415,108 320,108 240,42 C160,108 65,108 0,44 Z" fill="url(#drapeGateL)" />
+      <path d="M0,0 L480,0 L480,26 C400,82 315,74 240,26 C165,74 80,82 0,26 Z" fill="url(#drapeGateC)" />
+      <path d="M0,44 C65,108 160,108 240,42 C320,108 415,108 480,44" stroke="#EBD3A3" stroke-opacity="0.45" stroke-width="1.2" fill="none" />
+      <path d="M0,26 C80,82 165,74 240,26 C315,74 400,82 480,26" stroke="#D8B77A" stroke-opacity="0.35" stroke-width="1" fill="none" />
     </svg>
 
-    <div class="candle-orb amber" style="width:185px;height:185px;bottom:-42px;left:-28px;"></div>
-    <div class="candle-orb cream" style="width:205px;height:205px;bottom:-58px;right:-34px;"></div>
+    <div class="gate-frame" aria-hidden="true"></div>
 
-    <div class="gate-frame">
-      <!-- Champagne & Antique Pewter Corner Flourishes -->
-      <svg class="corner-flourish bl" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <path d="M8 92 C20 66 44 46 72 30" stroke="#DFB977" stroke-width="1.2"/>
-        <path d="M22 76 C10 68 10 56 22 52 C30 60 30 70 22 76 Z" fill="#ABA399" opacity="0.6"/>
-        <path d="M40 60 C38 46 48 38 58 42 C56 54 48 60 40 60 Z" fill="#EED198" opacity="0.62"/>
-        <circle cx="30" cy="70" r="8" fill="#F5EEE3" opacity="0.88"/>
-        <circle cx="30" cy="70" r="3.5" fill="#DFB977"/>
-        <circle cx="18" cy="82" r="5.5" fill="#FFF4D4" opacity="0.88"/>
-      </svg>
-      <svg class="corner-flourish br" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <path d="M8 92 C20 66 44 46 72 30" stroke="#DFB977" stroke-width="1.2"/>
-        <path d="M22 76 C10 68 10 56 22 52 C30 60 30 70 22 76 Z" fill="#ABA399" opacity="0.6"/>
-        <path d="M40 60 C38 46 48 38 58 42 C56 54 48 60 40 60 Z" fill="#EED198" opacity="0.62"/>
-        <circle cx="30" cy="70" r="8" fill="#F5EEE3" opacity="0.88"/>
-        <circle cx="30" cy="70" r="3.5" fill="#DFB977"/>
-        <circle cx="18" cy="82" r="5.5" fill="#FFF4D4" opacity="0.88"/>
-      </svg>
-
-      <!-- Warm-White / Champagne Crystal Chandelier -->
-      <div class="gate-chandelier-wrap" aria-hidden="true">
-        <div class="chandelier-halo"></div>
-        <svg width="124" height="84" viewBox="0 0 120 84" fill="none" style="position:relative;z-index:2;">
-          <line x1="60" y1="0" x2="60" y2="24" stroke="#FBE6B7" stroke-width="1.3"/>
-          <circle cx="60" cy="24" r="3.6" fill="#FBE6B7"/>
-          <path d="M24 42 Q42 54 60 32 Q78 54 96 42" stroke="#EED198" stroke-width="1.2" fill="none"/>
-          <path d="M36 52 Q48 62 60 44 Q72 62 84 52" stroke="#DFB977" stroke-width="1.1" fill="none"/>
-          <line x1="60" y1="28" x2="60" y2="66" stroke="#EED198" stroke-width="1"/>
-          <circle cx="24" cy="40" r="2.8" fill="#FFF4D4"/>
-          <circle cx="42" cy="48" r="2.4" fill="#FBE6B7"/>
-          <circle cx="60" cy="54" r="3.2" fill="#FFFFFF"/>
-          <circle cx="78" cy="48" r="2.4" fill="#FBE6B7"/>
-          <circle cx="96" cy="40" r="2.8" fill="#FFF4D4"/>
-          <path d="M24 46 L22 52 L24 56 L26 52 Z" fill="#FBE6B7" opacity="0.9"/>
-          <path d="M60 64 L57.5 72 L60 78 L62.5 72 Z" fill="#FFF4D4"/>
-          <path d="M96 46 L94 52 L96 56 L98 52 Z" fill="#FBE6B7" opacity="0.9"/>
+    <div class="gate-content">
+      <div class="chandelier-wrap" aria-hidden="true">
+        <div class="chandelier-glow"></div>
+        <svg class="chandelier-svg" viewBox="0 0 140 96" fill="none">
+          <line x1="70" y1="0" x2="70" y2="22" stroke="#D8B77A" stroke-width="2" />
+          <circle cx="70" cy="24" r="4" fill="#EBD3A3" />
+          <path d="M26 52 Q70 28 114 52" stroke="#D8B77A" stroke-width="1.4" fill="none" />
+          <path d="M36 66 Q70 42 104 66" stroke="#EBD3A3" stroke-width="1.2" fill="none" />
+          <path d="M48 76 Q70 58 92 76" stroke="#D8B77A" stroke-width="1" fill="none" />
+          <!-- Crystal drops -->
+          <circle cx="28" cy="54" r="2.2" fill="#FFFDF9" />
+          <circle cx="44" cy="44" r="2" fill="#FAF1DF" />
+          <circle cx="70" cy="36" r="2.5" fill="#FFFDF9" />
+          <circle cx="96" cy="44" r="2" fill="#FAF1DF" />
+          <circle cx="112" cy="54" r="2.2" fill="#FFFDF9" />
+          <circle cx="38" cy="68" r="2.1" fill="#FFFDF9" />
+          <circle cx="56" cy="56" r="2" fill="#EBD3A3" />
+          <circle cx="70" cy="52" r="2.5" fill="#FFFDF9" />
+          <circle cx="84" cy="56" r="2" fill="#EBD3A3" />
+          <circle cx="102" cy="68" r="2.1" fill="#FFFDF9" />
+          <path d="M70 74 L73 84 L70 90 L67 84 Z" fill="#FFFDF9" fill-opacity="0.92" />
+          <!-- Tiny candle flames -->
+          <ellipse cx="26" cy="46" rx="2.2" ry="4" fill="#FFFDF9" />
+          <ellipse cx="46" cy="36" rx="2" ry="3.8" fill="#FAF1DF" />
+          <ellipse cx="94" cy="36" rx="2" ry="3.8" fill="#FAF1DF" />
+          <ellipse cx="114" cy="46" rx="2.2" ry="4" fill="#FFFDF9" />
+          <ellipse cx="70" cy="29" rx="2.4" ry="4.4" fill="#FFFDF9" />
         </svg>
       </div>
 
-      <div>
-        <div id="gateMonogram" class="monogram-seal">A &amp; E</div>
-        <p class="gate-eyebrow">The Wedding of</p>
-        <h1 id="gateNames" class="gate-names couple-lockup">
-          <span class="name-line">Ariq Ghufran</span>
-          <span class="name-amp">&amp;</span>
-          <span class="name-line">Eggy Fegri</span>
-        </h1>
-        <p id="gateDate" class="gate-date">27 – 28 Maret 2027</p>
+      <div class="monogram-ring" id="gateMonogram">A &amp; E</div>
+      <div class="eyebrow">The Wedding Of</div>
+
+      <div class="couple-lockup gold-text">
+        <span class="cname" data-bind="groomName">Ariq Ghufran</span>
+        <span class="camp">&amp;</span>
+        <span class="cname" data-bind="brideName">Eggy Fegri</span>
       </div>
 
-      <div class="gate-general-invite">
-        <div class="gate-divider" aria-hidden="true">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
-        </div>
-        <p id="gateCoverLead" class="gate-lead">Tanpa mengurangi rasa hormat, kami mengundang</p>
-        <p id="gateAudience" class="gate-audience">Bapak/Ibu/Saudara/i &amp; Sahabat Sekalian</p>
+      <div class="gate-date" data-bind="heroDateLabel">27 – 28 Maret 2027</div>
+
+      <div class="ornament-divider"><span></span></div>
+
+      <div class="gate-audience">
+        <p class="lead" data-bind="coverLead">Tanpa mengurangi rasa hormat, kami mengundang</p>
+        <p class="who" data-bind="generalAudience">Bapak/Ibu/Saudara/i &amp; Sahabat Sekalian</p>
       </div>
 
-      <button id="openInvitationBtn" type="button" class="btn-champagne">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-          <polyline points="22,6 12,13 2,6"></polyline>
+      <button type="button" class="btn btn-gold" id="openBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="M22 6l-10 7L2 6"></path>
         </svg>
-        Buka Undangan
+        <span>Buka Undangan</span>
       </button>
     </div>
   </div>
 
-  <!-- FLOATING AUDIO TOGGLE -->
-  <button id="audioBtn" type="button" class="audio-btn" aria-label="Musik Latar">
-    <svg class="audio-disc" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-      <circle cx="12" cy="12" r="9"></circle>
-      <circle cx="12" cy="12" r="2.8" fill="currentColor"></circle>
-      <path d="M12 3a9 9 0 0 1 6.3 2.6" stroke="#FFFFFF" stroke-width="2"></path>
-    </svg>
-  </button>
+  <!-- ============================================================
+       MAIN INVITATION CONTENT
+       ============================================================ -->
+  <main class="app-shell">
 
-  <!-- MAIN INVITATION -->
-  <main class="invitation-shell">
-
-    <!-- 1. BERANDA / HERO -->
-    <section id="beranda" class="section hero-section">
-      <svg class="drapery-top-svg" viewBox="0 0 480 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <!-- 1. HERO SECTION (MOCHA / WARM BROWN) -->
+    <section id="beranda" class="sec-hero">
+      <svg class="drapery-layer" viewBox="0 0 480 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="hdBronze" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8C6036" stop-opacity="0.82"/>
-            <stop offset="65%" stop-color="#5E3E23" stop-opacity="0.4"/>
-            <stop offset="100%" stop-color="#21160F" stop-opacity="0"/>
+          <linearGradient id="drapeHero" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1B1512" />
+            <stop offset="70%" stop-color="#6B513D" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#B5A592" stop-opacity="0.32" />
           </linearGradient>
         </defs>
-        <path d="M0,0 L240,0 C172,58 92,86 0,106 Z" fill="url(#hdBronze)"/>
-        <path d="M480,0 L240,0 C308,58 388,86 480,106 Z" fill="url(#hdBronze)"/>
-        <path d="M0,36 Q120,84 240,22 Q360,84 480,36" fill="none" stroke="#FBE6B7" stroke-width="1" opacity="0.46"/>
+        <path d="M0,0 L480,0 L480,38 C390,96 310,96 240,36 C170,96 90,96 0,38 Z" fill="url(#drapeHero)" />
+        <path d="M0,38 C90,96 170,96 240,36 C310,96 390,96 480,38" stroke="#EBD3A3" stroke-opacity="0.4" stroke-width="1.2" />
       </svg>
 
-      <div class="candle-orb amber" style="width:165px;height:165px;bottom:-30px;left:-28px;"></div>
-      <div class="candle-orb cream" style="width:180px;height:180px;bottom:-42px;right:-32px;"></div>
-      <div class="candle-orb pewter" style="width:110px;height:110px;bottom:34px;left:42%;"></div>
-
       <div class="hero-arch reveal">
-        <svg class="corner-flourish bl" style="width:62px;height:62px;" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <path d="M10 90 C22 66 44 48 68 34" stroke="#DFB977" stroke-width="1.2"/>
-          <path d="M24 74 C12 66 12 56 24 52 C32 60 32 68 24 74 Z" fill="#ABA399" opacity="0.65"/>
-          <circle cx="30" cy="70" r="7" fill="#F5EEE3"/>
-          <circle cx="18" cy="82" r="5" fill="#FFF4D4"/>
-        </svg>
-        <svg class="corner-flourish br" style="width:62px;height:62px;" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <path d="M10 90 C22 66 44 48 68 34" stroke="#DFB977" stroke-width="1.2"/>
-          <path d="M24 74 C12 66 12 56 24 52 C32 60 32 68 24 74 Z" fill="#ABA399" opacity="0.65"/>
-          <circle cx="30" cy="70" r="7" fill="#F5EEE3"/>
-          <circle cx="18" cy="82" r="5" fill="#FFF4D4"/>
-        </svg>
-
-        <div class="hero-chandelier" aria-hidden="true">
-          <div class="chandelier-halo" style="width:136px;height:84px;top:4px;"></div>
-          <svg width="96" height="62" viewBox="0 0 120 84" fill="none" style="position:relative;z-index:2;">
-            <line x1="60" y1="0" x2="60" y2="24" stroke="#FBE6B7" stroke-width="1.4"/>
-            <path d="M26 42 Q44 54 60 32 Q76 54 94 42" stroke="#EED198" stroke-width="1.3" fill="none"/>
-            <circle cx="26" cy="40" r="2.8" fill="#FFF4D4"/>
-            <circle cx="44" cy="48" r="2.4" fill="#FBE6B7"/>
-            <circle cx="60" cy="54" r="3.2" fill="#FFFFFF"/>
-            <circle cx="76" cy="48" r="2.4" fill="#FBE6B7"/>
-            <circle cx="94" cy="40" r="2.8" fill="#FFF4D4"/>
-            <path d="M60 62 L57.5 70 L60 76 L62.5 70 Z" fill="#FBE6B7"/>
+        <div class="chandelier-wrap" style="margin-bottom: 8px;" aria-hidden="true">
+          <div class="chandelier-glow" style="width:160px;height:120px;"></div>
+          <svg class="chandelier-svg" style="width:98px;" viewBox="0 0 140 96" fill="none">
+            <line x1="70" y1="0" x2="70" y2="22" stroke="#D8B77A" stroke-width="2" />
+            <circle cx="70" cy="24" r="4" fill="#EBD3A3" />
+            <path d="M28 52 Q70 28 112 52" stroke="#D8B77A" stroke-width="1.4" />
+            <path d="M40 66 Q70 44 100 66" stroke="#EBD3A3" stroke-width="1.2" />
+            <circle cx="30" cy="54" r="2.2" fill="#FFFDF9" />
+            <circle cx="70" cy="36" r="2.5" fill="#FFFDF9" />
+            <circle cx="110" cy="54" r="2.2" fill="#FFFDF9" />
+            <circle cx="70" cy="52" r="2.5" fill="#FFFDF9" />
+            <path d="M70 72 L73 82 L70 88 L67 82 Z" fill="#FFFDF9" />
+            <ellipse cx="28" cy="46" rx="2.1" ry="3.8" fill="#FFFDF9" />
+            <ellipse cx="112" cy="46" rx="2.1" ry="3.8" fill="#FFFDF9" />
+            <ellipse cx="70" cy="29" rx="2.3" ry="4.2" fill="#FFFDF9" />
           </svg>
         </div>
 
-        <div id="heroMonogram" class="monogram-seal">A &amp; E</div>
-        <p class="hero-kicker">The Wedding of</p>
-        <h2 class="hero-names couple-lockup">
-          <span id="heroGroom" class="name-line">Ariq Ghufran</span>
-          <span class="name-amp">&amp;</span>
-          <span id="heroBride" class="name-line">Eggy Fegri</span>
-        </h2>
-        <span id="heroDate" class="hero-date-badge">27 – 28 Maret 2027</span>
-      </div>
+        <div class="eyebrow">The Wedding Of</div>
 
-      <div class="hero-quote reveal">
-        <p>
-          "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
-        </p>
-        <span>QS. Ar-Rum: 21</span>
-      </div>
-
-      <a href="#mempelai" class="scroll-cue" aria-label="Lanjut ke Mempelai">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </a>
-    </section>
-
-    <!-- Drapery Wave: Hero -> Mempelai -->
-    <svg class="section-drape-divider" viewBox="0 0 480 40" preserveAspectRatio="none" style="background:var(--ivory);" aria-hidden="true">
-      <path d="M0,0 L480,0 L480,12 Q360,40 240,16 Q120,40 0,12 Z" fill="#17110C"/>
-      <path d="M0,12 Q120,40 240,16 Q360,40 480,12" fill="none" stroke="#DFB977" stroke-width="1.2" opacity="0.65"/>
-    </svg>
-
-    <!-- 2. MEMPELAI -->
-    <section id="mempelai" class="section mempelai-section">
-      <div class="reveal">
-        <h3 class="salam-title">Assalamu’alaikum Warahmatullahi Wabarakatuh</h3>
-        <p class="body-copy">
-          Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i sekalian untuk menghadiri serta memberikan doa restu pada pernikahan kami.
-        </p>
-      </div>
-
-      <div class="sec-divider reveal" aria-hidden="true">
-        <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
-          <path d="M2 8 Q7 3 12 8 Q7 13 2 8 Z" fill="#ABA399" opacity="0.72"/>
-          <path d="M22 8 Q17 3 12 8 Q17 13 22 8 Z" fill="#ABA399" opacity="0.72"/>
-          <circle cx="12" cy="8" r="3.6" fill="#DFB977"/>
-          <circle cx="12" cy="8" r="1.6" fill="#FFFFFF"/>
-        </svg>
-      </div>
-
-      <div class="couple-card groom reveal">
-        <div id="groomPortraitWrap" class="portrait-wrap groom-ring">
-          <div id="groomMonogram" class="portrait-monogram groom-bg">A</div>
-          <img id="groomPhoto" class="portrait-img" alt="" />
+        <div class="couple-lockup gold-text hero-size">
+          <span class="cname" data-bind="groomName">Ariq Ghufran</span>
+          <span class="camp">&amp;</span>
+          <span class="cname" data-bind="brideName">Eggy Fegri</span>
         </div>
-        <h3 id="groomFullName" class="person-name">Ariq Ghufran</h3>
-        <p id="groomRole" class="person-role groom-pill">Mempelai Pria</p>
-        <p id="groomParents" class="person-parents hidden"></p>
-      </div>
 
-      <div class="amp-floral-wrap reveal" aria-hidden="true">
-        <svg width="52" height="22" viewBox="0 0 52 22" fill="none">
-          <path d="M2 11 Q18 11 32 11" stroke="#ABA399" stroke-width="1.2"/>
-          <path d="M18 11 C14 4 24 2 28 9 Z" fill="#ABA399" opacity="0.7"/>
-          <circle cx="34" cy="11" r="5" fill="#DFB977"/>
-          <circle cx="34" cy="11" r="2.2" fill="#FFFFFF"/>
-        </svg>
-        <div class="couple-amp">&amp;</div>
-        <svg width="52" height="22" viewBox="0 0 52 22" fill="none" style="transform:scaleX(-1);">
-          <path d="M2 11 Q18 11 32 11" stroke="#ABA399" stroke-width="1.2"/>
-          <path d="M18 11 C14 4 24 2 28 9 Z" fill="#ABA399" opacity="0.7"/>
-          <circle cx="34" cy="11" r="5" fill="#DFB977"/>
-          <circle cx="34" cy="11" r="2.2" fill="#FFFFFF"/>
-        </svg>
-      </div>
+        <div class="hero-date-pill" data-bind="heroDateLabel">27 – 28 Maret 2027</div>
 
-      <div class="couple-card bride reveal">
-        <div id="bridePortraitWrap" class="portrait-wrap bride-ring">
-          <div id="brideMonogram" class="portrait-monogram bride-bg">E</div>
-          <img id="bridePhoto" class="portrait-img" alt="" />
-        </div>
-        <h3 id="brideFullName" class="person-name">Eggy Fegri</h3>
-        <p id="brideRole" class="person-role bride-pill">Mempelai Wanita</p>
-        <p id="brideParents" class="person-parents hidden"></p>
+        <div class="ornament-divider" style="margin-top:22px;"><span></span></div>
+
+        <p class="hero-quote">
+          “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir.”
+          <span class="hero-quote-ref">QS. Ar-Rum : 21</span>
+        </p>
+
+        <a href="#mempelai" class="scroll-cue" aria-label="Gulir ke bagian mempelai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
       </div>
     </section>
 
-    <!-- Drapery Wave: Mempelai -> Acara -->
-    <svg class="section-drape-divider" viewBox="0 0 480 40" preserveAspectRatio="none" style="background:#2C1D12;" aria-hidden="true">
-      <path d="M0,0 L480,0 L480,12 Q360,40 240,16 Q120,40 0,12 Z" fill="#F4ECE0"/>
-      <path d="M0,12 Q120,40 240,16 Q360,40 480,12" fill="none" stroke="#EED198" stroke-width="1.2" opacity="0.65"/>
-    </svg>
-
-    <!-- 3. ACARA & COUNTDOWN -->
-    <section id="acara" class="section acara-section">
-      <svg class="drapery-top-svg" viewBox="0 0 480 86" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <path d="M0,0 Q120,62 240,18 Q360,62 480,0 Z" fill="rgba(238,209,152,0.14)"/>
-        <path d="M0,0 Q120,62 240,18 Q360,62 480,0" fill="none" stroke="#FBE6B7" stroke-width="0.9" opacity="0.38"/>
-      </svg>
-
-      <div class="candle-orb amber" style="width:170px;height:170px;top:36px;left:-42px;"></div>
-      <div class="candle-orb cream" style="width:180px;height:180px;bottom:28px;right:-40px;"></div>
-
-      <div class="reveal">
-        <p class="sec-eyebrow">Menghitung Hari</p>
-        <h2 class="sec-title">Acara Pernikahan</h2>
-        <div class="sec-divider" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+    <!-- 2. MEMPELAI SECTION (IVORY / OFF-WHITE) -->
+    <section id="mempelai" class="sec-mempelai">
+      <div class="section-inner">
+        <div class="reveal">
+          <div class="eyebrow">Pasangan Mempelai</div>
+          <p class="salam-ar">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+          <p class="section-subtitle">
+            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:
+          </p>
+          <div class="ornament-divider dark"><span></span></div>
         </div>
 
-        <div id="countdownGrid" class="countdown-grid">
-          <div class="cd-box"><span id="cdDays" class="cd-num">00</span><span class="cd-label">Hari</span></div>
-          <div class="cd-box"><span id="cdHours" class="cd-num">00</span><span class="cd-label">Jam</span></div>
-          <div class="cd-box"><span id="cdMins" class="cd-num">00</span><span class="cd-label">Menit</span></div>
-          <div class="cd-box"><span id="cdSecs" class="cd-num">00</span><span class="cd-label">Detik</span></div>
-        </div>
-        <p id="countdownDoneMsg" class="hidden" style="font-family:var(--font-serif);font-size:24px;color:var(--gold-cream);margin:14px 0 22px;">
-          Hari Bahagia Telah Tiba
-        </p>
+        <div class="couple-cards">
+          <!-- Groom Card -->
+          <article class="person-card groom reveal">
+            <div class="portrait-ring">
+              <div class="portrait-circle">
+                <span class="portrait-monogram" id="groomMono">A</span>
+                <img id="groomImg" alt="" />
+              </div>
+            </div>
+            <h2 class="person-name" data-bind="groomName">Ariq Ghufran</h2>
+            <p class="person-role" data-bind="groomRole">Mempelai Pria</p>
+            <p class="person-parents" id="groomParents" style="display:none;"></p>
+          </article>
 
-        <div class="countdown-actions">
-          <a id="gcalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-champagne">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <div class="couple-and reveal" aria-hidden="true">&amp;</div>
+
+          <!-- Bride Card -->
+          <article class="person-card bride reveal">
+            <div class="portrait-ring">
+              <div class="portrait-circle">
+                <span class="portrait-monogram" id="brideMono">E</span>
+                <img id="brideImg" alt="" />
+              </div>
+            </div>
+            <h2 class="person-name" data-bind="brideName">Eggy Fegri</h2>
+            <p class="person-role" data-bind="brideRole">Mempelai Wanita</p>
+            <p class="person-parents" id="brideParents" style="display:none;"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ACARA & COUNTDOWN SECTION (MOCHA / WARM BROWN) -->
+    <section id="acara" class="sec-acara">
+      <div class="section-inner">
+        <div class="reveal">
+          <div class="eyebrow">Menuju Hari Bahagia</div>
+          <h2 class="section-title">Rangkaian Acara</h2>
+          <div class="ornament-divider"><span></span></div>
+
+          <div class="countdown-grid" aria-live="polite">
+            <div class="cd-box">
+              <div class="cd-num" id="cdDays">00</div>
+              <div class="cd-lbl">Hari</div>
+            </div>
+            <div class="cd-box">
+              <div class="cd-num" id="cdHours">00</div>
+              <div class="cd-lbl">Jam</div>
+            </div>
+            <div class="cd-box">
+              <div class="cd-num" id="cdMinutes">00</div>
+              <div class="cd-lbl">Menit</div>
+            </div>
+            <div class="cd-box">
+              <div class="cd-num" id="cdSeconds">00</div>
+              <div class="cd-lbl">Detik</div>
+            </div>
+          </div>
+
+          <p class="cd-status" id="cdStatus"></p>
+
+          <a class="btn btn-gold" id="calBtn" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
               <line x1="16" y1="2" x2="16" y2="6"></line>
               <line x1="8" y1="2" x2="8" y2="6"></line>
               <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
-            Simpan ke Kalender
+            <span>Simpan ke Kalender</span>
           </a>
         </div>
+
+        <div class="event-cards">
+          <!-- Akad Nikah -->
+          <article class="event-card akad reveal">
+            <div class="event-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="12" r="5"></circle>
+                <circle cx="15" cy="12" r="5"></circle>
+              </svg>
+            </div>
+            <h3 class="event-title" id="akadTitle">Akad Nikah</h3>
+            <p class="event-date" id="akadDate">Sabtu, 27 Maret 2027</p>
+            <span class="event-time" id="akadTime">08.00 – 10.00 WIB</span>
+            <p class="event-venue" id="akadVenue">Masjid Raya Baiturrahman</p>
+            <p class="event-address" id="akadAddress">Jl. Moh. Jam No.1, Kp. Baru, Kec. Baiturrahman, Kota Banda Aceh, Aceh</p>
+            <div class="event-actions">
+              <a class="btn btn-espresso" id="akadMaps" href="#" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Buka Maps</span>
+              </a>
+              <button type="button" class="btn btn-outline-espresso" id="akadCopy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Salin Alamat</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Resepsi Pernikahan -->
+          <article class="event-card resepsi reveal">
+            <div class="event-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.3L12 16.5 5.8 21l2.4-7.3L2 9.2h7.6z"></path>
+              </svg>
+            </div>
+            <h3 class="event-title" id="resepsiTitle">Resepsi Pernikahan</h3>
+            <p class="event-date" id="resepsiDate">Minggu, 28 Maret 2027</p>
+            <span class="event-time" id="resepsiTime">11.00 – 16.00 WIB</span>
+            <p class="event-venue" id="resepsiVenue">Aula Stadion Harapan Bangsa</p>
+            <p class="event-address" id="resepsiAddress">Jl. Fatahillah, Lhong Raya, Kec. Banda Raya, Kota Banda Aceh, Aceh</p>
+            <div class="event-actions">
+              <a class="btn btn-espresso" id="resepsiMaps" href="#" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Buka Maps</span>
+              </a>
+              <button type="button" class="btn btn-outline-espresso" id="resepsiCopy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Salin Alamat</span>
+              </button>
+            </div>
+          </article>
+        </div>
       </div>
-
-      <article class="event-card akad reveal">
-        <div class="event-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2c.5 2 3 3 3 6H9c0-3 2.5-4 3-6z"></path>
-            <path d="M5 12c0-2.5 3-4 7-4s7 1.5 7 4v8H5v-8z"></path>
-            <path d="M9 20v-4a3 3 0 0 1 6 0v4"></path>
-          </svg>
-        </div>
-        <h3 id="akadTitle" class="event-title">Akad Nikah</h3>
-        <p id="akadDate" class="event-meta"></p>
-        <p id="akadTime" class="event-time"></p>
-        <h4 id="akadVenue" class="event-venue"></h4>
-        <p id="akadAddress" class="event-address"></p>
-        <div class="event-actions">
-          <a id="akadMap" href="#" target="_blank" rel="noopener noreferrer" class="btn-champagne" style="padding:11px 22px;font-size:12.5px;">Buka Maps</a>
-          <button id="copyAkadBtn" type="button" class="btn-outline-bronze">Salin Alamat</button>
-        </div>
-      </article>
-
-      <article class="event-card resepsi reveal">
-        <div class="event-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2l2.4 5.8L20 10.2l-5.6 2.4L12 18.4l-2.4-5.8L4 10.2l5.6-2.4L12 2z"></path>
-            <path d="M5 20h14"></path>
-          </svg>
-        </div>
-        <h3 id="resepsiTitle" class="event-title">Resepsi Pernikahan</h3>
-        <p id="resepsiDate" class="event-meta"></p>
-        <p id="resepsiTime" class="event-time"></p>
-        <h4 id="resepsiVenue" class="event-venue"></h4>
-        <p id="resepsiAddress" class="event-address"></p>
-        <div class="event-actions">
-          <a id="resepsiMap" href="#" target="_blank" rel="noopener noreferrer" class="btn-bronze">Buka Maps</a>
-          <button id="copyResepsiBtn" type="button" class="btn-outline-pewter">Salin Alamat</button>
-        </div>
-      </article>
     </section>
 
-    <!-- Drapery Wave: Acara -> Galeri -->
-    <svg class="section-drape-divider" viewBox="0 0 480 40" preserveAspectRatio="none" style="background:#EAE5DE;" aria-hidden="true">
-      <path d="M0,0 L480,0 L480,12 Q360,40 240,16 Q120,40 0,12 Z" fill="#322014"/>
-      <path d="M0,12 Q120,40 240,16 Q360,40 480,12" fill="none" stroke="#ABA399" stroke-width="1.2" opacity="0.65"/>
-    </svg>
+    <!-- 4. GALERI SECTION (TAUPE / GREIGE WOVEN LINEN — TEXTLESS) -->
+    <section id="galeri" class="sec-galeri">
+      <div class="section-inner">
+        <div class="reveal">
+          <div class="eyebrow">Potret Bahagia</div>
+          <h2 class="section-title">Galeri Momen</h2>
+          <div class="ornament-divider dark"><span></span></div>
+        </div>
 
-    <!-- 4. GALERI MOMEN (STRICTLY TEXTLESS) -->
-    <section id="galeri" class="section galeri-section">
-      <svg class="reveal" width="128" height="26" viewBox="0 0 128 26" fill="none" style="margin:0 auto 4px;display:block;" aria-hidden="true">
-        <path d="M8 13 Q36 13 54 13" stroke="#9C9184" stroke-width="1.2"/>
-        <path d="M74 13 Q92 13 120 13" stroke="#9C9184" stroke-width="1.2"/>
-        <path d="M36 13 C32 5 44 5 48 13 Z" fill="#ABA399" opacity="0.7"/>
-        <path d="M92 13 C96 5 84 5 80 13 Z" fill="#ABA399" opacity="0.7"/>
-        <path d="M64 4 L67 10.5 L73.5 13 L67 15.5 L64 22 L61 15.5 L54.5 13 L61 10.5 Z" fill="#BC8B4F"/>
-      </svg>
-      <h2 class="sec-title reveal">Galeri Momen</h2>
-      <div class="sec-divider reveal" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+        <div class="gallery-grid reveal" id="galleryGrid"></div>
       </div>
-      <div id="galleryGrid" class="gallery-grid reveal"></div>
     </section>
 
-    <!-- Drapery Wave: Galeri -> Kado -->
-    <svg class="section-drape-divider" viewBox="0 0 480 40" preserveAspectRatio="none" style="background:#2A211B;" aria-hidden="true">
-      <path d="M0,0 L480,0 L480,12 Q360,40 240,16 Q120,40 0,12 Z" fill="#F5F2EC"/>
-      <path d="M0,12 Q120,40 240,16 Q360,40 480,12" fill="none" stroke="#DFB977" stroke-width="1.2" opacity="0.65"/>
-    </svg>
+    <!-- 5. KADO DIGITAL SECTION (ESPRESSO & MOCHA + CENTERED QR ONLY) -->
+    <section id="kado" class="sec-kado">
+      <div class="section-inner">
+        <div class="reveal">
+          <div class="eyebrow">Tanda Kasih</div>
+          <h2 class="section-title" style="color:var(--ivory);">Kado Digital</h2>
+          <div class="ornament-divider"><span></span></div>
+        </div>
 
-    <!-- 5. KADO DIGITAL (QR CODE ONLY) -->
-    <section id="kado" class="section kado-section">
-      <div class="candle-orb amber" style="width:170px;height:170px;top:24px;right:-36px;"></div>
-      <div class="candle-orb pewter" style="width:160px;height:160px;bottom:24px;left:-32px;"></div>
+        <div class="gift-card reveal">
+          <h3 class="gift-card-title">Kado Digital (QR)</h3>
+          <p class="gift-card-desc">
+            Pindai menggunakan kamera atau aplikasi dompet digital.
+          </p>
 
-      <div class="qr-gift-card reveal">
-        <svg class="corner-flourish bl" style="width:58px;height:58px;opacity:0.75;" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <path d="M10 90 C22 66 44 48 68 34" stroke="#DFB977" stroke-width="1.2"/>
-          <circle cx="28" cy="72" r="7" fill="#EDEAE5"/>
-          <circle cx="18" cy="82" r="4.5" fill="#FBE6B7"/>
-        </svg>
-        <svg class="corner-flourish br" style="width:58px;height:58px;opacity:0.75;" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <path d="M10 90 C22 66 44 48 68 34" stroke="#DFB977" stroke-width="1.2"/>
-          <circle cx="28" cy="72" r="7" fill="#EDEAE5"/>
-          <circle cx="18" cy="82" r="4.5" fill="#FBE6B7"/>
-        </svg>
+          <div class="qr-stage">
+            <div class="qr-frame" id="qrFrame" role="button" tabindex="0" aria-label="Perbesar kode QR">
+              <div class="qr-inner">
+                <img id="qrImg" alt="" />
+                <div class="qr-placeholder" id="qrPlaceholder" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" fill="none">
+                    <rect x="10" y="10" width="36" height="36" rx="7" stroke="#1B1512" stroke-width="6" />
+                    <rect x="21" y="21" width="14" height="14" rx="2" fill="#1B1512" />
+                    <rect x="74" y="10" width="36" height="36" rx="7" stroke="#1B1512" stroke-width="6" />
+                    <rect x="85" y="21" width="14" height="14" rx="2" fill="#1B1512" />
+                    <rect x="10" y="74" width="36" height="36" rx="7" stroke="#1B1512" stroke-width="6" />
+                    <rect x="21" y="85" width="14" height="14" rx="2" fill="#1B1512" />
+                    <rect x="52" y="52" width="16" height="16" rx="4" fill="#D8B77A" />
+                    <rect x="76" y="76" width="14" height="14" rx="2" fill="#1B1512" />
+                    <rect x="96" y="76" width="14" height="14" rx="2" fill="#1B1512" />
+                    <rect x="76" y="96" width="14" height="14" rx="2" fill="#1B1512" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
 
-        <h3 class="qr-title">Kado Digital (QR)</h3>
-        <p class="qr-subtitle">Pindai menggunakan kamera atau aplikasi dompet digital.</p>
-        <div class="qr-halo-wrap">
-          <div id="qrFrame" class="qr-frame" role="button" tabindex="0" aria-label="Perbesar QR">
-            <img id="qrImage" alt="" />
+          <div class="gift-lockup-wrap">
+            <div class="couple-lockup compact gold-text">
+              <span class="cname" data-bind="groomName">Ariq Ghufran</span>
+              <span class="camp">&amp;</span>
+              <span class="cname" data-bind="brideName">Eggy Fegri</span>
+            </div>
+          </div>
+
+          <div class="gift-actions">
+            <button type="button" class="btn btn-gold" id="qrZoomBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              <span>Perbesar QR</span>
+            </button>
+            <button type="button" class="btn btn-outline-gold" id="qrDownloadBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Unduh Kode QR</span>
+            </button>
           </div>
         </div>
-        <div class="qr-caption couple-lockup">
-          <span class="name-line">Ariq Ghufran</span>
-          <span class="name-amp">&amp;</span>
-          <span class="name-line">Eggy Fegri</span>
-        </div>
-        <div class="qr-actions">
-          <button id="zoomQrBtn" type="button" class="btn-champagne">Perbesar QR</button>
-          <button id="downloadQrBtn" type="button" class="btn-outline-pearl">Unduh Kode QR</button>
-        </div>
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="section footer-section">
-      <div class="candle-orb amber" style="width:200px;height:200px;bottom:-50px;left:50%;transform:translateX(-50%);"></div>
-      <div class="reveal">
-        <svg width="144" height="24" viewBox="0 0 144 24" fill="none" style="margin:0 auto 14px;display:block;" aria-hidden="true">
-          <path d="M8 12 Q42 12 60 12" stroke="#ABA399" stroke-width="1.1"/>
-          <path d="M84 12 Q102 12 136 12" stroke="#ABA399" stroke-width="1.1"/>
-          <path d="M72 3 L74.5 9.5 L81 12 L74.5 14.5 L72 21 L69.5 14.5 L63 12 L69.5 9.5 Z" fill="#EED198"/>
-        </svg>
-        <p class="body-copy" style="color:var(--ink-cream);">
-          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
-        </p>
-        <p style="font-family:var(--font-serif);font-style:italic;font-size:21px;color:var(--champagne);margin:0 0 18px;">
-          Wassalamu’alaikum Warahmatullahi Wabarakatuh
-        </p>
-        <p style="font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-cream);margin:0 0 4px;">
-          Kami yang berbahagia,
-        </p>
-        <h3 class="footer-names couple-lockup">
-          <span class="name-line">Ariq Ghufran</span>
-          <span class="name-amp">&amp;</span>
-          <span class="name-line">Eggy Fegri</span>
-        </h3>
-        <svg width="176" height="22" viewBox="0 0 176 22" fill="none" stroke="#DFB977" stroke-width="1.2" aria-hidden="true">
-          <path d="M8 11 Q48 21 88 11 Q128 1 168 11" />
-          <circle cx="88" cy="11" r="2.8" fill="#FFF4D4" />
-        </svg>
+    <!-- FOOTER (ESPRESSO / CHARCOAL BLACK) -->
+    <footer class="sec-footer">
+      <div class="section-inner" style="padding-top:46px;padding-bottom:24px;">
+        <div class="reveal">
+          <p class="footer-note">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+          </p>
+          <p class="footer-salam">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+          <div class="ornament-divider"><span></span></div>
+          <p class="footer-by">Kami yang berbahagia,</p>
+          <div class="couple-lockup gold-text" style="margin-top:8px;">
+            <span class="cname" data-bind="groomName">Ariq Ghufran</span>
+            <span class="camp">&amp;</span>
+            <span class="cname" data-bind="brideName">Eggy Fegri</span>
+          </div>
+        </div>
       </div>
+
+      <svg class="drapery-bottom" viewBox="0 0 480 90" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L480,0 L480,30 C395,78 310,78 240,28 C170,78 85,78 0,30 Z" fill="#3C2B20" fill-opacity="0.7" />
+        <path d="M0,30 C85,78 170,78 240,28 C310,78 395,78 480,30" stroke="#D8B77A" stroke-opacity="0.35" stroke-width="1" />
+      </svg>
     </footer>
   </main>
 
-  <!-- BOTTOM NAVIGATION (5 TABS) -->
-  <nav class="bottom-dock" aria-label="Navigasi">
-    <a href="#beranda" class="dock-link active" data-sec="beranda">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+  <!-- Floating Bottom Navigation (5 Tabs) -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Undangan">
+    <a href="#beranda" class="nav-item active" data-section="beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20h14V9.5"></path>
+      </svg>
       <span>Beranda</span>
     </a>
-    <a href="#mempelai" class="dock-link" data-sec="mempelai">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+    <a href="#mempelai" class="nav-item" data-section="mempelai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+      </svg>
       <span>Mempelai</span>
     </a>
-    <a href="#acara" class="dock-link" data-sec="acara">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <a href="#acara" class="nav-item" data-section="acara">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
       <span>Acara</span>
     </a>
-    <a href="#galeri" class="dock-link" data-sec="galeri">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    <a href="#galeri" class="nav-item" data-section="galeri">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
+      </svg>
       <span>Galeri</span>
     </a>
-    <a href="#kado" class="dock-link" data-sec="kado">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    <a href="#kado" class="nav-item" data-section="kado">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 12 20 22 4 22 4 12"></polyline>
+        <rect x="2" y="7" width="20" height="5"></rect>
+        <line x1="12" y1="22" x2="12" y2="7"></line>
+        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+      </svg>
       <span>Kado</span>
     </a>
   </nav>
 
-  <!-- QR FULLSCREEN MODAL -->
-  <div id="qrModal" class="qr-modal" role="dialog" aria-modal="true" aria-label="Perbesar QR">
-    <button id="qrModalClose" class="lb-ctrl" type="button" aria-label="Tutup">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  <!-- Fullscreen Photo Lightbox -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Tampilan Foto">
+    <button type="button" class="modal-close" id="lbClose" aria-label="Tutup">&times;</button>
+    <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Foto sebelumnya">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
     </button>
+    <img class="lightbox-img" id="lbImg" alt="" />
+    <button type="button" class="lb-nav next" id="lbNext" aria-label="Foto berikutnya">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Fullscreen Centered QR Zoom Modal -->
+  <div class="modal-overlay" id="qrModal" role="dialog" aria-modal="true" aria-label="Kode QR Diperbesar">
+    <button type="button" class="modal-close" id="qrModalClose" aria-label="Tutup">&times;</button>
     <div class="qr-modal-box">
-      <img id="qrModalImg" src="" alt="" />
+      <img id="qrModalImg" alt="" />
+      <div class="qr-modal-placeholder" id="qrModalPlaceholder" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none">
+          <rect x="10" y="10" width="36" height="36" rx="7" stroke="#1B1512" stroke-width="6" />
+          <rect x="21" y="21" width="14" height="14" rx="2" fill="#1B1512" />
+          <rect x="74" y="10" width="36" height="36" rx="7" stroke="#1B1512" stroke-width="6" />
+          <rect x="85" y="21" width="14" height="14" rx="2" fill="#1B1512" />
+          <rect x="10" y="74" width="36" height="36" rx="7" stroke="#1B1512" stroke-width="6" />
+          <rect x="21" y="85" width="14" height="14" rx="2" fill="#1B1512" />
+          <rect x="52" y="52" width="16" height="16" rx="4" fill="#D8B77A" />
+          <rect x="76" y="76" width="14" height="14" rx="2" fill="#1B1512" />
+          <rect x="96" y="76" width="14" height="14" rx="2" fill="#1B1512" />
+          <rect x="76" y="96" width="14" height="14" rx="2" fill="#1B1512" />
+        </svg>
+      </div>
     </div>
   </div>
 
-  <!-- GALLERY / PORTRAIT LIGHTBOX -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Foto">
-    <button id="lbClose" class="lb-ctrl" type="button" aria-label="Tutup">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <button id="lbPrev" class="lb-ctrl" type="button" aria-label="Sebelumnya">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <img id="lightboxImg" src="" alt="" />
-    <button id="lbNext" class="lb-ctrl" type="button" aria-label="Berikutnya">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
-  </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    /* Centralized configuration */
+    /* ============================================================
+       KONFIGURASI TERPUSAT (EDIT DATA DI BAGIAN INI SAJA)
+       ============================================================ */
     const CONFIG = {
       groomName: "Ariq Ghufran",
       groomRole: "Mempelai Pria",
-      groomParents: "",
+      groomParents: "", // Isi jika ingin menampilkan nama orang tua mempelai pria
       groomPhotoCandidates: [
-        "./Ariq1.jpeg", "./foto/Ariq1.jpeg", "./images/Ariq1.jpeg",
-        "./ariq1.jpeg", "./foto/ariq1.jpeg", "./Ariq1.jpg", "./foto/Ariq1.jpg"
+        "./Ariq1.jpeg",
+        "./foto/Ariq1.jpeg",
+        "./images/Ariq1.jpeg",
+        "./ariq1.jpeg",
+        "./foto/ariq1.jpeg",
+        "./Ariq1.jpg",
+        "./foto/Ariq1.jpg"
       ],
+
       brideName: "Eggy Fegri",
       brideRole: "Mempelai Wanita",
-      brideParents: "",
+      brideParents: "", // Isi jika ingin menampilkan nama orang tua mempelai wanita
       bridePhotoCandidates: [
-        "./Eggy1.jpeg", "./foto/Eggy1.jpeg", "./images/Eggy1.jpeg",
-        "./eggy1.jpeg", "./foto/eggy1.jpeg", "./Eggy1.jpg", "./foto/Eggy1.jpg"
+        "./Eggy1.jpeg",
+        "./foto/Eggy1.jpeg",
+        "./images/Eggy1.jpeg",
+        "./eggy1.jpeg",
+        "./foto/eggy1.jpeg",
+        "./Eggy1.jpg",
+        "./foto/Eggy1.jpg"
       ],
+
       monogram: "A & E",
       coverLead: "Tanpa mengurangi rasa hormat, kami mengundang",
       generalAudience: "Bapak/Ibu/Saudara/i & Sahabat Sekalian",
+
+      // Tanggal target hitung mundur (WIB / +07:00)
       eventTargetISO: "2027-03-27T08:00:00+07:00",
       heroDateLabel: "27 – 28 Maret 2027",
+
       akad: {
         title: "Akad Nikah",
         date: "Sabtu, 27 Maret 2027",
         time: "08.00 – 10.00 WIB",
         venue: "Masjid Raya Baiturrahman",
         address: "Jl. Moh. Jam No.1, Kp. Baru, Kec. Baiturrahman, Kota Banda Aceh, Aceh",
-        mapsQuery: "Masjid Raya Baiturrahman Banda Aceh"
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Masjid+Raya+Baiturrahman+Banda+Aceh"
       },
+
       resepsi: {
         title: "Resepsi Pernikahan",
         date: "Minggu, 28 Maret 2027",
         time: "11.00 – 16.00 WIB",
         venue: "Aula Stadion Harapan Bangsa",
         address: "Jl. Fatahillah, Lhong Raya, Kec. Banda Raya, Kota Banda Aceh, Aceh",
-        mapsQuery: "Stadion Harapan Bangsa Banda Aceh"
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Stadion+Harapan+Bangsa+Banda+Aceh"
       },
+
+      // Google Calendar UTC (WIB = UTC+7 -> 27 Mar 08:00 WIB = 01:00Z, 28 Mar 16:00 WIB = 09:00Z)
       calendar: {
         title: "Pernikahan Ariq Ghufran & Eggy Fegri",
         startUTC: "20270327T010000Z",
         endUTC: "20270328T090000Z",
         location: "Masjid Raya Baiturrahman & Aula Stadion Harapan Bangsa, Banda Aceh",
-        details: "Akad Nikah: Sabtu, 27 Maret 2027 (08.00–10.00 WIB) di Masjid Raya Baiturrahman. Resepsi Pernikahan: Minggu, 28 Maret 2027 (11.00–16.00 WIB) di Aula Stadion Harapan Bangsa, Banda Aceh."
+        details: "Akad Nikah: Sabtu, 27 Maret 2027 (08.00 – 10.00 WIB) di Masjid Raya Baiturrahman. Resepsi Pernikahan: Minggu, 28 Maret 2027 (11.00 – 16.00 WIB) di Aula Stadion Harapan Bangsa, Banda Aceh."
       },
-      gallery: [1, 2, 3, 4, 5, 6].map((i) => [
-        `./foto/foto${i}.jpeg`, `./foto${i}.jpeg`, `./images/foto${i}.jpeg`,
-        `./foto/foto${i}.jpg`, `./foto${i}.jpg`
+
+      // Galeri 6 foto: foto1.jpeg s/d foto6.jpeg
+      gallery: [1, 2, 3, 4, 5, 6].map((n) => [
+        `./foto/foto${n}.jpeg`,
+        `./foto${n}.jpeg`,
+        `./images/foto${n}.jpeg`,
+        `./foto/foto${n}.jpg`,
+        `./foto${n}.jpg`
       ]),
+
+      // Kode QR Kado Digital
       qrCandidates: [
-        "./QrUndangan.jpeg", "./foto/QrUndangan.jpeg", "./images/QrUndangan.jpeg",
-        "./qrundangan.jpeg", "./foto/qrundangan.jpeg",
-        "./QrUndangan.jpg", "./foto/QrUndangan.jpg",
-        "./QrUndangan.png", "./foto/QrUndangan.png"
+        "./QrUndangan.jpeg",
+        "./foto/QrUndangan.jpeg",
+        "./images/QrUndangan.jpeg",
+        "./qrundangan.jpeg",
+        "./foto/qrundangan.jpeg",
+        "./QrUndangan.jpg",
+        "./foto/QrUndangan.jpg",
+        "./QrUndangan.png",
+        "./foto/QrUndangan.png"
       ],
+
+      // File musik lokal opsional (jika tidak tersedia, musik piano romantis otomatis aktif)
       audioCandidates: [
-        "./music/backsound.mp3", "./backsound.mp3", "./audio/backsound.mp3", "./foto/backsound.mp3"
+        "./music/backsound.mp3",
+        "./backsound.mp3",
+        "./audio/backsound.mp3",
+        "./foto/backsound.mp3"
       ]
     };
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2500);
-    }
+    /* ============================================================
+       6 ILUSTRASI SVG TANPA TEKS (PALET 5 WARNA CANDLELIT LUXURY)
+       ============================================================ */
+    const GALLERY_ART = [
+      // 1. Chandelier & drapery swags
+      `<svg class="tile-art" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ga1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1B1512"/><stop offset="100%" stop-color="#4F3A2B"/>
+          </linearGradient>
+          <radialGradient id="gl1" cx="50%" cy="38%" r="48%">
+            <stop offset="0%" stop-color="#EBD3A3" stop-opacity="0.55"/><stop offset="100%" stop-color="#1B1512" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="240" height="300" fill="url(#ga1)"/>
+        <rect width="240" height="300" fill="url(#gl1)"/>
+        <path d="M0,0 L240,0 L240,68 Q180,145 120,66 Q60,145 0,68 Z" fill="#B5A592" fill-opacity="0.28"/>
+        <path d="M0,68 Q60,145 120,66 Q180,145 240,68" stroke="#D8B77A" stroke-opacity="0.55" stroke-width="1.5" fill="none"/>
+        <line x1="120" y1="0" x2="120" y2="82" stroke="#D8B77A" stroke-width="2"/>
+        <path d="M72,126 Q120,90 168,126" stroke="#EBD3A3" stroke-width="1.6" fill="none"/>
+        <path d="M84,150 Q120,118 156,150" stroke="#D8B77A" stroke-width="1.3" fill="none"/>
+        <ellipse cx="72" cy="116" rx="4" ry="8" fill="#FFFDF9"/>
+        <ellipse cx="120" cy="96" rx="4.5" ry="9" fill="#FFFDF9"/>
+        <ellipse cx="168" cy="116" rx="4" ry="8" fill="#FFFDF9"/>
+        <circle cx="88" cy="152" r="3" fill="#FFFDF9"/>
+        <circle cx="120" cy="166" r="4" fill="#FAF1DF"/>
+        <circle cx="152" cy="152" r="3" fill="#FFFDF9"/>
+        <path d="M120,178 L126,196 L120,208 L114,196 Z" fill="#EBD3A3"/>
+      </svg>`,
+      // 2. Trio of glowing hurricane candles
+      `<svg class="tile-art" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ga2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3C2B20"/><stop offset="100%" stop-color="#120E0C"/>
+          </linearGradient>
+          <radialGradient id="gl2" cx="50%" cy="48%" r="44%">
+            <stop offset="0%" stop-color="#EBD3A3" stop-opacity="0.46"/><stop offset="100%" stop-color="#120E0C" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="240" height="300" fill="url(#ga2)"/>
+        <rect width="240" height="300" fill="url(#gl2)"/>
+        <rect x="0" y="232" width="240" height="68" fill="#1B1512"/>
+        <line x1="0" y1="232" x2="240" y2="232" stroke="#D8B77A" stroke-opacity="0.35" stroke-width="1"/>
+        <!-- Center tall candle -->
+        <rect x="98" y="132" width="44" height="100" rx="6" fill="#FCF8F1" fill-opacity="0.16" stroke="#EBD3A3" stroke-opacity="0.5"/>
+        <rect x="108" y="156" width="24" height="76" rx="3" fill="#FCF8F1"/>
+        <ellipse cx="120" cy="144" rx="5.5" ry="11" fill="#FFFDF9"/>
+        <ellipse cx="120" cy="144" rx="14" ry="20" fill="#EBD3A3" fill-opacity="0.28"/>
+        <!-- Left candle -->
+        <rect x="46" y="168" width="38" height="64" rx="6" fill="#FCF8F1" fill-opacity="0.14" stroke="#B5A592" stroke-opacity="0.45"/>
+        <rect x="55" y="186" width="20" height="46" rx="3" fill="#F3ECE0"/>
+        <ellipse cx="65" cy="175" rx="4.5" ry="9" fill="#FFFDF9"/>
+        <!-- Right candle -->
+        <rect x="156" y="158" width="38" height="74" rx="6" fill="#FCF8F1" fill-opacity="0.14" stroke="#B5A592" stroke-opacity="0.45"/>
+        <rect x="165" y="178" width="20" height="54" rx="3" fill="#F3ECE0"/>
+        <ellipse cx="175" cy="166" rx="4.5" ry="9" fill="#FFFDF9"/>
+      </svg>`,
+      // 3. Ivory satin bow & charcoal cutlery detail
+      `<svg class="tile-art" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="300" fill="#B5A592"/>
+        <path d="M0,185 L240,120 L240,300 L0,300 Z" fill="#9A8A77"/>
+        <rect x="36" y="54" width="168" height="196" rx="10" fill="#FCF8F1"/>
+        <rect x="46" y="64" width="148" height="176" rx="6" fill="none" stroke="#D8B77A" stroke-opacity="0.55"/>
+        <!-- Satin ribbon bow -->
+        <path d="M120,148 C86,112 52,130 68,162 C80,184 106,162 120,152 Z" fill="#EDE4D5" stroke="#B5A592" stroke-width="1"/>
+        <path d="M120,148 C154,112 188,130 172,162 C160,184 134,162 120,152 Z" fill="#EDE4D5" stroke="#B5A592" stroke-width="1"/>
+        <path d="M114,154 L92,226 L108,218 L120,162 Z" fill="#F3ECE0"/>
+        <path d="M126,154 L148,226 L132,218 L120,162 Z" fill="#F3ECE0"/>
+        <circle cx="120" cy="150" r="9" fill="#FCF8F1" stroke="#D8B77A" stroke-width="1.4"/>
+        <!-- Charcoal cutlery accent -->
+        <line x1="60" y1="268" x2="184" y2="210" stroke="#1B1512" stroke-width="5" stroke-linecap="round"/>
+      </svg>`,
+      // 4. Grand ballroom arch & ivory florals
+      `<svg class="tile-art" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ga4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2B1E16"/><stop offset="100%" stop-color="#120E0C"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="300" fill="url(#ga4)"/>
+        <path d="M44,268 L44,126 A76,76 0 0,1 196,126 L196,268 Z" fill="#4F3A2B" stroke="#D8B77A" stroke-width="2"/>
+        <path d="M58,268 L58,128 A62,62 0 0,1 182,128 L182,268 Z" fill="#241C17"/>
+        <circle cx="120" cy="116" r="28" fill="#EBD3A3" fill-opacity="0.22"/>
+        <!-- Ivory floral clusters -->
+        <g fill="#FCF8F1">
+          <circle cx="46" cy="212" r="14"/><circle cx="62" cy="228" r="12"/><circle cx="38" cy="236" r="11"/>
+          <circle cx="194" cy="212" r="14"/><circle cx="178" cy="228" r="12"/><circle cx="202" cy="236" r="11"/>
+          <circle cx="120" cy="52" r="11"/><circle cx="102" cy="58" r="9"/><circle cx="138" cy="58" r="9"/>
+        </g>
+        <g fill="#EBD3A3" fill-opacity="0.72">
+          <circle cx="52" cy="198" r="5"/><circle cx="188" cy="198" r="5"/><circle cx="120" cy="52" r="3.5"/>
+        </g>
+      </svg>`,
+      // 5. Tiered ivory wedding cake in warm spotlight
+      `<svg class="tile-art" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gl5" cx="50%" cy="35%" r="55%">
+            <stop offset="0%" stop-color="#EBD3A3" stop-opacity="0.34"/><stop offset="100%" stop-color="#1B1512" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="240" height="300" fill="#2D2017"/>
+        <rect width="240" height="300" fill="url(#gl5)"/>
+        <rect x="64" y="232" width="112" height="10" rx="5" fill="#D8B77A"/>
+        <rect x="108" y="240" width="24" height="22" fill="#B99455"/>
+        <rect x="84" y="260" width="72" height="8" rx="4" fill="#D8B77A"/>
+        <!-- Tiers -->
+        <rect x="74" y="182" width="92" height="50" rx="6" fill="#FCF8F1"/>
+        <rect x="88" y="138" width="64" height="44" rx="6" fill="#F3ECE0"/>
+        <rect x="102" y="100" width="36" height="38" rx="5" fill="#FCF8F1"/>
+        <line x1="74" y1="196" x2="166" y2="196" stroke="#D8B77A" stroke-width="1.6"/>
+        <line x1="88" y1="152" x2="152" y2="152" stroke="#D8B77A" stroke-width="1.4"/>
+        <circle cx="120" cy="92" r="5" fill="#EBD3A3"/>
+      </svg>`,
+      // 6. Draped evening curtain & golden bokeh lights
+      `<svg class="tile-art" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="300" fill="#18120F"/>
+        <path d="M0,0 L74,0 Q58,150 96,300 L0,300 Z" fill="#4F3A2B" fill-opacity="0.72"/>
+        <path d="M240,0 L166,0 Q182,150 144,300 L240,300 Z" fill="#4F3A2B" fill-opacity="0.72"/>
+        <path d="M0,0 Q52,150 32,300" stroke="#B5A592" stroke-opacity="0.32" stroke-width="2" fill="none"/>
+        <path d="M240,0 Q188,150 208,300" stroke="#B5A592" stroke-opacity="0.32" stroke-width="2" fill="none"/>
+        <g fill="#EBD3A3">
+          <circle cx="120" cy="70" r="14" fill-opacity="0.24"/>
+          <circle cx="104" cy="112" r="8" fill-opacity="0.4"/>
+          <circle cx="138" cy="126" r="10" fill-opacity="0.32"/>
+          <circle cx="120" cy="168" r="18" fill-opacity="0.2"/>
+          <circle cx="96" cy="204" r="6" fill-opacity="0.52"/>
+          <circle cx="144" cy="196" r="7" fill-opacity="0.46"/>
+          <circle cx="122" cy="236" r="9" fill-opacity="0.38"/>
+        </g>
+        <g fill="#FFFDF9">
+          <circle cx="120" cy="70" r="3"/><circle cx="104" cy="112" r="2.2"/><circle cx="138" cy="126" r="2.5"/>
+          <circle cx="96" cy="204" r="2"/><circle cx="144" cy="196" r="2.2"/><circle cx="122" cy="236" r="2.4"/>
+        </g>
+      </svg>`
+    ];
 
-    function probeImage(candidates, onSuccess, onExhausted) {
+    /* ============================================================
+       HELPER: SEQUENTIAL IMAGE PROBING (ZERO BROKEN ICONS)
+       ============================================================ */
+    function probeImage(candidates, onSuccess, onFail) {
       let i = 0;
-      function next() {
+      const tryNext = () => {
         if (i >= candidates.length) {
-          if (onExhausted) onExhausted();
+          if (typeof onFail === "function") onFail();
           return;
         }
         const url = candidates[i++];
-        const probe = new Image();
-        probe.onload = () => {
-          if (probe.naturalWidth > 0) onSuccess(url);
-          else next();
+        const img = new Image();
+        img.onload = () => {
+          if (img.naturalWidth > 0) {
+            onSuccess(url);
+          } else {
+            tryNext();
+          }
         };
-        probe.onerror = next;
-        probe.src = url;
-      }
-      next();
+        img.onerror = tryNext;
+        img.src = url;
+      };
+      tryNext();
     }
 
-    /* 6 Distinct, 100% Textless Ballroom & Linen SVG Vignettes */
-    function makeGalleryVignette(variant = 0) {
-      const artworks = [
-        /* 1: Crystal chandelier & caramel drapes */
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="g1bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5E3E23"/><stop offset="56%" stop-color="#2B221B"/><stop offset="100%" stop-color="#110D0A"/></linearGradient>
-          <radialGradient id="g1hl" cx="50%" cy="32%" r="48%"><stop offset="0%" stop-color="#FBE6B7" stop-opacity="0.48"/><stop offset="100%" stop-color="#110D0A" stop-opacity="0"/></radialGradient></defs>
-          <rect width="400" height="500" fill="url(#g1bg)"/><rect width="400" height="500" fill="url(#g1hl)"/>
-          <path d="M0 0 C90 95 145 145 200 66 C255 145 310 95 400 0 Z" fill="#8C6036" opacity="0.68"/>
-          <path d="M0 0 Q100 120 200 40 Q300 120 400 0" fill="none" stroke="#EED198" stroke-width="1.6" opacity="0.65"/>
-          <line x1="200" y1="0" x2="200" y2="150" stroke="#FBE6B7" stroke-width="2"/>
-          <path d="M134 184 Q167 216 200 162 Q233 216 266 184" fill="none" stroke="#FBE6B7" stroke-width="2.2"/>
-          <circle cx="134" cy="182" r="6" fill="#FFFFFF"/><circle cx="168" cy="196" r="4.5" fill="#FBE6B7"/>
-          <circle cx="200" cy="204" r="7" fill="#FFFFFF"/><circle cx="232" cy="196" r="4.5" fill="#FBE6B7"/>
-          <circle cx="266" cy="182" r="6" fill="#FFFFFF"/>
-          <path d="M200 214 L194 234 L200 248 L206 234 Z" fill="#FFF4D4"/>
-        </svg>`,
-        /* 2: Glass hurricane candles on cream pedestal */
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="g2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3D2818"/><stop offset="100%" stop-color="#1B1510"/></linearGradient>
-          <radialGradient id="g2hl" cx="50%" cy="54%" r="48%"><stop offset="0%" stop-color="#FBE6B7" stop-opacity="0.44"/><stop offset="100%" stop-color="#110D0A" stop-opacity="0"/></radialGradient></defs>
-          <rect width="400" height="500" fill="url(#g2bg)"/><rect width="400" height="500" fill="url(#g2hl)"/>
-          <rect x="112" y="250" width="44" height="150" rx="6" fill="#F5EEE3" opacity="0.9"/>
-          <rect x="176" y="196" width="52" height="204" rx="6" fill="#FFFFFF" opacity="0.95"/>
-          <rect x="248" y="274" width="42" height="126" rx="6" fill="#DFDAD2" opacity="0.9"/>
-          <path d="M134 210 Q144 232 134 244 Q124 232 134 210 Z" fill="#FFF4D4"/>
-          <path d="M202 146 Q214 172 202 190 Q190 172 202 146 Z" fill="#FFF4D4"/>
-          <path d="M269 236 Q279 256 269 268 Q259 256 269 236 Z" fill="#FFF4D4"/>
-          <rect x="98" y="232" width="72" height="174" rx="8" fill="none" stroke="#DFB977" stroke-width="1.6" opacity="0.58"/>
-          <rect x="160" y="176" width="84" height="230" rx="8" fill="none" stroke="#FBE6B7" stroke-width="1.6" opacity="0.65"/>
-          <rect x="234" y="256" width="70" height="150" rx="8" fill="none" stroke="#DFB977" stroke-width="1.6" opacity="0.58"/>
-          <rect x="70" y="406" width="260" height="18" rx="6" fill="#F5EEE3" opacity="0.88"/>
-        </svg>`,
-        /* 3: Ivory satin bow & cool dove linen texture */
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="g3bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EDEAE5"/><stop offset="100%" stop-color="#DFDAD2"/></linearGradient></defs>
-          <rect width="400" height="500" fill="url(#g3bg)"/>
-          <rect x="52" y="60" width="296" height="380" rx="14" fill="none" stroke="#9C9184" stroke-width="1.6" opacity="0.6"/>
-          <path d="M200 232 C142 162 82 192 106 244 C122 280 168 264 200 242 Z" fill="#FFFFFF" opacity="0.96"/>
-          <path d="M200 232 C258 162 318 192 294 244 C278 280 232 264 200 242 Z" fill="#FCF9F4" opacity="0.96"/>
-          <path d="M192 246 C172 308 150 356 122 396 L154 388 L178 398 C192 346 200 296 200 250 Z" fill="#F5EEE3"/>
-          <path d="M208 246 C228 308 250 356 278 396 L246 388 L222 398 C208 346 200 296 200 250 Z" fill="#FFFFFF"/>
-          <ellipse cx="200" cy="240" rx="22" ry="18" fill="#DFB977"/>
-        </svg>`,
-        /* 4: Arched ballroom window with glowing warm lights */
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="g4bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3F3228"/><stop offset="100%" stop-color="#1B1510"/></linearGradient>
-          <radialGradient id="g4hl" cx="50%" cy="44%" r="42%"><stop offset="0%" stop-color="#FFF4D4" stop-opacity="0.45"/><stop offset="100%" stop-color="#241C17" stop-opacity="0"/></radialGradient></defs>
-          <rect width="400" height="500" fill="url(#g4bg)"/>
-          <path d="M90 430 L90 210 C90 100 310 100 310 210 L310 430 Z" fill="#2B221B" stroke="#EED198" stroke-width="2.4"/>
-          <path d="M90 430 L90 210 C90 100 310 100 310 210 L310 430 Z" fill="url(#g4hl)"/>
-          <line x1="200" y1="128" x2="200" y2="430" stroke="#DFB977" stroke-width="1.6" opacity="0.65"/>
-          <line x1="90" y1="270" x2="310" y2="270" stroke="#DFB977" stroke-width="1.6" opacity="0.65"/>
-          <circle cx="150" cy="215" r="18" fill="#FBE6B7" opacity="0.24"/>
-          <circle cx="250" cy="225" r="22" fill="#FFF4D4" opacity="0.2"/>
-          <circle cx="200" cy="340" r="26" fill="#BC8B4F" opacity="0.24"/>
-        </svg>`,
-        /* 5: Tiered pearl-white cake with honey-gold accents */
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="g5bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FCF9F4"/><stop offset="100%" stop-color="#EDEAE5"/></linearGradient></defs>
-          <rect width="400" height="500" fill="url(#g5bg)"/>
-          <ellipse cx="200" cy="382" rx="106" ry="18" fill="#DFB977" opacity="0.55"/>
-          <rect x="116" y="302" width="168" height="80" rx="8" fill="#FFFFFF" stroke="#DFB977" stroke-width="2"/>
-          <rect x="142" y="228" width="116" height="76" rx="8" fill="#FCF9F4" stroke="#EED198" stroke-width="2"/>
-          <rect x="166" y="168" width="68" height="62" rx="6" fill="#FFFFFF" stroke="#DFB977" stroke-width="2"/>
-          <path d="M116 342 Q200 356 284 342" fill="none" stroke="#BC8B4F" stroke-width="2"/>
-          <path d="M142 266 Q200 278 258 266" fill="none" stroke="#BC8B4F" stroke-width="2"/>
-          <circle cx="200" cy="148" r="14" fill="#EED198"/>
-          <circle cx="182" cy="160" r="8" fill="#ABA399" opacity="0.72"/>
-          <circle cx="218" cy="160" r="8" fill="#ABA399" opacity="0.72"/>
-        </svg>`,
-        /* 6: Two glowing champagne flutes & warm bokeh */
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="g6bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2B221B"/><stop offset="100%" stop-color="#110D0A"/></linearGradient>
-          <radialGradient id="g6hl" cx="50%" cy="34%" r="48%"><stop offset="0%" stop-color="#FBE6B7" stop-opacity="0.34"/><stop offset="100%" stop-color="#110D0A" stop-opacity="0"/></radialGradient></defs>
-          <rect width="400" height="500" fill="url(#g6bg)"/><rect width="400" height="500" fill="url(#g6hl)"/>
-          <circle cx="110" cy="150" r="24" fill="#DFB977" opacity="0.24"/>
-          <circle cx="290" cy="170" r="30" fill="#EDEAE5" opacity="0.18"/>
-          <circle cx="200" cy="120" r="18" fill="#FFF4D4" opacity="0.22"/>
-          <path d="M148 220 L182 220 L173 318 C170 328 158 328 156 318 Z" fill="rgba(251,230,183,0.34)" stroke="#FBE6B7" stroke-width="1.8"/>
-          <line x1="165" y1="326" x2="165" y2="394" stroke="#EED198" stroke-width="2.2"/>
-          <ellipse cx="165" cy="394" rx="22" ry="6" fill="#EED198"/>
-          <path d="M218 232 L252 232 L244 328 C242 336 230 336 227 328 Z" fill="rgba(237,234,229,0.28)" stroke="#EDEAE5" stroke-width="1.8"/>
-          <line x1="235" y1="334" x2="235" y2="394" stroke="#ABA399" stroke-width="2.2"/>
-          <ellipse cx="235" cy="394" rx="22" ry="6" fill="#ABA399"/>
-        </svg>`
-      ];
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(artworks[variant % artworks.length]);
+    /* ============================================================
+       HELPER: TOAST & CLIPBOARD
+       ============================================================ */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("is-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("is-show"), 2600);
     }
 
-    /* Espresso & Antique-Gold QR Corner-Finder Graphic (100% textless) */
-    function makeQrGraphic() {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260">
-        <rect width="260" height="260" fill="#FFFFFF"/>
-        <rect x="18" y="18" width="224" height="224" rx="14" fill="none" stroke="#DFB977" stroke-width="2" stroke-dasharray="6 6"/>
-        <rect x="46" y="46" width="52" height="52" rx="6" fill="none" stroke="#261D17" stroke-width="7"/>
-        <rect x="62" y="62" width="20" height="20" rx="2" fill="#8C6036"/>
-        <rect x="162" y="46" width="52" height="52" rx="6" fill="none" stroke="#261D17" stroke-width="7"/>
-        <rect x="178" y="62" width="20" height="20" rx="2" fill="#554437"/>
-        <rect x="46" y="162" width="52" height="52" rx="6" fill="none" stroke="#261D17" stroke-width="7"/>
-        <rect x="62" y="178" width="20" height="20" rx="2" fill="#BC8B4F"/>
-        <rect x="118" y="118" width="24" height="24" rx="4" fill="#DFB977"/>
-        <rect x="166" y="166" width="16" height="16" fill="#261D17"/>
-        <rect x="192" y="166" width="16" height="16" fill="#6D6258"/>
-        <rect x="166" y="192" width="16" height="16" fill="#BC8B4F"/>
-      </svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    /* Dual-mode WeddingAudioEngine: probes audioCandidates, falls back to Canon-inspired Web Audio arrangement */
-    class WeddingAudioEngine {
-      constructor() {
-        this.ctx = null;
-        this.masterGain = null;
-        this.reverbNode = null;
-        this.el = new Audio();
-        this.el.loop = true;
-        this.customSrc = null;
-        this.isPlaying = false;
-        this.timer = null;
-        this.step = 0;
-        this.probeAudio(0);
-      }
-
-      probeAudio(idx) {
-        if (idx >= CONFIG.audioCandidates.length) return;
-        const test = new Audio();
-        test.preload = "metadata";
-        const url = CONFIG.audioCandidates[idx];
-        test.addEventListener("canplaythrough", () => {
-          this.customSrc = url;
-          this.el.src = url;
-          if (this.isPlaying) {
-            clearTimeout(this.timer);
-            this.el.play().catch(() => {});
-          }
-        }, { once: true });
-        test.addEventListener("error", () => this.probeAudio(idx + 1), { once: true });
-        test.src = url;
-      }
-
-      ensureCtx() {
-        if (!this.ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AC();
-          this.masterGain = this.ctx.createGain();
-          this.masterGain.gain.value = 0.5;
-          this.reverbNode = this.ctx.createConvolver();
-          const len = Math.floor(this.ctx.sampleRate * 2.5);
-          const buf = this.ctx.createBuffer(2, len, this.ctx.sampleRate);
-          for (let ch = 0; ch < 2; ch++) {
-            const d = buf.getChannelData(ch);
-            for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.25);
-          }
-          this.reverbNode.buffer = buf;
-          const dry = this.ctx.createGain(); dry.gain.value = 0.62;
-          const wet = this.ctx.createGain(); wet.gain.value = 0.45;
-          this.masterGain.connect(dry); dry.connect(this.ctx.destination);
-          this.masterGain.connect(this.reverbNode); this.reverbNode.connect(wet); wet.connect(this.ctx.destination);
-        }
-        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
-      }
-
-      note(freq, offset, dur, vel = 0.09) {
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime + offset;
-        const o1 = this.ctx.createOscillator();
-        const o2 = this.ctx.createOscillator();
-        const f = this.ctx.createBiquadFilter();
-        const g = this.ctx.createGain();
-        o1.type = "triangle"; o1.frequency.setValueAtTime(freq, now);
-        o2.type = "sine"; o2.frequency.setValueAtTime(freq * 2, now);
-        f.type = "lowpass"; f.frequency.setValueAtTime(1450, now);
-        f.frequency.exponentialRampToValueAtTime(480, now + dur);
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(vel, now + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-        o1.connect(f); o2.connect(f); f.connect(g); g.connect(this.masterGain);
-        o1.start(now); o2.start(now); o1.stop(now + dur + 0.06); o2.stop(now + dur + 0.06);
-      }
-
-      pad(freqs, dur) {
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        freqs.forEach((freq) => {
-          const o = this.ctx.createOscillator();
-          const f = this.ctx.createBiquadFilter();
-          const g = this.ctx.createGain();
-          o.type = "sine"; o.frequency.setValueAtTime(freq, now);
-          f.type = "lowpass"; f.frequency.value = 620;
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(0.032, now + 0.9);
-          g.gain.exponentialRampToValueAtTime(0.0005, now + dur);
-          o.connect(f); f.connect(g); g.connect(this.masterGain);
-          o.start(now); o.stop(now + dur + 0.1);
-        });
-      }
-
-      schedule() {
-        clearTimeout(this.timer);
-        if (!this.isPlaying || this.customSrc) return;
-        const chords = [
-          [146.83, 220.00, 293.66, 369.99],
-          [138.59, 220.00, 277.18, 329.63],
-          [123.47, 185.00, 246.94, 293.66],
-          [110.00, 185.00, 220.00, 277.18],
-          [196.00, 246.94, 293.66, 392.00],
-          [146.83, 185.00, 220.00, 293.66],
-          [196.00, 246.94, 293.66, 392.00],
-          [110.00, 164.81, 220.00, 329.63]
-        ];
-        const melody = [587.33, 554.37, 493.88, 440.00, 392.00, 369.99, 392.00, 440.00];
-        const idx = this.step % chords.length;
-        this.pad(chords[idx].slice(0, 3), 3.6);
-        chords[idx].forEach((freq, n) => this.note(freq, n * 0.42, 2.3, 0.095));
-        this.note(melody[idx], 0.22, 2.6, 0.085);
-        this.step++;
-        this.timer = setTimeout(() => this.schedule(), 3300);
-      }
-
-      play(notify = false) {
-        this.isPlaying = true;
-        document.getElementById("audioBtn").classList.add("playing");
-        if (this.customSrc) {
-          clearTimeout(this.timer);
-          this.el.play().catch(() => {
-            this.customSrc = null;
-            this.ensureCtx();
-            this.schedule();
-          });
-        } else {
-          this.ensureCtx();
-          this.schedule();
-        }
-        if (notify) showToast("Musik diputar.");
-      }
-
-      pause(notify = false) {
-        this.isPlaying = false;
-        clearTimeout(this.timer);
-        this.el.pause();
-        document.getElementById("audioBtn").classList.remove("playing");
-        if (notify) showToast("Musik dijeda.");
-      }
-
-      toggle() {
-        if (this.isPlaying) this.pause(true);
-        else this.play(true);
-      }
-    }
-
-    const audio = new WeddingAudioEngine();
-
-    /* Warm Champagne, Honey-Gold & Pearl Bokeh Particles */
-    function initParticles() {
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const canvas = document.getElementById("particlesCanvas");
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0;
-      const list = [];
-      const colors = ["#FBE6B7", "#DFB977", "#FFF4D4", "#EDEAE5"];
-      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-      resize();
-      window.addEventListener("resize", resize);
-      for (let i = 0; i < 28; i++) {
-        list.push({
-          x: Math.random() * w, y: Math.random() * h,
-          r: 1.5 + Math.random() * 2.8, vy: 0.18 + Math.random() * 0.36,
-          vx: (Math.random() - 0.5) * 0.28, a: 0.18 + Math.random() * 0.32,
-          c: colors[i % colors.length]
-        });
-      }
-      function tick() {
-        ctx.clearRect(0, 0, w, h);
-        list.forEach((p) => {
-          p.y -= p.vy; p.x += p.vx + Math.sin(p.y * 0.01) * 0.12;
-          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-          ctx.save();
-          ctx.globalAlpha = p.a;
-          ctx.fillStyle = p.c;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        });
-        requestAnimationFrame(tick);
-      }
-      tick();
-    }
-
-    const loadedGalleryUrls = [];
-    let activeGalleryIdx = 0;
-    let resolvedQrUrl = null;
-
-    function openGalleryLightbox(idx) {
-      if (!loadedGalleryUrls[idx]) return;
-      activeGalleryIdx = idx;
-      document.getElementById("lightboxImg").src = loadedGalleryUrls[idx];
-      document.getElementById("lbPrev").classList.remove("hidden");
-      document.getElementById("lbNext").classList.remove("hidden");
-      document.getElementById("lightbox").classList.add("open");
-    }
-
-    function openSingleLightbox(url) {
-      document.getElementById("lightboxImg").src = url;
-      document.getElementById("lbPrev").classList.add("hidden");
-      document.getElementById("lbNext").classList.add("hidden");
-      document.getElementById("lightbox").classList.add("open");
-    }
-
-    function stepGallery(dir) {
-      const len = loadedGalleryUrls.length;
-      for (let k = 1; k <= len; k++) {
-        const next = (activeGalleryIdx + dir * k + len) % len;
-        if (loadedGalleryUrls[next]) {
-          activeGalleryIdx = next;
-          document.getElementById("lightboxImg").src = loadedGalleryUrls[next];
-          return;
-        }
-      }
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
-    }
-
-    function copyAddress(text) {
+    function copyText(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text)
-          .then(() => showToast("Alamat berhasil disalin."))
-          .catch(() => fallbackCopy(text));
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
       } else {
-        fallbackCopy(text);
+        fallbackCopy(text, successMsg);
       }
     }
 
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); showToast("Alamat berhasil disalin."); }
-      catch (e) {}
-      ta.remove();
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(ok ? successMsg : "Gagal menyalin alamat.");
+      } catch {
+        showToast("Gagal menyalin alamat.");
+      }
     }
 
-    function hydrate() {
-      const pair = `${CONFIG.groomName} & ${CONFIG.brideName}`;
-      document.title = `The Wedding of ${pair}`;
-      document.getElementById("gateMonogram").textContent = CONFIG.monogram;
-      document.getElementById("heroMonogram").textContent = CONFIG.monogram;
-      document.getElementById("gateNames").innerHTML =
-        `<span class="name-line">${CONFIG.groomName}</span><span class="name-amp">&amp;</span><span class="name-line">${CONFIG.brideName}</span>`;
-      document.getElementById("heroGroom").textContent = CONFIG.groomName;
-      document.getElementById("heroBride").textContent = CONFIG.brideName;
-      document.getElementById("gateDate").textContent = CONFIG.heroDateLabel;
-      document.getElementById("heroDate").textContent = CONFIG.heroDateLabel;
-      document.getElementById("gateCoverLead").textContent = CONFIG.coverLead;
-      document.getElementById("gateAudience").textContent = CONFIG.generalAudience;
+    /* ============================================================
+       AUDIO ENGINE (LOCAL MP3 AUTO-DETECT + ROMANTIC PIANO SYNTH)
+       ============================================================ */
+    const WeddingAudioEngine = (() => {
+      let mp3El = null;
+      let mp3Url = null;
+      let mode = "idle"; // "mp3" | "synth" | "idle"
+      let isPlaying = false;
+      let ctx = null;
+      let masterGain = null;
+      let reverbNode = null;
+      let synthTimer = null;
+      let stepIdx = 0;
 
-      document.getElementById("groomFullName").textContent = CONFIG.groomName;
-      document.getElementById("groomRole").textContent = CONFIG.groomRole;
-      if (CONFIG.groomParents) {
+      // Canon-inspired romantic progression in D major (warm ballroom feel)
+      const CHORDS = [
+        [293.66, 369.99, 440.00], // D
+        [220.00, 277.18, 329.63], // A
+        [246.94, 293.66, 369.99], // Bm
+        [185.00, 220.00, 277.18], // F#m
+        [196.00, 246.94, 293.66], // G
+        [146.83, 220.00, 293.66], // D/F#
+        [196.00, 246.94, 329.63], // Gmaj
+        [220.00, 277.18, 329.63]  // A
+      ];
+      const MELODY = [
+        587.33, 440.00, 554.37, 493.88, 440.00, 369.99, 440.00, 493.88,
+        587.33, 659.25, 739.99, 659.25, 587.33, 493.88, 440.00, 554.37
+      ];
+
+      function detectMp3(list) {
+        let idx = 0;
+        const next = () => {
+          if (idx >= list.length) return;
+          const url = list[idx++];
+          const a = new Audio();
+          let settled = false;
+          const done = (ok) => {
+            if (settled) return;
+            settled = true;
+            a.oncanplay = null;
+            a.onerror = null;
+            if (ok) {
+              mp3Url = url;
+            } else {
+              next();
+            }
+          };
+          a.preload = "metadata";
+          a.oncanplay = () => done(true);
+          a.onerror = () => done(false);
+          setTimeout(() => done(false), 2000);
+          a.src = url;
+        };
+        next();
+      }
+
+      function buildReverb(audioCtx) {
+        const len = Math.floor(audioCtx.sampleRate * 2.2);
+        const buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+        for (let c = 0; c < 2; c++) {
+          const d = buf.getChannelData(c);
+          for (let i = 0; i < len; i++) {
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+          }
+        }
+        const conv = audioCtx.createConvolver();
+        conv.buffer = buf;
+        return conv;
+      }
+
+      function ensureSynthCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          ctx = new AudioCtx();
+          masterGain = ctx.createGain();
+          masterGain.gain.value = 0.001;
+          reverbNode = buildReverb(ctx);
+
+          const dryGain = ctx.createGain();
+          dryGain.gain.value = 0.65;
+          const wetGain = ctx.createGain();
+          wetGain.gain.value = 0.42;
+
+          masterGain.connect(dryGain);
+          masterGain.connect(reverbNode);
+          reverbNode.connect(wetGain);
+          dryGain.connect(ctx.destination);
+          wetGain.connect(ctx.destination);
+        }
+        if (ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+      }
+
+      function playPianoNote(freq, start, dur, vol) {
+        const o1 = ctx.createOscillator();
+        const o2 = ctx.createOscillator();
+        const g = ctx.createGain();
+        const f = ctx.createBiquadFilter();
+
+        o1.type = "triangle";
+        o2.type = "sine";
+        o1.frequency.setValueAtTime(freq, start);
+        o2.frequency.setValueAtTime(freq * 2, start);
+
+        f.type = "lowpass";
+        f.frequency.setValueAtTime(1600, start);
+        f.frequency.exponentialRampToValueAtTime(520, start + dur);
+
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(vol, start + 0.045);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+        o1.connect(f);
+        o2.connect(f);
+        f.connect(g);
+        g.connect(masterGain);
+
+        o1.start(start);
+        o2.start(start);
+        o1.stop(start + dur + 0.06);
+        o2.stop(start + dur + 0.06);
+      }
+
+      function playPadChord(freqs, start, dur) {
+        freqs.forEach((freq) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          const f = ctx.createBiquadFilter();
+          o.type = "sine";
+          o.frequency.setValueAtTime(freq * 0.5, start);
+          f.type = "lowpass";
+          f.frequency.setValueAtTime(750, start);
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.linearRampToValueAtTime(0.038, start + 0.9);
+          g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          o.connect(f);
+          f.connect(g);
+          g.connect(masterGain);
+          o.start(start);
+          o.stop(start + dur + 0.1);
+        });
+      }
+
+      function startSynthLoop() {
+        ensureSynthCtx();
+        mode = "synth";
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.setValueAtTime(Math.max(0.001, masterGain.gain.value), ctx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 1.0);
+
+        const beat = () => {
+          if (!isPlaying || mode !== "synth") return;
+          const now = ctx.currentTime;
+          const chord = CHORDS[Math.floor(stepIdx / 2) % CHORDS.length];
+          if (stepIdx % 2 === 0) {
+            playPadChord(chord, now, 3.2);
+          }
+          playPianoNote(chord[0] * 0.5, now, 1.9, 0.14);
+          playPianoNote(chord[1], now + 0.34, 1.4, 0.09);
+          playPianoNote(chord[2], now + 0.68, 1.4, 0.09);
+          playPianoNote(MELODY[stepIdx % MELODY.length], now + 0.16, 1.75, 0.12);
+          stepIdx++;
+          synthTimer = setTimeout(beat, 1480);
+        };
+        clearTimeout(synthTimer);
+        beat();
+      }
+
+      function updateUI() {
+        const btn = document.getElementById("audioBtn");
+        const iconPlay = document.getElementById("audioIconPlay");
+        const iconMute = document.getElementById("audioIconMute");
+        btn.classList.toggle("is-playing", isPlaying);
+        iconPlay.style.display = isPlaying ? "block" : "none";
+        iconMute.style.display = isPlaying ? "none" : "block";
+      }
+
+      function play(silent = false) {
+        if (isPlaying) return;
+        isPlaying = true;
+        updateUI();
+        if (mp3Url) {
+          mode = "mp3";
+          if (!mp3El) {
+            mp3El = new Audio(mp3Url);
+            mp3El.loop = true;
+            mp3El.volume = 0.72;
+          }
+          mp3El.play().catch(() => {
+            mp3Url = null;
+            startSynthLoop();
+          });
+        } else {
+          startSynthLoop();
+        }
+        if (!silent) showToast("Musik diputar.");
+      }
+
+      function pause(silent = false) {
+        if (!isPlaying) return;
+        isPlaying = false;
+        updateUI();
+        clearTimeout(synthTimer);
+        if (mode === "mp3" && mp3El) {
+          mp3El.pause();
+        } else if (mode === "synth" && ctx && masterGain) {
+          masterGain.gain.cancelScheduledValues(ctx.currentTime);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, ctx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+        }
+        if (!silent) showToast("Musik dijeda.");
+      }
+
+      function toggle() {
+        if (isPlaying) pause();
+        else play();
+      }
+
+      detectMp3(CONFIG.audioCandidates);
+      updateUI();
+
+      return { play, pause, toggle };
+    })();
+
+    /* ============================================================
+       HYDRATION & INTERACTIVITY
+       ============================================================ */
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Bind text config
+      document.querySelectorAll("[data-bind]").forEach((el) => {
+        const key = el.getAttribute("data-bind");
+        if (CONFIG[key]) el.textContent = CONFIG[key];
+      });
+      document.getElementById("gateMonogram").textContent = CONFIG.monogram;
+      document.getElementById("groomMono").textContent = CONFIG.groomName.charAt(0).toUpperCase();
+      document.getElementById("brideMono").textContent = CONFIG.brideName.charAt(0).toUpperCase();
+
+      if (CONFIG.groomParents.trim()) {
         const gp = document.getElementById("groomParents");
         gp.textContent = CONFIG.groomParents;
-        gp.classList.remove("hidden");
+        gp.style.display = "block";
       }
-
-      document.getElementById("brideFullName").textContent = CONFIG.brideName;
-      document.getElementById("brideRole").textContent = CONFIG.brideRole;
-      if (CONFIG.brideParents) {
+      if (CONFIG.brideParents.trim()) {
         const bp = document.getElementById("brideParents");
         bp.textContent = CONFIG.brideParents;
-        bp.classList.remove("hidden");
+        bp.style.display = "block";
       }
 
-      probeImage(CONFIG.groomPhotoCandidates, (url) => {
-        const img = document.getElementById("groomPhoto");
-        const wrap = document.getElementById("groomPortraitWrap");
-        img.src = url;
-        img.classList.add("loaded");
-        wrap.classList.add("has-photo");
-        wrap.addEventListener("click", () => openSingleLightbox(url));
+      // 2. Akad & Resepsi details
+      document.getElementById("akadTitle").textContent = CONFIG.akad.title;
+      document.getElementById("akadDate").textContent = CONFIG.akad.date;
+      document.getElementById("akadTime").textContent = CONFIG.akad.time;
+      document.getElementById("akadVenue").textContent = CONFIG.akad.venue;
+      document.getElementById("akadAddress").textContent = CONFIG.akad.address;
+      document.getElementById("akadMaps").href = CONFIG.akad.mapsUrl;
+      document.getElementById("akadCopy").addEventListener("click", () => {
+        copyText(`${CONFIG.akad.venue}, ${CONFIG.akad.address}`, "Alamat berhasil disalin.");
       });
 
-      probeImage(CONFIG.bridePhotoCandidates, (url) => {
-        const img = document.getElementById("bridePhoto");
-        const wrap = document.getElementById("bridePortraitWrap");
-        img.src = url;
-        img.classList.add("loaded");
-        wrap.classList.add("has-photo");
-        wrap.addEventListener("click", () => openSingleLightbox(url));
+      document.getElementById("resepsiTitle").textContent = CONFIG.resepsi.title;
+      document.getElementById("resepsiDate").textContent = CONFIG.resepsi.date;
+      document.getElementById("resepsiTime").textContent = CONFIG.resepsi.time;
+      document.getElementById("resepsiVenue").textContent = CONFIG.resepsi.venue;
+      document.getElementById("resepsiAddress").textContent = CONFIG.resepsi.address;
+      document.getElementById("resepsiMaps").href = CONFIG.resepsi.mapsUrl;
+      document.getElementById("resepsiCopy").addEventListener("click", () => {
+        copyText(`${CONFIG.resepsi.venue}, ${CONFIG.resepsi.address}`, "Alamat berhasil disalin.");
       });
 
-      ["akad", "resepsi"].forEach((key) => {
-        const ev = CONFIG[key];
-        document.getElementById(`${key}Title`).textContent = ev.title;
-        document.getElementById(`${key}Date`).textContent = ev.date;
-        document.getElementById(`${key}Time`).textContent = ev.time;
-        document.getElementById(`${key}Venue`).textContent = ev.venue;
-        document.getElementById(`${key}Address`).textContent = ev.address;
-        const mapParams = new URLSearchParams({ api: "1", query: ev.mapsQuery });
-        document.getElementById(`${key}Map`).href = `https://www.google.com/maps/search/?${mapParams.toString()}`;
-      });
-
-      const grid = document.getElementById("galleryGrid");
-      CONFIG.gallery.forEach((candidates, i) => {
-        loadedGalleryUrls[i] = null;
-        const tile = document.createElement("div");
-        tile.className = "gallery-item";
-        const img = document.createElement("img");
-        img.alt = "";
-        img.src = makeGalleryVignette(i);
-        tile.appendChild(img);
-        grid.appendChild(tile);
-
-        probeImage(candidates, (url) => {
-          loadedGalleryUrls[i] = url;
-          img.src = url;
-          tile.classList.add("has-photo");
-          tile.addEventListener("click", () => openGalleryLightbox(i));
-        });
-      });
-
-      const qrImg = document.getElementById("qrImage");
-      const qrModalImg = document.getElementById("qrModalImg");
-      const qrGraphic = makeQrGraphic();
-      qrImg.src = qrGraphic;
-      qrModalImg.src = qrGraphic;
-      probeImage(CONFIG.qrCandidates, (url) => {
-        resolvedQrUrl = url;
-        qrImg.src = url;
-        qrModalImg.src = url;
-      });
-    }
-
-    function initCountdownAndCalendar() {
-      const target = new Date(CONFIG.eventTargetISO).getTime();
-      const fmt = (n) => String(Math.max(0, n)).padStart(2, "0");
-      function tick() {
-        const diff = target - Date.now();
-        if (diff <= 0) {
-          document.getElementById("countdownGrid").classList.add("hidden");
-          document.getElementById("countdownDoneMsg").classList.remove("hidden");
-          return;
-        }
-        document.getElementById("cdDays").textContent = fmt(Math.floor(diff / 86400000));
-        document.getElementById("cdHours").textContent = fmt(Math.floor((diff % 86400000) / 3600000));
-        document.getElementById("cdMins").textContent = fmt(Math.floor((diff % 3600000) / 60000));
-        document.getElementById("cdSecs").textContent = fmt(Math.floor((diff % 60000) / 1000));
-      }
-      tick();
-      setInterval(tick, 1000);
-
-      const params = new URLSearchParams({
+      // 3. Google Calendar link (single button, no .ics)
+      const calParams = new URLSearchParams({
         action: "TEMPLATE",
         text: CONFIG.calendar.title,
         dates: `${CONFIG.calendar.startUTC}/${CONFIG.calendar.endUTC}`,
+        location: CONFIG.calendar.location,
         details: CONFIG.calendar.details,
-        location: CONFIG.calendar.location
+        ctz: "Asia/Jakarta"
       });
-      document.getElementById("gcalLink").href = `https://calendar.google.com/calendar/render?${params.toString()}`;
-    }
+      document.getElementById("calBtn").href = `https://calendar.google.com/calendar/render?${calParams.toString()}`;
 
-    function initEvents() {
-      document.getElementById("openInvitationBtn").addEventListener("click", () => {
-        document.getElementById("coverGate").classList.add("is-opened");
+      // 4. Live Real-Time Countdown (+07:00 WIB)
+      const targetMs = new Date(CONFIG.eventTargetISO).getTime();
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMinutes = document.getElementById("cdMinutes");
+      const cdSeconds = document.getElementById("cdSeconds");
+      const cdStatus = document.getElementById("cdStatus");
+      const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
+
+      function tickCountdown() {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          cdDays.textContent = "00";
+          cdHours.textContent = "00";
+          cdMinutes.textContent = "00";
+          cdSeconds.textContent = "00";
+          cdStatus.textContent = "Alhamdulillah, rangkaian acara telah tiba.";
+          cdStatus.style.display = "block";
+          return;
+        }
+        cdDays.textContent = pad(diff / 86400000);
+        cdHours.textContent = pad((diff % 86400000) / 3600000);
+        cdMinutes.textContent = pad((diff % 3600000) / 60000);
+        cdSeconds.textContent = pad((diff % 60000) / 1000);
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      // 5. Cover Gate & Audio
+      const coverGate = document.getElementById("coverGate");
+      const bottomNav = document.getElementById("bottomNav");
+      document.getElementById("openBtn").addEventListener("click", () => {
+        coverGate.classList.add("is-open");
         document.body.classList.remove("gate-locked");
-        audio.play(false);
+        bottomNav.classList.add("is-visible");
+        WeddingAudioEngine.play(true);
+        window.scrollTo({ top: 0, behavior: "auto" });
       });
 
-      document.getElementById("audioBtn").addEventListener("click", () => audio.toggle());
-
-      document.getElementById("copyAkadBtn").addEventListener("click", () => {
-        copyAddress(`${CONFIG.akad.venue}, ${CONFIG.akad.address}`);
-      });
-      document.getElementById("copyResepsiBtn").addEventListener("click", () => {
-        copyAddress(`${CONFIG.resepsi.venue}, ${CONFIG.resepsi.address}`);
+      document.getElementById("audioBtn").addEventListener("click", () => {
+        WeddingAudioEngine.toggle();
       });
 
+      // 6. Ambient Bokeh Dots
+      const bokehLayer = document.getElementById("bokehLayer");
+      for (let i = 0; i < 16; i++) {
+        const d = document.createElement("span");
+        d.className = "bokeh-dot";
+        const size = 4 + Math.random() * 11;
+        d.style.width = `${size}px`;
+        d.style.height = `${size}px`;
+        d.style.left = `${Math.random() * 100}%`;
+        d.style.animationDuration = `${11 + Math.random() * 14}s`;
+        d.style.animationDelay = `${-Math.random() * 20}s`;
+        bokehLayer.appendChild(d);
+      }
+
+      // 7. Lightbox Logic (Shared by Portraits & Gallery)
+      const lbModal = document.getElementById("lightboxModal");
+      const lbImg = document.getElementById("lbImg");
+      const lbPrev = document.getElementById("lbPrev");
+      const lbNext = document.getElementById("lbNext");
+      let lbList = [];
+      let lbIndex = 0;
+
+      function openLightbox(list, startIdx) {
+        if (!list.length) return;
+        lbList = list;
+        lbIndex = startIdx;
+        lbImg.src = lbList[lbIndex];
+        const multi = lbList.length > 1;
+        lbPrev.classList.toggle("hidden", !multi);
+        lbNext.classList.toggle("hidden", !multi);
+        lbModal.classList.add("is-open");
+      }
+
+      function closeLightbox() {
+        lbModal.classList.remove("is-open");
+        lbImg.src = "";
+      }
+
+      function shiftLightbox(dir) {
+        if (lbList.length <= 1) return;
+        lbIndex = (lbIndex + dir + lbList.length) % lbList.length;
+        lbImg.src = lbList[lbIndex];
+      }
+
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", (e) => { e.stopPropagation(); shiftLightbox(-1); });
+      lbNext.addEventListener("click", (e) => { e.stopPropagation(); shiftLightbox(1); });
+      lbModal.addEventListener("click", (e) => { if (e.target === lbModal) closeLightbox(); });
+
+      // 8. Couple Portraits (Ariq1.jpeg & Eggy1.jpeg)
+      const loadedPortraits = [];
+      probeImage(CONFIG.groomPhotoCandidates, (url) => {
+        const img = document.getElementById("groomImg");
+        img.src = url;
+        img.style.display = "block";
+        document.getElementById("groomMono").style.display = "none";
+        const idx = loadedPortraits.push(url) - 1;
+        img.addEventListener("click", () => openLightbox(loadedPortraits, loadedPortraits.indexOf(url) >= 0 ? loadedPortraits.indexOf(url) : idx));
+      });
+      probeImage(CONFIG.bridePhotoCandidates, (url) => {
+        const img = document.getElementById("brideImg");
+        img.src = url;
+        img.style.display = "block";
+        document.getElementById("brideMono").style.display = "none";
+        const idx = loadedPortraits.push(url) - 1;
+        img.addEventListener("click", () => openLightbox(loadedPortraits, loadedPortraits.indexOf(url) >= 0 ? loadedPortraits.indexOf(url) : idx));
+      });
+
+      // 9. Textless 6-Photo Gallery (foto1.jpeg – foto6.jpeg)
+      const galleryGrid = document.getElementById("galleryGrid");
+      const galleryLoaded = new Array(CONFIG.gallery.length).fill(null);
+
+      CONFIG.gallery.forEach((candidates, i) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "gallery-tile";
+        tile.setAttribute("aria-label", `Foto ${i + 1}`);
+        tile.innerHTML = `${GALLERY_ART[i]}<img alt="" />`;
+        galleryGrid.appendChild(tile);
+
+        probeImage(candidates, (url) => {
+          const img = tile.querySelector("img");
+          const art = tile.querySelector("svg.tile-art");
+          img.src = url;
+          img.style.display = "block";
+          if (art) art.style.display = "none";
+          tile.classList.add("has-photo");
+          galleryLoaded[i] = url;
+
+          tile.addEventListener("click", () => {
+            const available = galleryLoaded.filter(Boolean);
+            const pos = available.indexOf(url);
+            if (pos >= 0) openLightbox(available, pos);
+          });
+        });
+      });
+
+      // 10. QR Code Gift (Centered, NO Bank Account Numbers, NO Upload Hints)
+      let qrLoadedUrl = null;
+      const qrImg = document.getElementById("qrImg");
+      const qrPlaceholder = document.getElementById("qrPlaceholder");
       const qrModal = document.getElementById("qrModal");
-      const openQr = () => qrModal.classList.add("open");
-      const closeQr = () => qrModal.classList.remove("open");
-      document.getElementById("zoomQrBtn").addEventListener("click", openQr);
-      document.getElementById("qrFrame").addEventListener("click", openQr);
-      document.getElementById("qrFrame").addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openQr(); }
-      });
-      document.getElementById("qrModalClose").addEventListener("click", closeQr);
-      qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQr(); });
+      const qrModalImg = document.getElementById("qrModalImg");
+      const qrModalPlaceholder = document.getElementById("qrModalPlaceholder");
 
-      document.getElementById("downloadQrBtn").addEventListener("click", () => {
-        if (!resolvedQrUrl) {
+      probeImage(CONFIG.qrCandidates, (url) => {
+        qrLoadedUrl = url;
+        qrImg.src = url;
+        qrImg.style.display = "block";
+        qrPlaceholder.style.display = "none";
+
+        qrModalImg.src = url;
+        qrModalImg.style.display = "block";
+        qrModalPlaceholder.style.display = "none";
+      });
+
+      function openQrModal() {
+        qrModal.classList.add("is-open");
+      }
+
+      function closeQrModal() {
+        qrModal.classList.remove("is-open");
+      }
+
+      document.getElementById("qrFrame").addEventListener("click", openQrModal);
+      document.getElementById("qrFrame").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openQrModal();
+        }
+      });
+      document.getElementById("qrZoomBtn").addEventListener("click", openQrModal);
+      document.getElementById("qrModalClose").addEventListener("click", closeQrModal);
+      qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQrModal(); });
+
+      document.getElementById("qrDownloadBtn").addEventListener("click", () => {
+        if (!qrLoadedUrl) {
           showToast("Kode QR belum tersedia.");
           return;
         }
         const a = document.createElement("a");
-        a.href = resolvedQrUrl;
-        a.download = "kode-qr";
+        a.href = qrLoadedUrl;
+        a.download = "QR-Ariq-Eggy.jpeg";
         document.body.appendChild(a);
         a.click();
-        a.remove();
+        document.body.removeChild(a);
       });
 
-      document.getElementById("lbClose").addEventListener("click", closeLightbox);
-      document.getElementById("lbPrev").addEventListener("click", () => stepGallery(-1));
-      document.getElementById("lbNext").addEventListener("click", () => stepGallery(1));
-      document.getElementById("lightbox").addEventListener("click", (e) => {
-        if (e.target.id === "lightbox") closeLightbox();
-      });
-
+      // Keyboard Shortcuts
       document.addEventListener("keydown", (e) => {
-        if (qrModal.classList.contains("open") && e.key === "Escape") { closeQr(); return; }
-        if (!document.getElementById("lightbox").classList.contains("open")) return;
-        if (e.key === "Escape") closeLightbox();
-        if (e.key === "ArrowLeft") stepGallery(-1);
-        if (e.key === "ArrowRight") stepGallery(1);
+        if (e.key === "Escape") {
+          closeLightbox();
+          closeQrModal();
+        } else if (lbModal.classList.contains("is-open")) {
+          if (e.key === "ArrowLeft") shiftLightbox(-1);
+          if (e.key === "ArrowRight") shiftLightbox(1);
+        }
       });
 
-      window.addEventListener("scroll", () => {
-        const doc = document.documentElement;
-        const max = doc.scrollHeight - doc.clientHeight;
-        document.getElementById("readingProgress").style.width = `${max > 0 ? (doc.scrollTop / max) * 100 : 0}%`;
-      }, { passive: true });
-
+      // 11. Scroll Reveal Observer
       const revObs = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) { en.target.classList.add("is-visible"); revObs.unobserve(en.target); }
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            revObs.unobserve(entry.target);
+          }
         });
       }, { threshold: 0.14 });
       document.querySelectorAll(".reveal").forEach((el) => revObs.observe(el));
 
-      const navLinks = document.querySelectorAll(".dock-link");
-      const secObs = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            navLinks.forEach((l) => l.classList.toggle("active", l.dataset.sec === en.target.id));
+      // 12. Active Bottom Nav Highlighting
+      const navItems = Array.from(document.querySelectorAll(".nav-item"));
+      const sections = navItems.map((n) => document.getElementById(n.dataset.section)).filter(Boolean);
+      const navObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navItems.forEach((item) => {
+              item.classList.toggle("active", item.dataset.section === entry.target.id);
+            });
           }
         });
-      }, { rootMargin: "-35% 0px -50% 0px" });
-      ["beranda", "mempelai", "acara", "galeri", "kado"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) secObs.observe(el);
-      });
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      hydrate();
-      initParticles();
-      initCountdownAndCalendar();
-      initEvents();
+      }, { rootMargin: "-35% 0px -50% 0px", threshold: 0 });
+      sections.forEach((sec) => navObs.observe(sec));
     });
   </script>
 </body>
