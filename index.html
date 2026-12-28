@@ -57,75 +57,81 @@
       position: absolute; inset: 0; width: 100%; height: 100%;
       overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
       opacity: 0; pointer-events: none; visibility: hidden; z-index: 1;
-      will-change: transform, opacity;
     }
     .slide.is-active { opacity: 1; pointer-events: auto; visibility: visible; z-index: 10; }
-    .slide.is-exit-next { z-index: 8; animation: slideExitNext 0.9s var(--ease-lux) forwards; }
-    .slide.is-exit-prev { z-index: 8; animation: slideExitPrev 0.9s var(--ease-lux) forwards; }
-    .slide.is-enter-next { z-index: 12; animation: slideEnterNext 0.9s var(--ease-lux) forwards; }
-    .slide.is-enter-prev { z-index: 12; animation: slideEnterPrev 0.9s var(--ease-lux) forwards; }
-
-    @keyframes slideExitNext { from { opacity: 1; transform: translate3d(0,0,0) scale(1); } to { opacity: 0; transform: translate3d(-12%,0,0) scale(0.96); } }
-    @keyframes slideExitPrev { from { opacity: 1; transform: translate3d(0,0,0) scale(1); } to { opacity: 0; transform: translate3d(12%,0,0) scale(0.96); } }
-    @keyframes slideEnterNext { from { opacity: 0; transform: translate3d(14%,0,0) scale(0.98); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
-    @keyframes slideEnterPrev { from { opacity: 0; transform: translate3d(-14%,0,0) scale(0.98); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
 
     .slide-body {
       position: relative; z-index: 3; min-height: 100%;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: calc(64px + env(safe-area-inset-top)) 20px calc(92px + env(safe-area-inset-bottom));
+      padding: calc(66px + env(safe-area-inset-top)) 20px calc(38px + env(safe-area-inset-bottom));
     }
     .slide-content { width: 100%; text-align: center; }
 
-    .s-anim { opacity: 0; transform: translateY(18px); transition: opacity 0.72s var(--ease-lux), transform 0.72s var(--ease-lux); transition-delay: var(--d, 0ms); }
-    .slide.is-revealed .s-anim { opacity: 1; transform: translateY(0); }
+    .s-anim {
+      opacity: 0; transform: translateY(20px) scale(0.98);
+      transition: opacity 0.72s var(--ease-lux), transform 0.72s var(--ease-lux);
+      transition-delay: var(--d, 0ms);
+    }
+    .slide.is-revealed .s-anim { opacity: 1; transform: translateY(0) scale(1); }
 
-    /* TRANSITION VEIL & SPARKS */
-    .transition-veil { position: absolute; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; opacity: 0; }
-    .transition-veil .veil-tint {
-      position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(235, 211, 163, 0.22) 0%, rgba(18, 14, 12, 0.65) 100%);
-      opacity: 0;
+    /* GLAMOUR CURTAIN TRANSITION OVERLAY (SAMA SEPERTI BUKA UNDANGAN) */
+    .glamour-curtain-overlay {
+      position: absolute; inset: 0; z-index: 110; pointer-events: none;
+      overflow: hidden; opacity: 0; visibility: hidden;
     }
-    .transition-veil .veil-beam {
-      position: absolute; top: -20%; bottom: -20%; width: 42%; left: -45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 248, 228, 0.34), transparent);
-      transform: skewX(-18deg);
+    .glamour-curtain-overlay.is-active { opacity: 1; visibility: visible; }
+    .gc-panel {
+      position: absolute; top: 0; bottom: 0; width: 51%;
+      will-change: transform;
+      transition: transform 0.58s var(--ease-curtain);
     }
-    .transition-veil .veil-horizon {
-      position: absolute; left: 0; right: 0; top: 50%; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-100), transparent);
-      transform: scaleX(0); opacity: 0;
+    .gc-left {
+      left: 0; transform: translate3d(-102%, 0, 0);
+      border-right: 1.5px solid rgba(216, 183, 122, 0.58);
+      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.65);
+      background: repeating-linear-gradient(90deg, rgba(255, 253, 249, 0.03) 0px, rgba(0, 0, 0, 0.16) 28px, rgba(107, 81, 61, 0.16) 56px, rgba(0, 0, 0, 0.2) 84px), linear-gradient(160deg, #0E0A08 0%, #241913 55%, #120E0C 100%);
     }
-    .transition-veil .veil-diamond {
-      position: absolute; left: 50%; top: 50%; width: 14px; height: 14px;
-      background: var(--gold-100); transform: translate(-50%, -50%) rotate(45deg) scale(0);
-      box-shadow: 0 0 24px 8px rgba(235, 211, 163, 0.65); opacity: 0;
+    .gc-right {
+      right: 0; transform: translate3d(102%, 0, 0);
+      border-left: 1.5px solid rgba(216, 183, 122, 0.58);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.65);
+      background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0px, rgba(107, 81, 61, 0.16) 28px, rgba(0, 0, 0, 0.16) 56px, rgba(255, 253, 249, 0.03) 84px), linear-gradient(200deg, #0E0A08 0%, #241913 55%, #120E0C 100%);
     }
-    .transition-veil.is-sweeping-next, .transition-veil.is-sweeping-prev { opacity: 1; }
-    .transition-veil.is-sweeping-next .veil-beam { animation: beamRight 0.9s var(--ease-lux) forwards; }
-    .transition-veil.is-sweeping-prev .veil-beam { animation: beamLeft 0.9s var(--ease-lux) forwards; }
-    .transition-veil.is-sweeping-next .veil-tint, .transition-veil.is-sweeping-prev .veil-tint { animation: veilFade 0.9s ease forwards; }
-    .transition-veil.is-sweeping-next .veil-horizon, .transition-veil.is-sweeping-prev .veil-horizon { animation: horizonFlash 0.8s var(--ease-lux) forwards; }
-    .transition-veil.is-sweeping-next .veil-diamond, .transition-veil.is-sweeping-prev .veil-diamond { animation: diamondFlash 0.8s var(--ease-lux) forwards; }
+    .glamour-curtain-overlay.is-closing .gc-left,
+    .glamour-curtain-overlay.is-closing .gc-right { transform: translate3d(0, 0, 0); }
 
-    @keyframes beamRight { from { left: -45%; } to { left: 115%; } }
-    @keyframes beamLeft { from { left: 115%; } to { left: -45%; } }
-    @keyframes veilFade { 0% { opacity: 0; } 35% { opacity: 0.75; } 100% { opacity: 0; } }
-    @keyframes horizonFlash { 0% { transform: scaleX(0); opacity: 0; } 40% { transform: scaleX(1); opacity: 0.9; } 100% { transform: scaleX(1.2); opacity: 0; } }
-    @keyframes diamondFlash { 0% { transform: translate(-50%, -50%) rotate(45deg) scale(0); opacity: 0; } 38% { transform: translate(-50%, -50%) rotate(45deg) scale(1.1); opacity: 1; } 100% { transform: translate(-50%, -50%) rotate(45deg) scale(0); opacity: 0; } }
+    .gc-seam {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; z-index: 3; opacity: 0;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent 0%, #FFFDF9 48%, #EBD3A3 56%, transparent 100%);
+      box-shadow: 0 0 28px 10px rgba(235, 211, 163, 0.8);
+    }
+    .glamour-curtain-overlay.is-flash .gc-seam { animation: seamBurst 0.65s var(--ease-lux) forwards; }
+    .gc-badge {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.8);
+      z-index: 4; opacity: 0; text-align: center;
+      font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600;
+      letter-spacing: 0.16em; color: var(--gold-100);
+      transition: opacity 0.28s ease, transform 0.4s var(--ease-lux);
+    }
+    .glamour-curtain-overlay.is-closing .gc-badge { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
     .spark {
       position: absolute; border-radius: 50%; background: var(--gold-100);
-      box-shadow: 0 0 10px rgba(235, 211, 163, 0.9);
+      box-shadow: 0 0 10px rgba(235, 211, 163, 0.95); z-index: 5;
       animation: sparkFly 0.95s var(--ease-lux) forwards;
     }
     @keyframes sparkFly {
       0% { transform: translate(0, 0) scale(1); opacity: 1; }
       100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
     }
+    @keyframes seamBurst {
+      0% { opacity: 0; transform: translateX(-50%) scaleY(0.15); }
+      35% { opacity: 1; transform: translateX(-50%) scaleY(1); }
+      100% { opacity: 0; transform: translateX(-50%) scaleX(10); }
+    }
 
-    /* STACKED COUPLE LOCKUP (SAFE FOR g, y, q DESCENDERS) */
+    /* STACKED COUPLE LOCKUP */
     .couple-lockup { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; width: 100%; }
     .couple-lockup .cname {
       display: inline-block; font-family: var(--font-serif); font-weight: 600;
@@ -213,11 +219,13 @@
     .btn-espresso { background: linear-gradient(135deg, #2B211B 0%, #16110E 100%); color: var(--ivory); box-shadow: 0 6px 16px rgba(18, 14, 12, 0.22); }
     .btn-outline-espresso { background: transparent; color: var(--espresso); border: 1px solid var(--taupe-mid); }
     .btn-outline-espresso:hover { background: rgba(79, 58, 43, 0.08); }
-    .btn-ghost-next {
-      background: transparent; color: var(--gold-100); border: 1px solid rgba(216, 183, 122, 0.42);
-      font-size: 0.75rem; min-height: 36px; padding: 6px 16px; margin-top: 14px;
+
+    /* BARIS TOMBOL NAVIGASI DI DALAM MASING-MASING SLIDE */
+    .slide-nav-actions {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 10px; margin-top: 22px; width: 100%;
     }
-    .btn-ghost-next:hover { background: rgba(216, 183, 122, 0.12); }
+    .slide-nav-actions .btn { min-height: 40px; padding: 9px 18px; font-size: 0.78rem; }
 
     /* COVER GATE — DOUBLE VELVET BALLROOM CURTAIN */
     .cover-gate { position: absolute; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; pointer-events: auto; }
@@ -232,7 +240,6 @@
       right: 0; border-left: 1.5px solid rgba(216, 183, 122, 0.48); box-shadow: -12px 0 40px rgba(0, 0, 0, 0.65);
       background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0px, rgba(107, 81, 61, 0.16) 28px, rgba(0, 0, 0, 0.16) 56px, rgba(255, 253, 249, 0.03) 84px), linear-gradient(200deg, #0E0A08 0%, #241913 55%, #120E0C 100%);
     }
-
     .gate-seam-glow {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; z-index: 2; opacity: 0; pointer-events: none;
       transform: translateX(-50%);
@@ -240,11 +247,6 @@
       box-shadow: 0 0 28px 8px rgba(235, 211, 163, 0.72);
     }
     .cover-gate.is-opening .gate-seam-glow { animation: seamBurst 0.9s var(--ease-lux) forwards; }
-    @keyframes seamBurst {
-      0% { opacity: 0; transform: translateX(-50%) scaleY(0.1); }
-      28% { opacity: 1; transform: translateX(-50%) scaleY(1); }
-      100% { opacity: 0; transform: translateX(-50%) scaleX(8); }
-    }
     .cover-gate.is-opening .gate-curtain-left { transform: translate3d(-104%, 0, 0); }
     .cover-gate.is-opening .gate-curtain-right { transform: translate3d(104%, 0, 0); }
 
@@ -281,35 +283,17 @@
     .gate-audience .lead { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--taupe-soft); line-height: 1.5; margin-bottom: 6px; }
     .gate-audience .who { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600; color: var(--ivory); line-height: 1.35; }
 
-    /* FLOATING TOP BAR */
-    .floating-top-bar {
-      position: absolute; top: 0; left: 0; right: 0; z-index: 65;
-      padding: calc(12px + env(safe-area-inset-top)) 14px 0;
-      display: flex; align-items: center; gap: 10px;
-      pointer-events: none; opacity: 0; transition: opacity 0.6s ease;
-    }
-    .floating-top-bar.is-visible { opacity: 1; }
-
-    .progress-track {
-      flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px;
-      padding: 6px 8px; border-radius: 999px; pointer-events: auto;
-      background: rgba(18, 14, 12, 0.56); border: 1px solid rgba(216, 183, 122, 0.24);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    }
-    .progress-seg { position: relative; height: 3.5px; border-radius: 999px; background: rgba(235, 211, 163, 0.26); border: none; cursor: pointer; overflow: hidden; }
-    .progress-seg::after { content: ""; position: absolute; inset: 0; background: var(--gold-grad); transform: scaleX(0); transform-origin: left center; transition: transform 0.6s var(--ease-lux); }
-    .progress-seg.is-done::after, .progress-seg.is-active::after { transform: scaleX(1); }
-    .progress-seg.is-active { box-shadow: 0 0 8px rgba(235, 211, 163, 0.65); }
-
+    /* HANYA TOMBOL AUDIO DI POJOK KANAN ATAS */
     .audio-btn {
-      pointer-events: auto; position: relative; flex-shrink: 0; width: 40px; height: 40px;
-      border-radius: 50%; border: 1.5px solid var(--gold-200); color: var(--gold-100);
+      position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; z-index: 65;
+      width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--gold-200); color: var(--gold-100);
       background: linear-gradient(145deg, rgba(43, 30, 22, 0.92), rgba(18, 14, 12, 0.92));
       display: flex; align-items: center; justify-content: center; cursor: pointer;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      transition: transform 0.25s ease;
+      opacity: 0; pointer-events: none; transition: opacity 0.6s ease, transform 0.25s ease;
     }
+    .audio-btn.is-visible { opacity: 1; pointer-events: auto; }
     .audio-btn:active { transform: scale(0.92); }
     .audio-btn svg { width: 17px; height: 17px; }
     .audio-btn.is-playing svg { animation: spinSlow 6s linear infinite; }
@@ -317,50 +301,12 @@
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes ringPulse { 0% { transform: scale(0.92); opacity: 0.75; } 100% { transform: scale(1.28); opacity: 0; } }
 
-    /* SIDE ARROWS */
-    .slide-arrow {
-      position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px;
-      border-radius: 50%; border: 1px solid rgba(216, 183, 122, 0.48);
-      background: rgba(20, 15, 12, 0.62); color: var(--gold-100);
-      display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 55;
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      opacity: 0; pointer-events: none; transition: opacity 0.35s ease, transform 0.25s ease, background 0.25s ease;
-    }
-    .slide-arrow.prev { left: 6px; }
-    .slide-arrow.next { right: 6px; }
-    .slide-arrow.is-visible { opacity: 0.8; pointer-events: auto; }
-    .slide-arrow.is-visible:hover { opacity: 1; background: rgba(27, 21, 18, 0.9); transform: translateY(-50%) scale(1.06); }
-    .slide-arrow.is-disabled { opacity: 0 !important; pointer-events: none !important; }
-
-    /* BOTTOM NAV */
-    .bottom-nav {
-      position: absolute; bottom: calc(10px + env(safe-area-inset-bottom)); left: 50%;
-      transform: translateX(-50%); width: calc(100% - 24px); max-width: 446px; z-index: 65;
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 6px; border-radius: 999px;
-      background: rgba(20, 15, 12, 0.9); border: 1px solid rgba(216, 183, 122, 0.36);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
-    }
-    .bottom-nav.is-visible { opacity: 1; pointer-events: auto; }
-    .nav-item {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      padding: 7px 4px; border-radius: 999px; color: var(--taupe-soft); text-decoration: none;
-      font-size: 0.61rem; font-weight: 500; letter-spacing: 0.02em; cursor: pointer;
-      transition: color 0.3s ease, background 0.35s ease;
-    }
-    .nav-item svg { width: 16px; height: 16px; }
-    .nav-item.active { color: var(--charcoal); background: var(--gold-grad); font-weight: 600; }
-
     /* SLIDE BACKGROUNDS & TYPOGRAPHY */
     .section-title { font-family: var(--font-serif); font-size: 1.86rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.02em; }
     .section-subtitle { font-size: 0.82rem; line-height: 1.56; max-width: 330px; margin: 0 auto; }
 
     .sec-hero {
-      background:
-        radial-gradient(ellipse at 50% 18%, rgba(216, 183, 122, 0.24) 0%, transparent 50%),
-        radial-gradient(ellipse at 12% 85%, rgba(181, 165, 146, 0.16) 0%, transparent 45%),
-        linear-gradient(180deg, #1B1410 0%, #3F2D21 48%, #261B14 100%);
+      background: radial-gradient(ellipse at 50% 18%, rgba(216, 183, 122, 0.24) 0%, transparent 50%), radial-gradient(ellipse at 12% 85%, rgba(181, 165, 146, 0.16) 0%, transparent 45%), linear-gradient(180deg, #1B1410 0%, #3F2D21 48%, #261B14 100%);
     }
     .hero-arch {
       position: relative; z-index: 4; width: 100%; padding: 30px 18px 26px;
@@ -379,10 +325,7 @@
     .hero-quote-ref { display: block; margin-top: 8px; font-family: var(--font-sans); font-style: normal; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-200); }
 
     .sec-mempelai {
-      background:
-        radial-gradient(circle at 85% 10%, rgba(216, 183, 122, 0.2), transparent 44%),
-        radial-gradient(circle at 12% 85%, rgba(181, 165, 146, 0.22), transparent 44%),
-        linear-gradient(180deg, #FCF8F1 0%, #F4ECE0 100%);
+      background: radial-gradient(circle at 85% 10%, rgba(216, 183, 122, 0.2), transparent 44%), radial-gradient(circle at 12% 85%, rgba(181, 165, 146, 0.22), transparent 44%), linear-gradient(180deg, #FCF8F1 0%, #F4ECE0 100%);
       color: var(--espresso);
     }
     .sec-mempelai .eyebrow { color: var(--mocha-light); }
@@ -411,9 +354,7 @@
     .couple-and { font-family: var(--font-script); font-size: 2.45rem; line-height: 1; color: var(--gold-300); margin: -2px 0; }
 
     .sec-acara {
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(216, 183, 122, 0.22) 0%, transparent 52%),
-        linear-gradient(180deg, #2D2017 0%, #4E392A 50%, #2B1F16 100%);
+      background: radial-gradient(ellipse at 50% 0%, rgba(216, 183, 122, 0.22) 0%, transparent 52%), linear-gradient(180deg, #2D2017 0%, #4E392A 50%, #2B1F16 100%);
       color: var(--ivory);
     }
     .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px auto 14px; max-width: 348px; }
@@ -439,10 +380,7 @@
     .event-actions .btn { min-height: 36px; padding: 7px 15px; font-size: 0.75rem; }
 
     .sec-galeri {
-      background:
-        repeating-linear-gradient(0deg, rgba(79, 58, 43, 0.025) 0px, rgba(79, 58, 43, 0.025) 1px, transparent 1px, transparent 6px),
-        repeating-linear-gradient(90deg, rgba(79, 58, 43, 0.02) 0px, rgba(79, 58, 43, 0.02) 1px, transparent 1px, transparent 6px),
-        linear-gradient(180deg, #E8E0D4 0%, #DCD2C4 100%);
+      background: repeating-linear-gradient(0deg, rgba(79, 58, 43, 0.025) 0px, rgba(79, 58, 43, 0.025) 1px, transparent 1px, transparent 6px), repeating-linear-gradient(90deg, rgba(79, 58, 43, 0.02) 0px, rgba(79, 58, 43, 0.02) 1px, transparent 1px, transparent 6px), linear-gradient(180deg, #E8E0D4 0%, #DCD2C4 100%);
       color: var(--espresso);
     }
     .sec-galeri .eyebrow { color: var(--mocha-light); }
@@ -459,9 +397,7 @@
     .gallery-tile.has-photo:hover img { transform: scale(1.06); }
 
     .sec-kado {
-      background:
-        radial-gradient(circle at 50% 35%, rgba(107, 81, 61, 0.36) 0%, transparent 60%),
-        linear-gradient(180deg, #16110E 0%, #2A1F18 52%, #130F0C 100%);
+      background: radial-gradient(circle at 50% 35%, rgba(107, 81, 61, 0.36) 0%, transparent 60%), linear-gradient(180deg, #16110E 0%, #2A1F18 52%, #130F0C 100%);
       color: var(--ivory);
     }
     .gift-card {
@@ -484,9 +420,7 @@
       background: var(--ivory-pure); border: 2px solid var(--gold-200); border-radius: 20px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.54), 0 0 0 4px rgba(216, 183, 122, 0.13);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
-      transition: transform 0.28s var(--ease-lux);
     }
-    .qr-frame:hover { transform: translateY(-2px); }
     .qr-inner { width: 100%; border-radius: 10px; background: #FFFFFF; padding: 8px; display: flex; align-items: center; justify-content: center; }
     .qr-inner img { display: none; flex: 0 0 auto; width: auto; height: auto; max-width: min(204px, 100%); max-height: 270px; object-fit: contain; border-radius: 6px; }
     .qr-placeholder { width: 180px; height: 180px; border-radius: 10px; border: 1.5px dashed var(--gold-200); display: flex; align-items: center; justify-content: center; background: var(--ivory); }
@@ -495,10 +429,7 @@
     .gift-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; width: 100%; }
 
     .sec-penutup {
-      background:
-        radial-gradient(ellipse at 50% 24%, rgba(216, 183, 122, 0.18) 0%, transparent 52%),
-        radial-gradient(ellipse at 50% 80%, rgba(107, 81, 61, 0.28) 0%, transparent 60%),
-        linear-gradient(180deg, #16110E 0%, #0C0908 100%);
+      background: radial-gradient(ellipse at 50% 24%, rgba(216, 183, 122, 0.18) 0%, transparent 52%), radial-gradient(ellipse at 50% 80%, rgba(107, 81, 61, 0.28) 0%, transparent 60%), linear-gradient(180deg, #16110E 0%, #0C0908 100%);
       color: var(--ivory);
     }
     .closing-card {
@@ -509,1119 +440,624 @@
     }
     .footer-note { max-width: 310px; margin: 12px auto 18px; font-size: 0.86rem; line-height: 1.72; color: var(--taupe-light); }
     .footer-salam { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; color: var(--gold-100); margin-bottom: 14px; }
-    .footer-by { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--taupe); margin: 12px 0 6px; }
-
-    /* MODALS (LIGHTBOX & QR ZOOM) */
-    .modal-overlay {
-      position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; z-index: 200; display: none;
-      padding: calc(70px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
-      background: rgba(12, 9, 8, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    .footer-by { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--taupe); margin: 12px 0 6px; }/* MODALS & TOAST */
+    .modal-backdrop {
+      position: absolute; inset: 0; z-index: 150;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: rgba(12, 9, 8, 0.84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
     }
-    .modal-overlay.is-open { display: flex; animation: fadeIn 0.28s ease; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
+    .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      position: relative; width: 100%; max-width: 380px; border-radius: 22px; padding: 18px;
+      background: linear-gradient(180deg, #241B16 0%, #16110E 100%);
+      border: 1px solid rgba(216, 183, 122, 0.55); box-shadow: var(--shadow-lux);
+      text-align: center; transform: scale(0.92); transition: transform 0.32s var(--ease-lux);
+    }
+    .modal-backdrop.is-open .modal-box { transform: scale(1); }
     .modal-close {
-      position: fixed; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right));
-      width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(216, 183, 122, 0.65);
-      background: rgba(27, 21, 18, 0.92); color: var(--gold-100); font-size: 1.5rem; line-height: 1;
-      display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 210;
-    }
-    .lightbox-img {
-      margin: auto; display: block; width: auto; height: auto; max-width: min(92vw, 460px);
-      max-height: calc(100dvh - 130px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-      border-radius: 16px; border: 1.5px solid rgba(216, 183, 122, 0.5);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); object-fit: contain;
-    }
-    .lb-nav {
-      position: fixed; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%;
-      border: 1px solid rgba(216, 183, 122, 0.6); background: rgba(27, 21, 18, 0.84);
-      color: var(--gold-100); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 205;
-    }
-    .lb-nav.prev { left: 12px; }
-    .lb-nav.next { right: 12px; }
-    .lb-nav.hidden { display: none; }
-
-    .qr-modal-box {
-      position: relative; width: fit-content; max-width: min(352px, calc(100vw - 32px));
-      margin: auto; padding: 14px; background: #FFFFFF; border: 2.5px solid var(--gold-200);
-      border-radius: 22px; box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68), 0 0 0 6px rgba(216, 183, 122, 0.14);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .qr-modal-box img {
-      display: none; flex: 0 0 auto; width: auto; height: auto; max-width: min(320px, calc(100vw - 68px));
-      max-height: calc(100dvh - 140px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-      object-fit: contain; border-radius: 8px;
-    }
-    .qr-modal-placeholder {
-      width: min(260px, calc(100vw - 68px)); aspect-ratio: 1 / 1; border-radius: 14px;
-      border: 2px dashed var(--gold-200); background: var(--ivory);
+      position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(216, 183, 122, 0.55); background: rgba(18, 14, 12, 0.82);
+      color: var(--gold-100); font-size: 1.15rem; line-height: 1; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
-    .qr-modal-placeholder svg { width: 68%; height: 68%; display: block; }
+    .modal-box img { width: 100%; max-height: 68vh; object-fit: contain; border-radius: 14px; background: #FFFDF9; }
+    .modal-caption { margin-top: 10px; font-family: var(--font-serif); font-size: 1.05rem; color: var(--gold-100); }
 
-    /* TOAST */
     .toast {
-      position: fixed; bottom: calc(82px + env(safe-area-inset-bottom)); left: 50%;
-      transform: translate(-50%, 16px); z-index: 250; padding: 10px 20px; border-radius: 999px;
-      background: rgba(20, 15, 12, 0.94); border: 1px solid var(--gold-200); color: var(--ivory);
-      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.02em;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52); opacity: 0; pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s var(--ease-lux); white-space: nowrap; max-width: 90vw;
+      position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 160;
+      transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+      padding: 10px 18px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      background: linear-gradient(135deg, #2B211B, #140F0C); color: var(--gold-100);
+      border: 1px solid rgba(216, 183, 122, 0.6); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      white-space: nowrap; transition: opacity 0.28s ease, transform 0.28s var(--ease-lux);
     }
     .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.15s !important; }
-      .bokeh-layer, .transition-veil .veil-beam, .transition-veil .veil-horizon, .transition-veil .veil-diamond { display: none; }
-      .s-anim { opacity: 1 !important; transform: none !important; }
-    }
   </style>
 </head>
 <body>
-
-  <!-- Reusable SVG Symbols (Chandelier & QR Placeholder) -->
-  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-    <defs>
-      <symbol id="sym-chandelier" viewBox="0 0 140 96">
-        <line x1="70" y1="0" x2="70" y2="22" stroke="#D8B77A" stroke-width="2" />
-        <circle cx="70" cy="24" r="4" fill="#EBD3A3" />
-        <path d="M26 52 Q70 28 114 52" stroke="#D8B77A" stroke-width="1.4" fill="none" />
-        <path d="M36 66 Q70 42 104 66" stroke="#EBD3A3" stroke-width="1.2" fill="none" />
-        <path d="M48 76 Q70 58 92 76" stroke="#D8B77A" stroke-width="1" fill="none" />
-        <circle cx="28" cy="54" r="2.2" fill="#FFFDF9" />
-        <circle cx="44" cy="44" r="2" fill="#FAF1DF" />
-        <circle cx="70" cy="36" r="2.5" fill="#FFFDF9" />
-        <circle cx="96" cy="44" r="2" fill="#FAF1DF" />
-        <circle cx="112" cy="54" r="2.2" fill="#FFFDF9" />
-        <circle cx="38" cy="68" r="2.1" fill="#FFFDF9" />
-        <circle cx="56" cy="56" r="2" fill="#EBD3A3" />
-        <circle cx="70" cy="52" r="2.5" fill="#FFFDF9" />
-        <circle cx="84" cy="56" r="2" fill="#EBD3A3" />
-        <circle cx="102" cy="68" r="2.1" fill="#FFFDF9" />
-        <path d="M70 74 L73 84 L70 90 L67 84 Z" fill="#FFFDF9" fill-opacity="0.92" />
-        <ellipse cx="26" cy="46" rx="2.2" ry="4" fill="#FFFDF9" />
-        <ellipse cx="46" cy="36" rx="2" ry="3.8" fill="#FAF1DF" />
-        <ellipse cx="94" cy="36" rx="2" ry="3.8" fill="#FAF1DF" />
-        <ellipse cx="114" cy="46" rx="2.2" ry="4" fill="#FFFDF9" />
-        <ellipse cx="70" cy="29" rx="2.4" ry="4.4" fill="#FFFDF9" />
-      </symbol>
-      <symbol id="sym-qr-ph" viewBox="0 0 120 120">
-        <rect x="10" y="10" width="36" height="36" rx="7" stroke="#1B1512" stroke-width="6" fill="none" />
-        <rect x="21" y="21" width="14" height="14" rx="2" fill="#1B1512" />
-        <rect x="74" y="10" width="36" height="36" rx="7" stroke="#1B1512" stroke-width="6" fill="none" />
-        <rect x="85" y="21" width="14" height="14" rx="2" fill="#1B1512" />
-        <rect x="10" y="74" width="36" height="36" rx="7" stroke="#1B1512" stroke-width="6" fill="none" />
-        <rect x="21" y="85" width="14" height="14" rx="2" fill="#1B1512" />
-        <rect x="52" y="52" width="16" height="16" rx="4" fill="#D8B77A" />
-        <rect x="76" y="76" width="14" height="14" rx="2" fill="#1B1512" />
-        <rect x="96" y="76" width="14" height="14" rx="2" fill="#1B1512" />
-        <rect x="76" y="96" width="14" height="14" rx="2" fill="#1B1512" />
-      </symbol>
-    </defs>
-  </svg>
-
-  <main class="app-shell">
-
-    <!-- Floating Top Progress Bar + Audio Disc -->
-    <div class="floating-top-bar" id="topBar">
-      <div class="progress-track" role="tablist" aria-label="Urutan Slide">
-        <button type="button" class="progress-seg is-active" data-go="0" aria-label="Beranda"></button>
-        <button type="button" class="progress-seg" data-go="1" aria-label="Mempelai"></button>
-        <button type="button" class="progress-seg" data-go="2" aria-label="Acara"></button>
-        <button type="button" class="progress-seg" data-go="3" aria-label="Galeri"></button>
-        <button type="button" class="progress-seg" data-go="4" aria-label="Kado Digital"></button>
-        <button type="button" class="progress-seg" data-go="5" aria-label="Penutup"></button>
-      </div>
-      <button type="button" class="audio-btn" id="audioBtn" aria-label="Putar atau jeda musik">
-        <svg id="audioIconPlay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>
-        </svg>
-        <svg id="audioIconMute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-          <path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Ambient Candlelight Bokeh -->
+  <div class="app-shell" id="appShell">
+    <!-- EFEK BOKEH EMAS -->
     <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
 
-    <!-- Side Arrows -->
-    <button type="button" class="slide-arrow prev" id="arrowPrev" aria-label="Slide sebelumnya">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    <!-- HANYA TOMBOL AUDIO DI POJOK KANAN ATAS -->
+    <button type="button" class="audio-btn" id="audioBtn" aria-label="Putar atau jeda musik">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
     </button>
-    <button type="button" class="slide-arrow next" id="arrowNext" aria-label="Slide berikutnya">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-    </button>
+    <audio id="bgMusic" loop preload="auto">
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
 
-    <!-- Glamorous Shimmer Transition Veil -->
-    <div class="transition-veil" id="transitionVeil" aria-hidden="true">
-      <div class="veil-tint"></div>
-      <div class="veil-beam"></div>
-      <div class="veil-horizon"></div>
-      <div class="veil-diamond"></div>
-      <div id="sparkBurst"></div>
+    <!-- OVERLAY TIRAI EMAS GLAMOUR (DIPAKAI SAAT PINDAH SLIDE) -->
+    <div class="glamour-curtain-overlay" id="glamourCurtain" aria-hidden="true">
+      <div class="gc-panel gc-left"></div>
+      <div class="gc-panel gc-right"></div>
+      <div class="gc-seam"></div>
+      <div class="gc-badge">A &amp; E</div>
     </div>
 
-    <!-- 6 ANIMATED LUXURY SLIDES STAGE -->
-    <div class="slides-stage" id="slidesStage">
+    <!-- COVER GATE (TIRAI PEMBUKA) -->
+    <section class="cover-gate" id="coverGate" aria-label="Sampul Undangan">
+      <div class="gate-curtain gate-curtain-left"></div>
+      <div class="gate-curtain gate-curtain-right"></div>
+      <div class="gate-seam-glow"></div>
+      <div class="gate-frame"></div>
 
-      <!-- SLIDE 1: BERANDA -->
-      <section id="beranda" class="slide sec-hero is-active" data-slide="0">
-        <svg class="drapery-layer" viewBox="0 0 480 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="drapeHero" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1B1512" />
-              <stop offset="70%" stop-color="#6B513D" stop-opacity="0.72" />
-              <stop offset="100%" stop-color="#B5A592" stop-opacity="0.32" />
-            </linearGradient>
-          </defs>
-          <path d="M0,0 L480,0 L480,38 C390,96 310,96 240,36 C170,96 90,96 0,38 Z" fill="url(#drapeHero)" />
-          <path d="M0,38 C90,96 170,96 240,36 C310,96 390,96 480,38" stroke="#EBD3A3" stroke-opacity="0.4" stroke-width="1.2" />
-        </svg>
+      <div class="gate-scroll">
+        <div class="gate-content">
+          <div class="chandelier-wrap">
+            <div class="chandelier-glow"></div>
+            <svg class="chandelier-svg" viewBox="0 0 120 82" fill="none" aria-hidden="true">
+              <line x1="60" y1="0" x2="60" y2="20" stroke="#D8B77A" stroke-width="1.8" />
+              <circle cx="60" cy="24" r="5" fill="#EBD3A3" />
+              <path d="M60 28 C44 28 30 36 22 46" stroke="#D8B77A" stroke-width="1.5" fill="none" />
+              <path d="M60 28 C76 28 90 36 98 46" stroke="#D8B77A" stroke-width="1.5" fill="none" />
+              <path d="M60 28 C48 36 42 46 38 56" stroke="#EBD3A3" stroke-width="1.2" fill="none" />
+              <path d="M60 28 C72 36 78 46 82 56" stroke="#EBD3A3" stroke-width="1.2" fill="none" />
+              <circle cx="22" cy="44" r="3" fill="#FFF5E2" />
+              <circle cx="38" cy="54" r="3" fill="#FFF5E2" />
+              <circle cx="60" cy="60" r="3.5" fill="#FFF5E2" />
+              <circle cx="82" cy="54" r="3" fill="#FFF5E2" />
+              <circle cx="98" cy="44" r="3" fill="#FFF5E2" />
+            </svg>
+          </div>
 
+          <div class="monogram-ring">A&amp;E</div>
+          <p class="eyebrow">The Wedding Of</p>
+
+          <div class="couple-lockup gold-text hero-size">
+            <span class="cname">Ariq Ghufran</span>
+            <span class="camp">&amp;</span>
+            <span class="cname">Eggy Fegri</span>
+          </div>
+
+          <div class="ornament-divider"><span></span></div>
+          <p class="gate-date">Sabtu, 09 Januari 2027</p>
+
+          <div class="gate-audience">
+            <p class="lead">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <p class="who" id="guestName">Tamu Undangan</p>
+          </div>
+
+          <button type="button" class="btn btn-gold" id="openInvitationBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Lihat Undangan</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES STAGE -->
+    <main class="slides-stage" id="slidesStage">
+      <!-- SLIDE 1: BERANDA / HERO -->
+      <section class="slide sec-hero is-active" data-slide="0" id="slide-0">
         <div class="slide-body">
           <div class="slide-content">
-            <div class="hero-arch s-anim" style="--d:80ms;">
-              <div class="chandelier-wrap s-anim" style="--d:160ms;margin-bottom:6px;" aria-hidden="true">
-                <div class="chandelier-glow" style="width:156px;height:118px;"></div>
-                <svg class="chandelier-svg" style="width:94px;" viewBox="0 0 140 96" fill="none"><use href="#sym-chandelier" /></svg>
-              </div>
-              <div class="eyebrow s-anim" style="--d:240ms;">The Wedding Of</div>
-              <div class="couple-lockup gold-text hero-size s-anim" style="--d:320ms;">
-                <span class="cname" data-bind="groomName">Ariq Ghufran</span>
+            <div class="hero-arch s-anim" style="--d: 80ms">
+              <p class="eyebrow">Walimatul 'Urs</p>
+              <div class="couple-lockup gold-text hero-size">
+                <span class="cname">Ariq Ghufran</span>
                 <span class="camp">&amp;</span>
-                <span class="cname" data-bind="brideName">Eggy Fegri</span>
+                <span class="cname">Eggy Fegri</span>
               </div>
-              <div class="s-anim" style="--d:400ms;">
-                <div class="hero-date-pill" data-bind="heroDateLabel">27 – 28 Maret 2027</div>
-              </div>
-              <div class="ornament-divider s-anim" style="--d:460ms;margin-top:18px;"><span></span></div>
-              <p class="hero-quote s-anim" style="--d:520ms;">
-                “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir.”
+              <div class="ornament-divider"><span></span></div>
+              <span class="hero-date-pill">Sabtu, 09 Januari 2027</span>
+              <p class="hero-quote">
+                &ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.&rdquo;
                 <span class="hero-quote-ref">QS. Ar-Rum : 21</span>
               </p>
-              <div class="s-anim" style="--d:600ms;">
-                <button type="button" class="btn btn-ghost-next" data-go="1">
-                  <span>Lihat Mempelai</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 2: MEMPELAI -->
-      <section id="mempelai" class="slide sec-mempelai" data-slide="1">
-        <div class="slide-body">
-          <div class="slide-content">
-            <div class="s-anim" style="--d:100ms;">
-              <div class="eyebrow">Pasangan Mempelai</div>
-              <p class="salam-ar">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
-              <p class="section-subtitle">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:</p>
-              <div class="ornament-divider dark"><span></span></div>
-            </div>
-            <div class="couple-cards">
-              <article class="person-card groom s-anim" style="--d:220ms;">
-                <div class="portrait-ring">
-                  <div class="portrait-circle"><span class="portrait-monogram" id="groomMono">A</span><img id="groomImg" alt="" /></div>
-                </div>
-                <h2 class="person-name" data-bind="groomName">Ariq Ghufran</h2>
-                <p class="person-role" data-bind="groomRole">Mempelai Pria</p>
-                <p class="person-parents" id="groomParents" style="display:none;"></p>
-              </article>
-              <div class="couple-and s-anim" style="--d:320ms;" aria-hidden="true">&amp;</div>
-              <article class="person-card bride s-anim" style="--d:400ms;">
-                <div class="portrait-ring">
-                  <div class="portrait-circle"><span class="portrait-monogram" id="brideMono">E</span><img id="brideImg" alt="" /></div>
-                </div>
-                <h2 class="person-name" data-bind="brideName">Eggy Fegri</h2>
-                <p class="person-role" data-bind="brideRole">Mempelai Wanita</p>
-                <p class="person-parents" id="brideParents" style="display:none;"></p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 3: ACARA & COUNTDOWN -->
-      <section id="acara" class="slide sec-acara" data-slide="2">
-        <div class="slide-body">
-          <div class="slide-content">
-            <div class="s-anim" style="--d:100ms;">
-              <div class="eyebrow">Menuju Hari Bahagia</div>
-              <h2 class="section-title">Rangkaian Acara</h2>
-              <div class="ornament-divider"><span></span></div>
             </div>
 
-            <div class="s-anim" style="--d:190ms;">
-              <div class="countdown-grid" aria-live="polite">
-                <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Hari</div></div>
-                <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Jam</div></div>
-                <div class="cd-box"><div class="cd-num" id="cdMinutes">00</div><div class="cd-lbl">Menit</div></div>
-                <div class="cd-box"><div class="cd-num" id="cdSeconds">00</div><div class="cd-lbl">Detik</div></div>
-              </div>
-              <p class="cd-status" id="cdStatus"></p>
-              <a class="btn btn-gold" id="calBtn" href="#" target="_blank" rel="noopener noreferrer" style="min-height:38px;padding:8px 18px;font-size:0.77rem;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                <span>Simpan ke Kalender</span>
-              </a>
-            </div>
-
-            <div class="event-cards">
-              <article class="event-card akad s-anim" style="--d:300ms;">
-                <div class="event-head">
-                  <div class="event-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="5"></circle><circle cx="15" cy="12" r="5"></circle></svg>
-                  </div>
-                  <h3 class="event-title" id="akadTitle">Akad Nikah</h3>
-                </div>
-                <div class="event-meta">
-                  <span class="event-date" id="akadDate">Sabtu, 27 Maret 2027</span>
-                  <span class="event-time" id="akadTime">08.00 – 10.00 WIB</span>
-                </div>
-                <p class="event-venue" id="akadVenue">Masjid Raya Baiturrahman</p>
-                <p class="event-address" id="akadAddress">Jl. Moh. Jam No.1, Kp. Baru, Kec. Baiturrahman, Kota Banda Aceh, Aceh</p>
-                <div class="event-actions">
-                  <a class="btn btn-espresso" id="akadMaps" href="#" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    <span>Buka Maps</span>
-                  </a>
-                  <button type="button" class="btn btn-outline-espresso" id="akadCopy">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                    <span>Salin Alamat</span>
-                  </button>
-                </div>
-              </article>
-
-              <article class="event-card resepsi s-anim" style="--d:410ms;">
-                <div class="event-head">
-                  <div class="event-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.3L12 16.5 5.8 21l2.4-7.3L2 9.2h7.6z"></path></svg>
-                  </div>
-                  <h3 class="event-title" id="resepsiTitle">Resepsi Pernikahan</h3>
-                </div>
-                <div class="event-meta">
-                  <span class="event-date" id="resepsiDate">Minggu, 28 Maret 2027</span>
-                  <span class="event-time" id="resepsiTime">11.00 – 16.00 WIB</span>
-                </div>
-                <p class="event-venue" id="resepsiVenue">Aula Stadion Harapan Bangsa</p>
-                <p class="event-address" id="resepsiAddress">Jl. Fatahillah, Lhong Raya, Kec. Banda Raya, Kota Banda Aceh, Aceh</p>
-                <div class="event-actions">
-                  <a class="btn btn-espresso" id="resepsiMaps" href="#" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    <span>Buka Maps</span>
-                  </a>
-                  <button type="button" class="btn btn-outline-espresso" id="resepsiCopy">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                    <span>Salin Alamat</span>
-                  </button>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 4: GALERI -->
-      <section id="galeri" class="slide sec-galeri" data-slide="3">
-        <div class="slide-body">
-          <div class="slide-content">
-            <div class="s-anim" style="--d:100ms;">
-              <div class="eyebrow">Potret Bahagia</div>
-              <h2 class="section-title">Galeri Momen</h2>
-              <div class="ornament-divider dark"><span></span></div>
-            </div>
-            <div class="gallery-grid" id="galleryGrid"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 5: KADO DIGITAL -->
-      <section id="kado" class="slide sec-kado" data-slide="4">
-        <div class="slide-body">
-          <div class="slide-content">
-            <div class="s-anim" style="--d:100ms;">
-              <div class="eyebrow">Tanda Kasih</div>
-              <h2 class="section-title" style="color:var(--ivory);">Kado Digital</h2>
-              <div class="ornament-divider"><span></span></div>
-            </div>
-
-            <div class="gift-card s-anim" style="--d:220ms;">
-              <h3 class="gift-card-title">Kado Digital (QR)</h3>
-              <p class="gift-card-desc">Pindai menggunakan kamera atau aplikasi dompet digital.</p>
-              <div class="qr-stage">
-                <div class="qr-frame" id="qrFrame" role="button" tabindex="0" aria-label="Perbesar kode QR">
-                  <div class="qr-inner">
-                    <img id="qrImg" alt="" />
-                    <div class="qr-placeholder" id="qrPlaceholder" aria-hidden="true">
-                      <svg viewBox="0 0 120 120" fill="none"><use href="#sym-qr-ph" /></svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="gift-lockup-wrap">
-                <div class="couple-lockup compact gold-text">
-                  <span class="cname" data-bind="groomName">Ariq Ghufran</span>
-                  <span class="camp">&amp;</span>
-                  <span class="cname" data-bind="brideName">Eggy Fegri</span>
-                </div>
-              </div>
-              <div class="gift-actions">
-                <button type="button" class="btn btn-gold" id="qrZoomBtn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                  <span>Perbesar QR</span>
-                </button>
-                <button type="button" class="btn btn-outline-gold" id="qrDownloadBtn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                  <span>Unduh Kode QR</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="s-anim" style="--d:340ms;">
-              <button type="button" class="btn btn-ghost-next" data-go="5">
-                <span>Doa &amp; Penutup</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            <!-- TOMBOL SLIDE 1 -->
+            <div class="slide-nav-actions s-anim" style="--d: 260ms">
+              <button type="button" class="btn btn-gold" data-goto="1">
+                <span>Kenali Mempelai</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 6: PENUTUP FINALE -->
-      <section id="penutup" class="slide sec-penutup" data-slide="5">
+      <!-- SLIDE 2: MEMPELAI -->
+      <section class="slide sec-mempelai" data-slide="1" id="slide-1">
         <div class="slide-body">
           <div class="slide-content">
-            <div class="closing-card s-anim" style="--d:100ms;">
-              <div class="chandelier-wrap s-anim" style="--d:180ms;margin-bottom:8px;" aria-hidden="true">
-                <div class="chandelier-glow" style="width:152px;height:112px;"></div>
-                <svg class="chandelier-svg" style="width:92px;" viewBox="0 0 140 96" fill="none"><use href="#sym-chandelier" /></svg>
-              </div>
-              <div class="eyebrow s-anim" style="--d:240ms;">Doa &amp; Penutup</div>
-              <p class="footer-note s-anim" style="--d:310ms;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-              <p class="footer-salam s-anim" style="--d:380ms;">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
-              <div class="ornament-divider s-anim" style="--d:440ms;"><span></span></div>
-              <p class="footer-by s-anim" style="--d:490ms;">Kami yang berbahagia,</p>
-              <div class="couple-lockup gold-text s-anim" style="--d:560ms;">
-                <span class="cname" data-bind="groomName">Ariq Ghufran</span>
-                <span class="camp">&amp;</span>
-                <span class="cname" data-bind="brideName">Eggy Fegri</span>
-              </div>
-              <div class="s-anim" style="--d:640ms;margin-top:16px;">
-                <button type="button" class="btn btn-outline-gold" data-go="0">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
-                  <span>Kembali ke Beranda</span>
-                </button>
-              </div>
+            <p class="salam-ar s-anim" style="--d: 60ms">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+            <p class="section-subtitle s-anim" style="--d: 120ms">
+              Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami:
+            </p>
+
+            <div class="couple-cards">
+              <article class="person-card groom s-anim" style="--d: 180ms">
+                <div class="portrait-ring">
+                  <div class="portrait-circle">
+                    <img src="groom.jpg" alt="Ariq Ghufran" data-lightbox-title="Ariq Ghufran" />
+                    <span class="portrait-monogram">A</span>
+                  </div>
+                </div>
+                <p class="person-role">Mempelai Pria</p>
+                <h2 class="person-name">Ariq Ghufran</h2>
+                <p class="person-parents">Putra dari Bapak &amp; Ibu</p>
+              </article>
+
+              <div class="couple-and s-anim" style="--d: 240ms">&amp;</div>
+
+              <article class="person-card bride s-anim" style="--d: 300ms">
+                <div class="portrait-ring">
+                  <div class="portrait-circle">
+                    <img src="bride.jpg" alt="Eggy Fegri" data-lightbox-title="Eggy Fegri" />
+                    <span class="portrait-monogram">E</span>
+                  </div>
+                </div>
+                <p class="person-role">Mempelai Wanita</p>
+                <h2 class="person-name">Eggy Fegri</h2>
+                <p class="person-parents">Putri dari Bapak &amp; Ibu</p>
+              </article>
+            </div>
+
+            <!-- TOMBOL SLIDE 2 -->
+            <div class="slide-nav-actions s-anim" style="--d: 380ms">
+              <button type="button" class="btn btn-outline-espresso" data-goto="0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Beranda</span>
+              </button>
+              <button type="button" class="btn btn-espresso" data-goto="2">
+                <span>Jadwal Acara</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
             </div>
           </div>
         </div>
-        <svg class="drapery-bottom" viewBox="0 0 480 90" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,0 L480,0 L480,30 C395,78 310,78 240,28 C170,78 85,78 0,30 Z" fill="#3C2B20" fill-opacity="0.7" />
-          <path d="M0,30 C85,78 170,78 240,28 C310,78 395,78 480,30" stroke="#D8B77A" stroke-opacity="0.35" stroke-width="1" />
-        </svg>
       </section>
 
-    </div>
+      <!-- SLIDE 3: ACARA -->
+      <section class="slide sec-acara" data-slide="2" id="slide-2">
+        <div class="slide-body">
+          <div class="slide-content">
+            <p class="eyebrow s-anim" style="--d: 60ms">Save The Date</p>
+            <h2 class="section-title s-anim" style="--d: 100ms">Rangkaian Acara</h2>
+            <div class="ornament-divider s-anim" style="--d: 140ms"><span></span></div>
 
-    <!-- Floating Bottom Navigation (5 Tabs) -->
-    <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Undangan">
-      <a href="#beranda" class="nav-item active" data-go="0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
-        <span>Beranda</span>
-      </a>
-      <a href="#mempelai" class="nav-item" data-go="1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
-        <span>Mempelai</span>
-      </a>
-      <a href="#acara" class="nav-item" data-go="2">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        <span>Acara</span>
-      </a>
-      <a href="#galeri" class="nav-item" data-go="3">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-        <span>Galeri</span>
-      </a>
-      <a href="#kado" class="nav-item" data-go="4">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
-        <span>Kado</span>
-      </a>
-    </nav>
+            <div class="countdown-grid s-anim" style="--d: 180ms" id="countdownGrid">
+              <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Hari</div></div>
+              <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Jam</div></div>
+              <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Menit</div></div>
+              <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Detik</div></div>
+            </div>
+            <p class="cd-status" id="cdStatus">Hari bahagia telah tiba</p>
 
-    <!-- COVER GATE (DOUBLE VELVET BALLROOM CURTAIN) -->
-    <div class="cover-gate" id="coverGate" role="dialog" aria-modal="true" aria-label="Pembuka Undangan">
-      <div class="gate-curtain gate-curtain-left" aria-hidden="true"></div>
-      <div class="gate-curtain gate-curtain-right" aria-hidden="true"></div>
-      <div class="gate-seam-glow" aria-hidden="true"></div>
+            <div class="event-cards">
+              <article class="event-card akad s-anim" style="--d: 240ms">
+                <div class="event-head">
+                  <div class="event-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                  </div>
+                  <h3 class="event-title">Akad Nikah</h3>
+                </div>
+                <div class="event-meta">
+                  <span class="event-date">Sabtu, 09 Januari 2027</span>
+                  <span class="event-time">08.00 WIB</span>
+                </div>
+                <p class="event-venue">Lokasi Akad</p>
+                <p class="event-address">Silakan sesuaikan alamat lengkap lokasi Akad Nikah.</p>
+                <div class="event-actions">
+                  <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-espresso">Buka Maps</a>
+                </div>
+              </article>
 
-      <svg class="drapery-layer gate-drapery" viewBox="0 0 480 130" fill="none" preserveAspectRatio="none" aria-hidden="true" style="z-index:3;">
-        <defs>
-          <linearGradient id="drapeGateL" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3C2B20" />
-            <stop offset="65%" stop-color="#5C4433" />
-            <stop offset="100%" stop-color="#B5A592" stop-opacity="0.65" />
-          </linearGradient>
-          <linearGradient id="drapeGateC" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2B1E16" />
-            <stop offset="70%" stop-color="#7A6958" />
-            <stop offset="100%" stop-color="#D8B77A" stop-opacity="0.55" />
-          </linearGradient>
-        </defs>
-        <path d="M0,0 L480,0 L480,44 C415,108 320,108 240,42 C160,108 65,108 0,44 Z" fill="url(#drapeGateL)" />
-        <path d="M0,0 L480,0 L480,26 C400,82 315,74 240,26 C165,74 80,82 0,26 Z" fill="url(#drapeGateC)" />
-        <path d="M0,44 C65,108 160,108 240,42 C320,108 415,108 480,44" stroke="#EBD3A3" stroke-opacity="0.45" stroke-width="1.2" />
-        <path d="M0,26 C80,82 165,74 240,26 C315,74 400,82 480,26" stroke="#D8B77A" stroke-opacity="0.35" stroke-width="1" />
-      </svg>
+              <article class="event-card resepsi s-anim" style="--d: 320ms">
+                <div class="event-head">
+                  <div class="event-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  </div>
+                  <h3 class="event-title">Resepsi</h3>
+                </div>
+                <div class="event-meta">
+                  <span class="event-date">Sabtu, 09 Januari 2027</span>
+                  <span class="event-time">11.00 WIB – Selesai</span>
+                </div>
+                <p class="event-venue">Lokasi Resepsi</p>
+                <p class="event-address">Silakan sesuaikan alamat lengkap lokasi Resepsi.</p>
+                <div class="event-actions">
+                  <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-espresso">Buka Maps</a>
+                </div>
+              </article>
+            </div>
 
-      <div class="gate-frame" aria-hidden="true"></div>
-
-      <div class="gate-scroll">
-        <div class="gate-content">
-          <div class="chandelier-wrap" aria-hidden="true">
-            <div class="chandelier-glow"></div>
-            <svg class="chandelier-svg" viewBox="0 0 140 96" fill="none"><use href="#sym-chandelier" /></svg>
+            <!-- TOMBOL SLIDE 3 -->
+            <div class="slide-nav-actions s-anim" style="--d: 400ms">
+              <button type="button" class="btn btn-outline-gold" data-goto="1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Mempelai</span>
+              </button>
+              <button type="button" class="btn btn-gold" data-goto="3">
+                <span>Lihat Galeri</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
           </div>
-          <div class="monogram-ring" id="gateMonogram">A &amp; E</div>
-          <div class="eyebrow">The Wedding Of</div>
-          <div class="couple-lockup gold-text">
-            <span class="cname" data-bind="groomName">Ariq Ghufran</span>
-            <span class="camp">&amp;</span>
-            <span class="cname" data-bind="brideName">Eggy Fegri</span>
-          </div>
-          <div class="gate-date" data-bind="heroDateLabel">27 – 28 Maret 2027</div>
-          <div class="ornament-divider"><span></span></div>
-          <div class="gate-audience">
-            <p class="lead" data-bind="coverLead">Tanpa mengurangi rasa hormat, kami mengundang</p>
-            <p class="who" data-bind="generalAudience">Bapak/Ibu/Saudara/i &amp; Sahabat Sekalian</p>
-          </div>
-          <button type="button" class="btn btn-gold" id="openBtn" style="min-height:44px;padding:11px 24px;font-size:0.84rem;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 6l-10 7L2 6"></path></svg>
-            <span>Buka Undangan</span>
-          </button>
         </div>
+      </section>
+
+      <!-- SLIDE 4: GALERI -->
+      <section class="slide sec-galeri" data-slide="3" id="slide-3">
+        <div class="slide-body">
+          <div class="slide-content">
+            <p class="eyebrow s-anim" style="--d: 60ms">Our Moments</p>
+            <h2 class="section-title s-anim" style="--d: 100ms">Galeri Bahagia</h2>
+            <div class="ornament-divider dark s-anim" style="--d: 140ms"><span></span></div>
+
+            <div class="gallery-grid s-anim" style="--d: 200ms">
+              <button type="button" class="gallery-tile">
+                <img src="photo1.jpg" alt="Momen 1" data-lightbox-title="Momen 1" />
+                <svg class="tile-art" viewBox="0 0 200 200"><rect width="200" height="200" fill="#2A201A"/><text x="100" y="106" text-anchor="middle" fill="#D8B77A" font-family="Georgia,serif" font-size="18">Foto 1</text></svg>
+              </button>
+              <button type="button" class="gallery-tile">
+                <img src="photo2.jpg" alt="Momen 2" data-lightbox-title="Momen 2" />
+                <svg class="tile-art" viewBox="0 0 200 200"><rect width="200" height="200" fill="#3A2B22"/><text x="100" y="106" text-anchor="middle" fill="#D8B77A" font-family="Georgia,serif" font-size="18">Foto 2</text></svg>
+              </button>
+              <button type="button" class="gallery-tile">
+                <img src="photo3.jpg" alt="Momen 3" data-lightbox-title="Momen 3" />
+                <svg class="tile-art" viewBox="0 0 200 200"><rect width="200" height="200" fill="#33251D"/><text x="100" y="106" text-anchor="middle" fill="#D8B77A" font-family="Georgia,serif" font-size="18">Foto 3</text></svg>
+              </button>
+              <button type="button" class="gallery-tile">
+                <img src="photo4.jpg" alt="Momen 4" data-lightbox-title="Momen 4" />
+                <svg class="tile-art" viewBox="0 0 200 200"><rect width="200" height="200" fill="#241B16"/><text x="100" y="106" text-anchor="middle" fill="#D8B77A" font-family="Georgia,serif" font-size="18">Foto 4</text></svg>
+              </button>
+            </div>
+
+            <!-- TOMBOL SLIDE 4 -->
+            <div class="slide-nav-actions s-anim" style="--d: 320ms">
+              <button type="button" class="btn btn-outline-espresso" data-goto="2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Acara</span>
+              </button>
+              <button type="button" class="btn btn-espresso" data-goto="4">
+                <span>Kado Digital</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: KADO DIGITAL -->
+      <section class="slide sec-kado" data-slide="4" id="slide-4">
+        <div class="slide-body">
+          <div class="slide-content">
+            <p class="eyebrow s-anim" style="--d: 60ms">Wedding Gift</p>
+            <h2 class="section-title s-anim" style="--d: 100ms">Tanda Kasih</h2>
+            <div class="ornament-divider s-anim" style="--d: 140ms"><span></span></div>
+
+            <div class="gift-card s-anim" style="--d: 200ms">
+              <h3 class="gift-card-title">Kado Digital</h3>
+              <p class="gift-card-desc">Doa restu Anda merupakan karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui QRIS di bawah ini.</p>
+
+              <div class="qr-stage">
+                <div class="qr-frame" id="qrFrame" title="Ketuk untuk memperbesar QRIS">
+                  <div class="qr-inner">
+                    <img src="qris.jpg" alt="QRIS" id="qrisImg" />
+                    <div class="qr-placeholder" id="qrisPlaceholder">
+                      <svg viewBox="0 0 100 100" fill="none" stroke="#4F3A2B" stroke-width="4">
+                        <rect x="10" y="10" width="28" height="28" rx="4" />
+                        <rect x="62" y="10" width="28" height="28" rx="4" />
+                        <rect x="10" y="62" width="28" height="28" rx="4" />
+                        <rect x="48" y="48" width="12" height="12" fill="#4F3A2B" stroke="none" />
+                        <rect x="68" y="68" width="20" height="20" fill="#D8B77A" stroke="none" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gift-lockup-wrap">
+                <div class="couple-lockup gold-text compact">
+                  <span class="cname">Ariq Ghufran</span>
+                  <span class="camp">&amp;</span>
+                  <span class="cname">Eggy Fegri</span>
+                </div>
+              </div>
+
+              <div class="gift-actions">
+                <button type="button" class="btn btn-gold" id="copyGiftBtn">Salin Info</button>
+              </div>
+            </div>
+
+            <!-- TOMBOL SLIDE 5 -->
+            <div class="slide-nav-actions s-anim" style="--d: 320ms">
+              <button type="button" class="btn btn-outline-gold" data-goto="3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Galeri</span>
+              </button>
+              <button type="button" class="btn btn-gold" data-goto="5">
+                <span>Penutup</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: PENUTUP -->
+      <section class="slide sec-penutup" data-slide="5" id="slide-5">
+        <div class="slide-body">
+          <div class="slide-content">
+            <div class="closing-card s-anim" style="--d: 100ms">
+              <p class="eyebrow">Terima Kasih</p>
+              <p class="footer-note">
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.
+              </p>
+              <p class="footer-salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+              <div class="ornament-divider"><span></span></div>
+              <p class="footer-by">Kami yang berbahagia</p>
+              <div class="couple-lockup gold-text compact">
+                <span class="cname">Ariq Ghufran</span>
+                <span class="camp">&amp;</span>
+                <span class="cname">Eggy Fegri</span>
+              </div>
+            </div>
+
+            <!-- TOMBOL SLIDE 6 -->
+            <div class="slide-nav-actions s-anim" style="--d: 260ms">
+              <button type="button" class="btn btn-outline-gold" data-goto="4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Kado Digital</span>
+              </button>
+              <button type="button" class="btn btn-gold" data-goto="0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                <span>Kembali ke Awal</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL LIGHTBOX -->
+    <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
+      <div class="modal-box">
+        <button type="button" class="modal-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+        <img id="lightboxImg" src="" alt="Preview" />
+        <p class="modal-caption" id="lightboxCaption"></p>
       </div>
     </div>
 
-  </main>
-
-  <!-- Fullscreen Photo Lightbox -->
-  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Tampilan Foto">
-    <button type="button" class="modal-close" id="lbClose" aria-label="Tutup">&times;</button>
-    <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Foto sebelumnya">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-    </button>
-    <img class="lightbox-img" id="lbImg" alt="" />
-    <button type="button" class="lb-nav next" id="lbNext" aria-label="Foto berikutnya">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
-
-  <!-- Fullscreen Centered Uncropped QR Zoom Modal -->
-  <div class="modal-overlay" id="qrModal" role="dialog" aria-modal="true" aria-label="Kode QR Diperbesar">
-    <button type="button" class="modal-close" id="qrModalClose" aria-label="Tutup">&times;</button>
-    <div class="qr-modal-box">
-      <img id="qrModalImg" alt="" />
-      <div class="qr-modal-placeholder" id="qrModalPlaceholder" aria-hidden="true">
-        <svg viewBox="0 0 120 120" fill="none"><use href="#sym-qr-ph" /></svg>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    /* ============================================================
-       KONFIGURASI TERPUSAT (EDIT DATA DI BAGIAN INI SAJA)
-       ============================================================ */
-    const CONFIG = {
-      groomName: "Ariq Ghufran",
-      groomRole: "Mempelai Pria",
-      groomParents: "",
-      groomPhotoCandidates: [
-        "./Ariq1.jpeg", "./foto/Ariq1.jpeg", "./images/Ariq1.jpeg",
-        "./ariq1.jpeg", "./foto/ariq1.jpeg", "./Ariq1.jpg", "./foto/Ariq1.jpg"
-      ],
-
-      brideName: "Eggy Fegri",
-      brideRole: "Mempelai Wanita",
-      brideParents: "",
-      bridePhotoCandidates: [
-        "./Eggy1.jpeg", "./foto/Eggy1.jpeg", "./images/Eggy1.jpeg",
-        "./eggy1.jpeg", "./foto/eggy1.jpeg", "./Eggy1.jpg", "./foto/Eggy1.jpg"
-      ],
-
-      monogram: "A & E",
-      coverLead: "Tanpa mengurangi rasa hormat, kami mengundang",
-      generalAudience: "Bapak/Ibu/Saudara/i & Sahabat Sekalian",
-
-      eventTargetISO: "2027-03-27T08:00:00+07:00",
-      heroDateLabel: "27 – 28 Maret 2027",
-
-      akad: {
-        title: "Akad Nikah",
-        date: "Sabtu, 27 Maret 2027",
-        time: "08.00 – 10.00 WIB",
-        venue: "Masjid Raya Baiturrahman",
-        address: "Jl. Moh. Jam No.1, Kp. Baru, Kec. Baiturrahman, Kota Banda Aceh, Aceh",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Masjid+Raya+Baiturrahman+Banda+Aceh"
-      },
-
-      resepsi: {
-        title: "Resepsi Pernikahan",
-        date: "Minggu, 28 Maret 2027",
-        time: "11.00 – 16.00 WIB",
-        venue: "Aula Stadion Harapan Bangsa",
-        address: "Jl. Fatahillah, Lhong Raya, Kec. Banda Raya, Kota Banda Aceh, Aceh",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Stadion+Harapan+Bangsa+Banda+Aceh"
-      },
-
-      calendar: {
-        title: "Pernikahan Ariq Ghufran & Eggy Fegri",
-        startUTC: "20270327T010000Z",
-        endUTC: "20270328T090000Z",
-        location: "Masjid Raya Baiturrahman & Aula Stadion Harapan Bangsa, Banda Aceh",
-        details: "Akad Nikah: Sabtu, 27 Maret 2027 (08.00 – 10.00 WIB) di Masjid Raya Baiturrahman. Resepsi Pernikahan: Minggu, 28 Maret 2027 (11.00 – 16.00 WIB) di Aula Stadion Harapan Bangsa, Banda Aceh."
-      },
-
-      gallery: [1, 2, 3, 4, 5, 6].map((n) => [
-        `./foto/foto${n}.jpeg`, `./foto${n}.jpeg`, `./images/foto${n}.jpeg`,
-        `./foto/foto${n}.jpg`, `./foto${n}.jpg`
-      ]),
-
-      qrCandidates: [
-        "./QrUndangan.jpeg", "./foto/QrUndangan.jpeg", "./images/QrUndangan.jpeg",
-        "./qrundangan.jpeg", "./foto/qrundangan.jpeg",
-        "./QrUndangan.jpg", "./foto/QrUndangan.jpg", "./QrUndangan.png", "./foto/QrUndangan.png"
-      ],
-
-      audioCandidates: [
-        "./music/backsound.mp3", "./backsound.mp3", "./audio/backsound.mp3", "./foto/backsound.mp3"
-      ]
-    };
-
-    /* 6 ILUSTRASI SVG PERSEGI TANPA TEKS (FALLBACK GALERI) */
-    const GALLERY_ART = [
-      `<svg class="tile-art" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ga1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1B1512"/><stop offset="100%" stop-color="#4F3A2B"/></linearGradient><radialGradient id="gl1" cx="50%" cy="44%" r="50%"><stop offset="0%" stop-color="#EBD3A3" stop-opacity="0.52"/><stop offset="100%" stop-color="#1B1512" stop-opacity="0"/></radialGradient></defs><rect width="240" height="240" fill="url(#ga1)"/><rect width="240" height="240" fill="url(#gl1)"/><path d="M0,0 L240,0 L240,56 Q180,122 120,54 Q60,122 0,56 Z" fill="#B5A592" fill-opacity="0.28"/><path d="M0,56 Q60,122 120,54 Q180,122 240,56" stroke="#D8B77A" stroke-opacity="0.55" stroke-width="1.5" fill="none"/><line x1="120" y1="0" x2="120" y2="68" stroke="#D8B77A" stroke-width="2"/><path d="M72,108 Q120,76 168,108" stroke="#EBD3A3" stroke-width="1.6" fill="none"/><path d="M84,132 Q120,102 156,132" stroke="#D8B77A" stroke-width="1.3" fill="none"/><ellipse cx="72" cy="98" rx="4" ry="8" fill="#FFFDF9"/><ellipse cx="120" cy="80" rx="4.5" ry="9" fill="#FFFDF9"/><ellipse cx="168" cy="98" rx="4" ry="8" fill="#FFFDF9"/><circle cx="88" cy="134" r="3" fill="#FFFDF9"/><circle cx="120" cy="146" r="4" fill="#FAF1DF"/><circle cx="152" cy="134" r="3" fill="#FFFDF9"/><path d="M120,158 L126,174 L120,186 L114,174 Z" fill="#EBD3A3"/></svg>`,
-      `<svg class="tile-art" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ga2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3C2B20"/><stop offset="100%" stop-color="#120E0C"/></linearGradient><radialGradient id="gl2" cx="50%" cy="46%" r="48%"><stop offset="0%" stop-color="#EBD3A3" stop-opacity="0.48"/><stop offset="100%" stop-color="#120E0C" stop-opacity="0"/></radialGradient></defs><rect width="240" height="240" fill="url(#ga2)"/><rect width="240" height="240" fill="url(#gl2)"/><rect x="0" y="186" width="240" height="54" fill="#1B1512"/><line x1="0" y1="186" x2="240" y2="186" stroke="#D8B77A" stroke-opacity="0.35" stroke-width="1"/><rect x="98" y="92" width="44" height="94" rx="6" fill="#FCF8F1" fill-opacity="0.16" stroke="#EBD3A3" stroke-opacity="0.5"/><rect x="108" y="114" width="24" height="72" rx="3" fill="#FCF8F1"/><ellipse cx="120" cy="102" rx="5.5" ry="10.5" fill="#FFFDF9"/><ellipse cx="120" cy="102" rx="14" ry="19" fill="#EBD3A3" fill-opacity="0.28"/><rect x="46" y="126" width="38" height="60" rx="6" fill="#FCF8F1" fill-opacity="0.14" stroke="#B5A592" stroke-opacity="0.45"/><rect x="55" y="142" width="20" height="44" rx="3" fill="#F3ECE0"/><ellipse cx="65" cy="132" rx="4.5" ry="8.5" fill="#FFFDF9"/><rect x="156" y="116" width="38" height="70" rx="6" fill="#FCF8F1" fill-opacity="0.14" stroke="#B5A592" stroke-opacity="0.45"/><rect x="165" y="136" width="20" height="50" rx="3" fill="#F3ECE0"/><ellipse cx="175" cy="124" rx="4.5" ry="8.5" fill="#FFFDF9"/></svg>`,
-      `<svg class="tile-art" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="240" fill="#B5A592"/><path d="M0,152 L240,98 L240,240 L0,240 Z" fill="#9A8A77"/><rect x="38" y="34" width="164" height="168" rx="10" fill="#FCF8F1"/><rect x="48" y="44" width="144" height="148" rx="6" fill="none" stroke="#D8B77A" stroke-opacity="0.55"/><path d="M120,114 C88,80 54,96 70,126 C82,148 106,126 120,118 Z" fill="#EDE4D5" stroke="#B5A592" stroke-width="1"/><path d="M120,114 C152,80 186,96 170,126 C158,148 134,126 120,118 Z" fill="#EDE4D5" stroke="#B5A592" stroke-width="1"/><path d="M114,120 L94,180 L110,174 L120,126 Z" fill="#F3ECE0"/><path d="M126,120 L146,180 L130,174 L120,126 Z" fill="#F3ECE0"/><circle cx="120" cy="116" r="8.5" fill="#FCF8F1" stroke="#D8B77A" stroke-width="1.4"/><line x1="62" y1="216" x2="182" y2="178" stroke="#1B1512" stroke-width="4.5" stroke-linecap="round"/></svg>`,
-      `<svg class="tile-art" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ga4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2B1E16"/><stop offset="100%" stop-color="#120E0C"/></linearGradient></defs><rect width="240" height="240" fill="url(#ga4)"/><path d="M46,216 L46,104 A74,74 0 0,1 194,104 L194,216 Z" fill="#4F3A2B" stroke="#D8B77A" stroke-width="2"/><path d="M60,216 L60,106 A60,60 0 0,1 180,106 L180,216 Z" fill="#241C17"/><circle cx="120" cy="96" r="28" fill="#EBD3A3" fill-opacity="0.22"/><g fill="#FCF8F1"><circle cx="48" cy="170" r="13"/><circle cx="63" cy="184" r="11"/><circle cx="40" cy="190" r="10"/><circle cx="192" cy="170" r="13"/><circle cx="177" cy="184" r="11"/><circle cx="200" cy="190" r="10"/><circle cx="120" cy="34" r="10"/><circle cx="104" cy="40" r="8"/><circle cx="136" cy="40" r="8"/></g><g fill="#EBD3A3" fill-opacity="0.72"><circle cx="54" cy="158" r="4.5"/><circle cx="186" cy="158" r="4.5"/><circle cx="120" cy="34" r="3.2"/></g></svg>`,
-      `<svg class="tile-art" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gl5" cx="50%" cy="38%" r="54%"><stop offset="0%" stop-color="#EBD3A3" stop-opacity="0.34"/><stop offset="100%" stop-color="#1B1512" stop-opacity="0"/></radialGradient></defs><rect width="240" height="240" fill="#2D2017"/><rect width="240" height="240" fill="url(#gl5)"/><rect x="64" y="188" width="112" height="9" rx="4.5" fill="#D8B77A"/><rect x="108" y="196" width="24" height="18" fill="#B99455"/><rect x="84" y="212" width="72" height="7" rx="3.5" fill="#D8B77A"/><rect x="74" y="142" width="92" height="46" rx="6" fill="#FCF8F1"/><rect x="88" y="102" width="64" height="40" rx="6" fill="#F3ECE0"/><rect x="102" y="68" width="36" height="34" rx="5" fill="#FCF8F1"/><line x1="74" y1="154" x2="166" y2="154" stroke="#D8B77A" stroke-width="1.6"/><line x1="88" y1="114" x2="152" y2="114" stroke="#D8B77A" stroke-width="1.4"/><circle cx="120" cy="60" r="5" fill="#EBD3A3"/></svg>`,
-      `<svg class="tile-art" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="240" fill="#18120F"/><path d="M0,0 L74,0 Q58,120 96,240 L0,240 Z" fill="#4F3A2B" fill-opacity="0.72"/><path d="M240,0 L166,0 Q182,120 144,240 L240,240 Z" fill="#4F3A2B" fill-opacity="0.72"/><path d="M0,0 Q52,120 32,240" stroke="#B5A592" stroke-opacity="0.32" stroke-width="2" fill="none"/><path d="M240,0 Q188,120 208,240" stroke="#B5A592" stroke-opacity="0.32" stroke-width="2" fill="none"/><g fill="#EBD3A3"><circle cx="120" cy="54" r="14" fill-opacity="0.24"/><circle cx="104" cy="92" r="8" fill-opacity="0.4"/><circle cx="138" cy="108" r="10" fill-opacity="0.32"/><circle cx="120" cy="142" r="18" fill-opacity="0.2"/><circle cx="96" cy="176" r="6" fill-opacity="0.52"/><circle cx="144" cy="168" r="7" fill-opacity="0.46"/><circle cx="122" cy="198" r="9" fill-opacity="0.38"/></g><g fill="#FFFDF9"><circle cx="120" cy="54" r="3"/><circle cx="104" cy="92" r="2.2"/><circle cx="138" cy="108" r="2.5"/><circle cx="96" cy="176" r="2"/><circle cx="144" cy="168" r="2.2"/><circle cx="122" cy="198" r="2.4"/></g></svg>`
-    ];
-
-    function probeImage(candidates, onSuccess, onFail) {
-      let i = 0;
-      const tryNext = () => {
-        if (i >= candidates.length) { if (typeof onFail === "function") onFail(); return; }
-        const url = candidates[i++];
-        const img = new Image();
-        img.onload = () => (img.naturalWidth > 0 ? onSuccess(url) : tryNext());
-        img.onerror = tryNext;
-        img.src = url;
-      };
-      tryNext();
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("is-show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("is-show"), 2600);
-    }
-
-    function copyText(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
-    }
-
-    function fallbackCopy(text, successMsg) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.cssText = "position:fixed;opacity:0";
-        document.body.appendChild(ta);
-        ta.focus(); ta.select();
-        const ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(ok ? successMsg : "Gagal menyalin alamat.");
-      } catch { showToast("Gagal menyalin alamat."); }
-    }
-
-    /* AUDIO ENGINE (MP3 AUTO-DETECT + PIANO SYNTH FALLBACK) */
-    const WeddingAudioEngine = (() => {
-      let mp3El = null, mp3Url = null, mode = "idle", isPlaying = false;
-      let ctx = null, masterGain = null, reverbNode = null, synthTimer = null, stepIdx = 0;
-      const CHORDS = [
-        [293.66, 369.99, 440.00], [220.00, 277.18, 329.63],
-        [246.94, 293.66, 369.99], [185.00, 220.00, 277.18],
-        [196.00, 246.94, 293.66], [146.83, 220.00, 293.66],
-        [196.00, 246.94, 329.63], [220.00, 277.18, 329.63]
-      ];
-      const MELODY = [
-        587.33, 440.00, 554.37, 493.88, 440.00, 369.99, 440.00, 493.88,
-        587.33, 659.25, 739.99, 659.25, 587.33, 493.88, 440.00, 554.37
-      ];
-
-      function detectMp3(list) {
-        let idx = 0;
-        const next = () => {
-          if (idx >= list.length) return;
-          const url = list[idx++];
-          const a = new Audio();
-          let settled = false;
-          const done = (ok) => {
-            if (settled) return;
-            settled = true; a.oncanplay = null; a.onerror = null;
-            if (ok) mp3Url = url; else next();
-          };
-          a.preload = "metadata";
-          a.oncanplay = () => done(true);
-          a.onerror = () => done(false);
-          setTimeout(() => done(false), 2000);
-          a.src = url;
-        };
-        next();
-      }
-
-      function buildReverb(audioCtx) {
-        const len = Math.floor(audioCtx.sampleRate * 2.2);
-        const buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
-        for (let c = 0; c < 2; c++) {
-          const d = buf.getChannelData(c);
-          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
-        }
-        const conv = audioCtx.createConvolver();
-        conv.buffer = buf;
-        return conv;
-      }
-
-      function ensureSynthCtx() {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return false;
-        if (!ctx) {
-          ctx = new AudioCtx();
-          masterGain = ctx.createGain();
-          masterGain.gain.value = 0.001;
-          reverbNode = buildReverb(ctx);
-          const dryGain = ctx.createGain(); dryGain.gain.value = 0.65;
-          const wetGain = ctx.createGain(); wetGain.gain.value = 0.42;
-          masterGain.connect(dryGain); masterGain.connect(reverbNode);
-          reverbNode.connect(wetGain);
-          dryGain.connect(ctx.destination); wetGain.connect(ctx.destination);
-        }
-        if (ctx.state === "suspended") ctx.resume().catch(() => {});
-        return true;
-      }
-
-      function playPianoNote(freq, start, dur, vol) {
-        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
-        const g = ctx.createGain(), f = ctx.createBiquadFilter();
-        o1.type = "triangle"; o2.type = "sine";
-        o1.frequency.setValueAtTime(freq, start);
-        o2.frequency.setValueAtTime(freq * 2, start);
-        f.type = "lowpass"; f.frequency.setValueAtTime(1600, start);
-        f.frequency.exponentialRampToValueAtTime(520, start + dur);
-        g.gain.setValueAtTime(0.0001, start);
-        g.gain.linearRampToValueAtTime(vol, start + 0.045);
-        g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-        o1.connect(f); o2.connect(f); f.connect(g); g.connect(masterGain);
-        o1.start(start); o2.start(start);
-        o1.stop(start + dur + 0.06); o2.stop(start + dur + 0.06);
-      }
-
-      function playPadChord(freqs, start, dur) {
-        freqs.forEach((freq) => {
-          const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
-          o.type = "sine"; o.frequency.setValueAtTime(freq * 0.5, start);
-          f.type = "lowpass"; f.frequency.setValueAtTime(750, start);
-          g.gain.setValueAtTime(0.0001, start);
-          g.gain.linearRampToValueAtTime(0.038, start + 0.9);
-          g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-          o.connect(f); f.connect(g); g.connect(masterGain);
-          o.start(start); o.stop(start + dur + 0.1);
-        });
-      }
-
-      function startSynthLoop() {
-        try {
-          if (!ensureSynthCtx()) return;
-          mode = "synth";
-          masterGain.gain.cancelScheduledValues(ctx.currentTime);
-          masterGain.gain.setValueAtTime(Math.max(0.001, masterGain.gain.value), ctx.currentTime);
-          masterGain.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 1.0);
-          const beat = () => {
-            if (!isPlaying || mode !== "synth") return;
-            const now = ctx.currentTime;
-            const chord = CHORDS[Math.floor(stepIdx / 2) % CHORDS.length];
-            if (stepIdx % 2 === 0) playPadChord(chord, now, 3.2);
-            playPianoNote(chord[0] * 0.5, now, 1.9, 0.14);
-            playPianoNote(chord[1], now + 0.34, 1.4, 0.09);
-            playPianoNote(chord[2], now + 0.68, 1.4, 0.09);
-            playPianoNote(MELODY[stepIdx % MELODY.length], now + 0.16, 1.75, 0.12);
-            stepIdx++;
-            synthTimer = setTimeout(beat, 1480);
-          };
-          clearTimeout(synthTimer);
-          beat();
-        } catch {}
-      }
-
-      function updateUI() {
-        document.getElementById("audioBtn").classList.toggle("is-playing", isPlaying);
-        document.getElementById("audioIconPlay").style.display = isPlaying ? "block" : "none";
-        document.getElementById("audioIconMute").style.display = isPlaying ? "none" : "block";
-      }
-
-      function play(silent = false) {
-        if (isPlaying) return;
-        isPlaying = true; updateUI();
-        if (mp3Url) {
-          mode = "mp3";
-          if (!mp3El) { mp3El = new Audio(mp3Url); mp3El.loop = true; mp3El.volume = 0.72; }
-          mp3El.play().catch(() => { mp3Url = null; startSynthLoop(); });
-        } else { startSynthLoop(); }
-        if (!silent) showToast("Musik diputar.");
-      }
-
-      function pause(silent = false) {
-        if (!isPlaying) return;
-        isPlaying = false; updateUI(); clearTimeout(synthTimer);
-        if (mode === "mp3" && mp3El) mp3El.pause();
-        else if (mode === "synth" && ctx && masterGain) {
-          masterGain.gain.cancelScheduledValues(ctx.currentTime);
-          masterGain.gain.setValueAtTime(masterGain.gain.value, ctx.currentTime);
-          masterGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
-        }
-        if (!silent) showToast("Musik dijeda.");
-      }
-
-      detectMp3(CONFIG.audioCandidates);
-      updateUI();
-      return { play, pause, toggle: () => (isPlaying ? pause() : play()) };
-    })();
-
-    /* HYDRATION & GLAMOUR SLIDE DECK CONTROLLER */
-    document.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll("[data-bind]").forEach((el) => {
-        const key = el.getAttribute("data-bind");
-        if (CONFIG[key]) el.textContent = CONFIG[key];
-      });
-      document.getElementById("gateMonogram").textContent = CONFIG.monogram;
-      document.getElementById("groomMono").textContent = CONFIG.groomName.charAt(0).toUpperCase();
-      document.getElementById("brideMono").textContent = CONFIG.brideName.charAt(0).toUpperCase();
-
-      if (CONFIG.groomParents.trim()) {
-        const gp = document.getElementById("groomParents");
-        gp.textContent = CONFIG.groomParents; gp.style.display = "block";
-      }
-      if (CONFIG.brideParents.trim()) {
-        const bp = document.getElementById("brideParents");
-        bp.textContent = CONFIG.brideParents; bp.style.display = "block";
-      }
-
-      ["akad", "resepsi"].forEach((k) => {
-        const ev = CONFIG[k];
-        document.getElementById(`${k}Title`).textContent = ev.title;
-        document.getElementById(`${k}Date`).textContent = ev.date;
-        document.getElementById(`${k}Time`).textContent = ev.time;
-        document.getElementById(`${k}Venue`).textContent = ev.venue;
-        document.getElementById(`${k}Address`).textContent = ev.address;
-        document.getElementById(`${k}Maps`).href = ev.mapsUrl;
-        document.getElementById(`${k}Copy`).addEventListener("click", () => {
-          copyText(`${ev.venue}, ${ev.address}`, "Alamat berhasil disalin.");
-        });
-      });
-
-      const calParams = new URLSearchParams({
-        action: "TEMPLATE",
-        text: CONFIG.calendar.title,
-        dates: `${CONFIG.calendar.startUTC}/${CONFIG.calendar.endUTC}`,
-        location: CONFIG.calendar.location,
-        details: CONFIG.calendar.details,
-        ctz: "Asia/Jakarta"
-      });
-      document.getElementById("calBtn").href = `https://calendar.google.com/calendar/render?${calParams.toString()}`;
-
-      // Countdown
-      const targetMs = new Date(CONFIG.eventTargetISO).getTime();
-      const cdDays = document.getElementById("cdDays");
-      const cdHours = document.getElementById("cdHours");
-      const cdMinutes = document.getElementById("cdMinutes");
-      const cdSeconds = document.getElementById("cdSeconds");
-      const cdStatus = document.getElementById("cdStatus");
-      const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
-
-      function tickCountdown() {
-        const diff = targetMs - Date.now();
-        if (diff <= 0) {
-          cdDays.textContent = cdHours.textContent = cdMinutes.textContent = cdSeconds.textContent = "00";
-          cdStatus.textContent = "Alhamdulillah, rangkaian acara telah tiba.";
-          cdStatus.style.display = "block";
-          return;
-        }
-        cdDays.textContent = pad(diff / 86400000);
-        cdHours.textContent = pad((diff % 86400000) / 3600000);
-        cdMinutes.textContent = pad((diff % 3600000) / 60000);
-        cdSeconds.textContent = pad((diff % 60000) / 1000);
-      }
-      tickCountdown();
-      setInterval(tickCountdown, 1000);
-
-      // Ambient Bokeh
-      const bokehLayer = document.getElementById("bokehLayer");
-      for (let i = 0; i < 14; i++) {
-        const d = document.createElement("span");
-        d.className = "bokeh-dot";
-        const size = 4 + Math.random() * 10;
-        d.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;animation-duration:${12 + Math.random() * 14}s;animation-delay:${-Math.random() * 20}s`;
-        bokehLayer.appendChild(d);
-      }
-
-      // Slide Controller
-      const slides = Array.from(document.querySelectorAll(".slide"));
-      const navItems = Array.from(document.querySelectorAll(".bottom-nav .nav-item"));
-      const progSegs = Array.from(document.querySelectorAll(".progress-seg"));
-      const veil = document.getElementById("transitionVeil");
-      const sparkBurst = document.getElementById("sparkBurst");
-      const arrowPrev = document.getElementById("arrowPrev");
-      const arrowNext = document.getElementById("arrowNext");
-      const topBar = document.getElementById("topBar");
-      const bottomNav = document.getElementById("bottomNav");
+    (function () {
+      const appShell = document.getElementById("appShell");
       const coverGate = document.getElementById("coverGate");
+      const openBtn = document.getElementById("openInvitationBtn");
+      const glamourCurtain = document.getElementById("glamourCurtain");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const audioBtn = document.getElementById("audioBtn");
+      const bgMusic = document.getElementById("bgMusic");
+      const bokehLayer = document.getElementById("bokehLayer");
+      const toastEl = document.getElementById("toast");
 
-      let currentSlide = 0, isTransitioning = false, transitionToken = 0, gateOpened = false;
+      let currentIndex = 0;
+      let isTransitioning = false;
+      let isPlaying = false;
 
-      function launchSparkBurst(direction) {
-        sparkBurst.innerHTML = "";
-        const dirSign = direction === "next" ? 1 : -1;
-        for (let i = 0; i < 12; i++) {
+      // Nama tamu otomatis dari URL (?to=Nama+Tamu)
+      const params = new URLSearchParams(window.location.search);
+      const guestParam = params.get("to") || params.get("kepada");
+      if (guestParam) {
+        document.getElementById("guestName").textContent = guestParam.replace(/\+/g, " ");
+      }
+
+      // Toast helper
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("is-show"), 2200);
+      }
+
+      // Bokeh emas melayang
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement("span");
+        dot.className = "bokeh-dot";
+        const size = 4 + Math.random() * 10;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${9 + Math.random() * 11}s`;
+        dot.style.animationDelay = `${Math.random() * 10}s`;
+        bokehLayer.appendChild(dot);
+      }
+
+      // Percikan bintang emas saat transisi tirai
+      function spawnSparks(container, count = 24) {
+        for (let i = 0; i < count; i++) {
           const sp = document.createElement("span");
           sp.className = "spark";
-          const sz = 3 + Math.random() * 5;
-          sp.style.cssText = `width:${sz}px;height:${sz}px;left:${direction === "next" ? 10 + Math.random() * 48 : 42 + Math.random() * 48}%;top:${16 + Math.random() * 68}%;--tx:${dirSign * (55 + Math.random() * 120)}px;--ty:${-35 + Math.random() * 70}px;animation-delay:${Math.random() * 180}ms`;
-          sparkBurst.appendChild(sp);
+          const size = 2.5 + Math.random() * 4.5;
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 70 + Math.random() * 165;
+          sp.style.width = `${size}px`;
+          sp.style.height = `${size}px`;
+          sp.style.left = "50%";
+          sp.style.top = "50%";
+          sp.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+          sp.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+          container.appendChild(sp);
+          setTimeout(() => sp.remove(), 1000);
         }
-        setTimeout(() => { sparkBurst.innerHTML = ""; }, 1150);
       }
 
-      function syncChrome(index) {
-        navItems.forEach((item) => item.classList.toggle("active", Number(item.getAttribute("data-go")) === index));
-        progSegs.forEach((seg, i) => {
-          seg.classList.toggle("is-done", i < index);
-          seg.classList.toggle("is-active", i === index);
-        });
-        arrowPrev.classList.toggle("is-disabled", index <= 0);
-        arrowNext.classList.toggle("is-disabled", index >= slides.length - 1);
+      // Audio control
+      function playAudio() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          audioBtn.classList.add("is-playing");
+        }).catch(() => {});
       }
-
-      function goToSlide(targetIdx) {
-        if (!gateOpened) return;
-        const clamped = Math.max(0, Math.min(slides.length - 1, targetIdx));
-        if (clamped === currentSlide || isTransitioning) return;
-
-        isTransitioning = true;
-        const token = ++transitionToken;
-        const direction = clamped > currentSlide ? "next" : "prev";
-        const fromEl = slides[currentSlide], toEl = slides[clamped];
-
-        slides.forEach((s) => {
-          if (s !== fromEl && s !== toEl) s.classList.remove("is-active", "is-exit-next", "is-exit-prev", "is-enter-next", "is-enter-prev", "is-revealed");
-        });
-
-        toEl.scrollTop = 0;
-        toEl.classList.remove("is-exit-next", "is-exit-prev", "is-enter-next", "is-enter-prev", "is-revealed");
-        fromEl.classList.remove("is-enter-next", "is-enter-prev");
-
-        veil.classList.remove("is-sweeping-next", "is-sweeping-prev");
-        void veil.offsetWidth;
-        veil.classList.add(direction === "next" ? "is-sweeping-next" : "is-sweeping-prev");
-        launchSparkBurst(direction);
-
-        fromEl.classList.add(direction === "next" ? "is-exit-next" : "is-exit-prev");
-        toEl.classList.add("is-active", direction === "next" ? "is-enter-next" : "is-enter-prev");
-
-        requestAnimationFrame(() => {
-          setTimeout(() => { if (token === transitionToken) toEl.classList.add("is-revealed"); }, 190);
-        });
-
-        currentSlide = clamped;
-        syncChrome(currentSlide);
-        if (toEl.id && history.replaceState) history.replaceState(null, "", `#${toEl.id}`);
-
-        setTimeout(() => {
-          if (token !== transitionToken) return;
-          fromEl.classList.remove("is-active", "is-exit-next", "is-exit-prev", "is-revealed");
-          toEl.classList.remove("is-enter-next", "is-enter-prev");
-          veil.classList.remove("is-sweeping-next", "is-sweeping-prev");
-          isTransitioning = false;
-        }, 980);
-      }
-
-      document.querySelectorAll("[data-go]").forEach((el) => {
-        el.addEventListener("click", (e) => {
-          e.preventDefault();
-          const idx = Number(el.getAttribute("data-go"));
-          if (!Number.isNaN(idx)) goToSlide(idx);
-        });
+      audioBtn.addEventListener("click", () => {
+        if (isPlaying) {
+          bgMusic.pause();
+          isPlaying = false;
+          audioBtn.classList.remove("is-playing");
+        } else {
+          playAudio();
+        }
       });
 
-      arrowPrev.addEventListener("click", () => goToSlide(currentSlide - 1));
-      arrowNext.addEventListener("click", () => goToSlide(currentSlide + 1));
-
-      // Double Velvet Curtain Opening
-      document.getElementById("openBtn").addEventListener("click", () => {
-        if (gateOpened) return;
-        gateOpened = true;
+      // Buka undangan (Cover Gate -> Slide 1)
+      openBtn.addEventListener("click", () => {
+        if (coverGate.classList.contains("is-opening")) return;
         coverGate.classList.add("is-opening");
-        launchSparkBurst("next");
-        WeddingAudioEngine.play(true);
+        spawnSparks(coverGate, 28);
+        audioBtn.classList.add("is-visible");
+        playAudio();
+
+        slides[0].classList.add("is-active");
+        setTimeout(() => slides[0].classList.add("is-revealed"), 320);
+        setTimeout(() => coverGate.classList.add("is-gone"), 1200);
+      });
+
+      // Pindah slide dengan animasi tirai emas glamour
+      function goToSlideGlamour(targetIndex) {
+        if (isTransitioning || targetIndex === currentIndex || targetIndex < 0 || targetIndex >= slides.length) return;
+        isTransitioning = true;
+
+        glamourCurtain.classList.add("is-active");
+        glamourCurtain.classList.remove("is-flash");
+        void glamourCurtain.offsetWidth;
+        glamourCurtain.classList.add("is-closing");
+
+        // Saat tirai tertutup rapat di tengah -> ganti slide + kilauan cahaya + percikan
         setTimeout(() => {
-          topBar.classList.add("is-visible");
-          bottomNav.classList.add("is-visible");
-          arrowPrev.classList.add("is-visible");
-          arrowNext.classList.add("is-visible");
-          syncChrome(0);
-          slides[0].classList.add("is-revealed");
-        }, 380);
-        setTimeout(() => coverGate.classList.add("is-gone"), 1220);
-      });
+          slides[currentIndex].classList.remove("is-active", "is-revealed");
+          currentIndex = targetIndex;
+          slides[currentIndex].scrollTop = 0;
+          slides[currentIndex].classList.add("is-active");
 
-      document.getElementById("audioBtn").addEventListener("click", () => WeddingAudioEngine.toggle());
+          glamourCurtain.classList.add("is-flash");
+          spawnSparks(glamourCurtain, 22);
 
-      // Lightbox & QR Modals
-      const lbModal = document.getElementById("lightboxModal");
-      const lbImg = document.getElementById("lbImg");
-      const lbPrev = document.getElementById("lbPrev");
-      const lbNext = document.getElementById("lbNext");
-      const qrModal = document.getElementById("qrModal");
-      let lbList = [], lbIndex = 0;
+          // Buka tirai kembali
+          setTimeout(() => {
+            glamourCurtain.classList.remove("is-closing");
+            setTimeout(() => slides[currentIndex].classList.add("is-revealed"), 180);
+          }, 220);
 
-      function openLightbox(list, startIdx) {
-        if (!list.length) return;
-        lbList = list; lbIndex = startIdx; lbImg.src = lbList[lbIndex];
-        const multi = lbList.length > 1;
-        lbPrev.classList.toggle("hidden", !multi);
-        lbNext.classList.toggle("hidden", !multi);
-        lbModal.classList.add("is-open");
-      }
-      function closeLightbox() { lbModal.classList.remove("is-open"); lbImg.src = ""; }
-      function shiftLightbox(dir) {
-        if (lbList.length <= 1) return;
-        lbIndex = (lbIndex + dir + lbList.length) % lbList.length;
-        lbImg.src = lbList[lbIndex];
+          setTimeout(() => {
+            glamourCurtain.classList.remove("is-active", "is-flash");
+            isTransitioning = false;
+          }, 860);
+        }, 560);
       }
 
-      document.getElementById("lbClose").addEventListener("click", closeLightbox);
-      lbPrev.addEventListener("click", (e) => { e.stopPropagation(); shiftLightbox(-1); });
-      lbNext.addEventListener("click", (e) => { e.stopPropagation(); shiftLightbox(1); });
-      lbModal.addEventListener("click", (e) => { if (e.target === lbModal) closeLightbox(); });
-
-      // Couple Portraits
-      const loadedPortraits = [];
-      [["groom", CONFIG.groomPhotoCandidates], ["bride", CONFIG.bridePhotoCandidates]].forEach(([who, list]) => {
-        probeImage(list, (url) => {
-          const img = document.getElementById(`${who}Img`);
-          img.src = url; img.style.display = "block";
-          document.getElementById(`${who}Mono`).style.display = "none";
-          loadedPortraits.push(url);
-          img.addEventListener("click", () => openLightbox(loadedPortraits, loadedPortraits.indexOf(url)));
+      // Hubungkan semua tombol [data-goto] di masing-masing slide
+      document.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = parseInt(btn.getAttribute("data-goto"), 10);
+          goToSlideGlamour(target);
         });
       });
 
-      // 6-Photo Gallery Grid
-      const galleryGrid = document.getElementById("galleryGrid");
-      const galleryLoaded = new Array(CONFIG.gallery.length).fill(null);
-      CONFIG.gallery.forEach((candidates, i) => {
-        const tile = document.createElement("button");
-        tile.type = "button";
-        tile.className = "gallery-tile s-anim";
-        tile.style.setProperty("--d", `${160 + i * 70}ms`);
-        tile.setAttribute("aria-label", `Foto ${i + 1}`);
-        tile.innerHTML = `${GALLERY_ART[i]}<img alt="" />`;
-        galleryGrid.appendChild(tile);
-
-        probeImage(candidates, (url) => {
-          const img = tile.querySelector("img"), art = tile.querySelector("svg.tile-art");
-          img.src = url; img.style.display = "block";
-          if (art) art.style.display = "none";
-          tile.classList.add("has-photo");
-          galleryLoaded[i] = url;
-          tile.addEventListener("click", () => {
-            const avail = galleryLoaded.filter(Boolean);
-            const pos = avail.indexOf(url);
-            if (pos >= 0) openLightbox(avail, pos);
-          });
-        });
-      });
-
-      // QR Code Gift
-      let qrLoadedUrl = null;
-      probeImage(CONFIG.qrCandidates, (url) => {
-        qrLoadedUrl = url;
-        document.getElementById("qrImg").src = url;
-        document.getElementById("qrImg").style.display = "block";
-        document.getElementById("qrPlaceholder").style.display = "none";
-        document.getElementById("qrModalImg").src = url;
-        document.getElementById("qrModalImg").style.display = "block";
-        document.getElementById("qrModalPlaceholder").style.display = "none";
-      });
-
-      const openQrModal = () => qrModal.classList.add("is-open");
-      const closeQrModal = () => qrModal.classList.remove("is-open");
-      document.getElementById("qrFrame").addEventListener("click", openQrModal);
-      document.getElementById("qrFrame").addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openQrModal(); }
-      });
-      document.getElementById("qrZoomBtn").addEventListener("click", openQrModal);
-      document.getElementById("qrModalClose").addEventListener("click", closeQrModal);
-      qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQrModal(); });
-
-      document.getElementById("qrDownloadBtn").addEventListener("click", () => {
-        if (!qrLoadedUrl) { showToast("Kode QR belum tersedia."); return; }
-        const a = document.createElement("a");
-        a.href = qrLoadedUrl; a.download = "QR-Ariq-Eggy.jpeg";
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      });
-
-      // Swipe Left/Right on Mobile
-      const stage = document.getElementById("slidesStage");
-      let touchStartX = 0, touchStartY = 0, swipeAllowed = false;
-      stage.addEventListener("touchstart", (e) => {
-        if (!gateOpened || lbModal.classList.contains("is-open") || qrModal.classList.contains("is-open") || e.target.closest("a, button, .qr-frame")) {
-          swipeAllowed = false; return;
-        }
-        swipeAllowed = true;
-        touchStartX = e.changedTouches[0].clientX;
-        touchStartY = e.changedTouches[0].clientY;
-      }, { passive: true });
-      stage.addEventListener("touchend", (e) => {
-        if (!swipeAllowed) return;
-        swipeAllowed = false;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.35) goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
-      }, { passive: true });
-
-      // Keyboard Arrows & Escape
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") { closeLightbox(); closeQrModal(); return; }
-        if (lbModal.classList.contains("is-open")) {
-          if (e.key === "ArrowLeft") shiftLightbox(-1);
-          if (e.key === "ArrowRight") shiftLightbox(1);
+      // Countdown ke 09 Januari 2027 08:00 WIB
+      const targetTime = new Date("2027-01-09T08:00:00+07:00").getTime();
+      function updateCountdown() {
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          document.getElementById("countdownGrid").style.display = "none";
+          document.getElementById("cdStatus").style.display = "block";
           return;
         }
-        if (qrModal.classList.contains("is-open") || !gateOpened) return;
-        if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
-        if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Tampilkan gambar otomatis jika file foto/QRIS tersedia
+      document.querySelectorAll(".portrait-circle img, .gallery-tile img").forEach((img) => {
+        img.addEventListener("load", () => {
+          img.style.display = "block";
+          const sib = img.nextElementSibling;
+          if (sib) sib.style.display = "none";
+          const tile = img.closest(".gallery-tile");
+          if (tile) tile.classList.add("has-photo");
+        });
+        img.addEventListener("error", () => { img.style.display = "none"; });
       });
-    });
+
+      const qrisImg = document.getElementById("qrisImg");
+      const qrisPlaceholder = document.getElementById("qrisPlaceholder");
+      qrisImg.addEventListener("load", () => {
+        qrisImg.style.display = "block";
+        qrisPlaceholder.style.display = "none";
+      });
+      qrisImg.addEventListener("error", () => { qrisImg.style.display = "none"; });
+
+      // Lightbox
+      const lightboxModal = document.getElementById("lightboxModal");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      function openLightbox(src, title) {
+        lightboxImg.src = src;
+        lightboxCaption.textContent = title || "";
+        lightboxModal.classList.add("is-open");
+      }
+      document.getElementById("lightboxClose").addEventListener("click", () => lightboxModal.classList.remove("is-open"));
+      lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) lightboxModal.classList.remove("is-open"); });
+      document.querySelectorAll("[data-lightbox-title]").forEach((img) => {
+        img.addEventListener("click", () => {
+          if (img.style.display !== "none") openLightbox(img.src, img.dataset.lightboxTitle);
+        });
+      });
+      document.getElementById("qrFrame").addEventListener("click", () => {
+        if (qrisImg.style.display !== "none") openLightbox(qrisImg.src, "QRIS - Ariq Ghufran & Eggy Fegri");
+      });
+
+      // Salin info kado
+      document.getElementById("copyGiftBtn").addEventListener("click", () => {
+        const text = "Kado Digital Pernikahan Ariq Ghufran & Eggy Fegri";
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast("Info kado berhasil disalin"));
+        } else {
+          showToast("Info kado siap disalin");
+        }
+      });
+    })();
   </script>
 </body>
 </html>
