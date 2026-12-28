@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="theme-color" content="#130D0A" />
+  <meta name="theme-color" content="#140B0D" />
   <title>The Wedding of Ariq Ghufran &amp; Eggy Fegri</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,40 +15,47 @@
 
   <style>
     :root {
-      /* Deep Espresso / Dark Mocha */
-      --espresso-950: #130D0A;
-      --espresso-900: #1E1612;
-      --espresso-800: #2B201A;
-      --espresso-backdrop: #0F0A08;
+      /* Espresso & Deep Velvet */
+      --espresso-deep: #140B0D;
+      --espresso: #1F1215;
+      --mocha-rich: #321D1D;
 
-      /* Grand Drapery Taupe / Warm Bronze */
-      --taupe-700: #3E2F26;
-      --taupe-600: #5D4838;
-      --taupe-500: #8C725A;
+      /* Velvet Rosewood / Burgundy-Wine */
+      --rosewood-deep: #2B1117;
+      --rosewood: #4A1E26;
+      --rosewood-mid: #6E2F38;
+      --rosewood-soft: #964B55;
 
-      /* Champagne Gold / Warm Antique Gold */
-      --gold-dark: #B8935A;
-      --gold: #D4B483;
-      --gold-light: #E8CFA4;
-      --gold-bright: #F5E6C8;
-      --gold-border: rgba(212, 180, 131, 0.42);
+      /* Warm Blush Silk & Dusty Rose */
+      --blush-mist: #FAF0EC;
+      --blush-card: #F6E4DF;
+      --blush-accent: #DFA9A2;
+      --dusty-rose: #B97270;
+      --rose-gold: #D99B8C;
+      --rose-gold-light: #F2C9BE;
 
-      /* Ivory Satin / Warm Cream */
-      --ivory: #F7F2EA;
-      --cream: #EFE7DA;
-      --satin: #E5D8C5;
+      /* Radiant Candlelight Amber & Honey-Gold */
+      --amber-glow: #F5B84B;
+      --amber-deep: #C47D22;
+      --gold-bright: #FCE09B;
+      --champagne: #E5C17A;
+      --bronze: #8F643E;
 
-      /* Candlelight Bokeh Glows */
-      --candle-strong: rgba(244, 210, 148, 0.24);
-      --candle-mid: rgba(232, 207, 164, 0.16);
-      --candle-soft: rgba(255, 240, 205, 0.12);
+      /* Pearl Ivory & Alabaster Satin */
+      --ivory: #FFFBF5;
+      --satin: #F7EFE4;
+      --linen: #ECE0D0;
 
-      /* Typography Colors */
-      --ink-on-dark: #F7F2EA;
-      --ink-on-dark-muted: #DECDB7;
-      --ink-on-ivory: #2B201A;
-      --ink-on-ivory-body: #57463B;
-      --ink-on-ivory-subtle: #7B6554;
+      /* Whisper of Muted Dusty Sage (leaf accents inside rose SVGs only) */
+      --sage-dark: #4E5E4B;
+      --sage: #73846C;
+      --sage-soft: #A5B39E;
+
+      /* Text Inks */
+      --ink-dark: #2B191B;
+      --ink-muted: #66494B;
+      --ink-light: #FFF6EB;
+      --ink-cream: #EFE0CE;
 
       /* Fonts */
       --font-script: 'Great Vibes', cursive;
@@ -56,8 +63,8 @@
       --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
       /* Elevation & Motion */
-      --shadow-luxury: 0 18px 44px rgba(19, 13, 10, 0.14);
-      --shadow-dark: 0 24px 60px rgba(0, 0, 0, 0.56);
+      --shadow-card: 0 20px 46px rgba(43, 17, 23, 0.14);
+      --shadow-dark: 0 26px 64px rgba(10, 4, 6, 0.62);
       --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -68,8 +75,8 @@
 
     html {
       scroll-behavior: smooth;
-      background: var(--espresso-backdrop);
-      color: var(--ink-on-ivory);
+      background: var(--espresso-deep);
+      color: var(--ink-dark);
       font-family: var(--font-ui);
     }
 
@@ -79,9 +86,11 @@
       min-height: 100vh;
       min-height: 100dvh;
       background:
-        radial-gradient(ellipse at 18% 14%, rgba(244, 210, 148, 0.1), transparent 46%),
-        radial-gradient(ellipse at 82% 84%, rgba(93, 72, 56, 0.38), transparent 56%),
-        radial-gradient(circle at 50% 50%, #1F1611 0%, var(--espresso-backdrop) 100%);
+        radial-gradient(ellipse at 14% 12%, rgba(245, 184, 75, 0.16), transparent 44%),
+        radial-gradient(ellipse at 86% 24%, rgba(110, 47, 56, 0.42), transparent 50%),
+        radial-gradient(ellipse at 18% 82%, rgba(150, 75, 85, 0.28), transparent 52%),
+        radial-gradient(ellipse at 84% 88%, rgba(245, 184, 75, 0.12), transparent 46%),
+        radial-gradient(circle at 50% 50%, #241115 0%, var(--espresso-deep) 100%);
       overflow-x: hidden;
     }
 
@@ -91,14 +100,14 @@
       height: 100dvh;
     }
 
-    @keyframes chandelierGlow {
-      0%, 100% { opacity: 0.72; transform: translateX(-50%) scale(0.96); }
-      50% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+    @keyframes flickerGlow {
+      0%, 100% { opacity: 0.68; transform: translateX(-50%) scale(0.95); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.07); }
     }
 
-    @keyframes candlePulse {
-      0%, 100% { opacity: 0.65; transform: scale(0.95); }
-      50% { opacity: 1; transform: scale(1.08); }
+    @keyframes floatOrb {
+      0%, 100% { opacity: 0.58; transform: translateY(0) scale(0.94); }
+      50% { opacity: 0.96; transform: translateY(-10px) scale(1.08); }
     }
 
     @keyframes spinDisc {
@@ -106,9 +115,19 @@
       to { transform: rotate(360deg); }
     }
 
+    @keyframes audioPulseRing {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+
     @keyframes gentleBounce {
-      0%, 100% { transform: translateY(0); opacity: 0.72; }
+      0%, 100% { transform: translateY(0); opacity: 0.78; }
       50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    @keyframes digitGlow {
+      0%, 100% { text-shadow: 0 0 12px rgba(252, 224, 155, 0.22); }
+      50% { text-shadow: 0 0 22px rgba(245, 184, 75, 0.56); }
     }
 
     #particlesCanvas {
@@ -127,8 +146,8 @@
       height: 3px;
       width: 0%;
       z-index: 120;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-bright), var(--gold));
-      box-shadow: 0 0 12px rgba(245, 230, 200, 0.6);
+      background: linear-gradient(90deg, var(--rosewood-soft), var(--rose-gold), var(--amber-glow), var(--gold-bright));
+      box-shadow: 0 0 12px rgba(245, 184, 75, 0.68);
       transition: width 0.08s linear;
     }
 
@@ -139,7 +158,7 @@
       max-width: 480px;
       margin: 0 auto;
       background: var(--ivory);
-      box-shadow: 0 0 88px rgba(0, 0, 0, 0.68);
+      box-shadow: 0 0 92px rgba(0, 0, 0, 0.72);
       min-height: 100vh;
       min-height: 100dvh;
       overflow-x: clip;
@@ -147,9 +166,9 @@
 
     @media (min-width: 520px) {
       .invitation-shell {
-        border-left: 1px solid rgba(212, 180, 131, 0.28);
-        border-right: 1px solid rgba(212, 180, 131, 0.28);
-        box-shadow: 0 0 92px rgba(0, 0, 0, 0.72), 0 0 42px rgba(232, 207, 164, 0.09);
+        border-left: 1px solid rgba(229, 193, 122, 0.34);
+        border-right: 1px solid rgba(229, 193, 122, 0.34);
+        box-shadow: 0 0 98px rgba(0, 0, 0, 0.78), 0 0 48px rgba(245, 184, 75, 0.12);
       }
     }
 
@@ -158,14 +177,23 @@
       position: absolute;
       border-radius: 50%;
       pointer-events: none;
-      background: radial-gradient(circle, var(--candle-strong) 0%, var(--candle-mid) 36%, transparent 72%);
-      animation: candlePulse 4.6s ease-in-out infinite;
+      animation: floatOrb 5.2s ease-in-out infinite;
       z-index: 1;
     }
-    .candle-orb.alt { animation-duration: 5.8s; animation-delay: -2.1s; }
-    .candle-orb.sm { animation-duration: 3.9s; animation-delay: -1.1s; }
+    .candle-orb.amber {
+      background: radial-gradient(circle, rgba(245, 184, 75, 0.34) 0%, rgba(252, 224, 155, 0.14) 40%, transparent 72%);
+    }
+    .candle-orb.rose {
+      background: radial-gradient(circle, rgba(223, 169, 162, 0.28) 0%, rgba(185, 114, 112, 0.12) 42%, transparent 72%);
+      animation-duration: 6.4s;
+      animation-delay: -2.2s;
+    }
+    .candle-orb.pearl {
+      background: radial-gradient(circle, rgba(255, 246, 235, 0.24) 0%, rgba(242, 201, 190, 0.1) 44%, transparent 72%);
+      animation-duration: 4.4s;
+      animation-delay: -1.1s;
+    }
 
-    /* Drapery SVG Overlays */
     .drapery-top-svg {
       position: absolute;
       top: 0;
@@ -180,7 +208,7 @@
       position: relative;
       display: block;
       width: 100%;
-      height: 36px;
+      height: 40px;
       margin: 0;
       z-index: 3;
       pointer-events: none;
@@ -196,8 +224,8 @@
       justify-content: center;
       padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(22px + env(safe-area-inset-bottom, 0px));
       background:
-        radial-gradient(ellipse at 50% 18%, rgba(244, 210, 148, 0.16) 0%, rgba(43, 32, 26, 0.92) 48%, var(--espresso-950) 90%),
-        var(--espresso-950);
+        radial-gradient(ellipse at 50% 14%, rgba(245, 184, 75, 0.2) 0%, rgba(74, 30, 38, 0.88) 44%, var(--espresso-deep) 88%),
+        var(--espresso-deep);
       transition: transform 0.95s var(--ease-editorial), opacity 0.85s ease, visibility 0.95s;
       overflow: hidden;
     }
@@ -213,19 +241,22 @@
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 404px;
-      min-height: min(640px, 89dvh);
-      padding: 26px 24px 36px;
-      border: 1px solid rgba(212, 180, 131, 0.48);
-      border-radius: 210px 210px 24px 24px;
-      background: linear-gradient(180deg, rgba(62, 47, 38, 0.44) 0%, rgba(30, 22, 18, 0.92) 55%, rgba(19, 13, 10, 0.97) 100%);
-      box-shadow: var(--shadow-dark), inset 0 0 0 6px rgba(19, 13, 10, 0.62), inset 0 0 0 7px rgba(212, 180, 131, 0.24);
+      max-width: 406px;
+      min-height: min(650px, 90dvh);
+      padding: 24px 24px 36px;
+      border: 1.5px solid rgba(229, 193, 122, 0.62);
+      border-radius: 210px 210px 26px 26px;
+      background: linear-gradient(180deg, rgba(110, 47, 56, 0.48) 0%, rgba(43, 17, 23, 0.92) 54%, rgba(20, 11, 13, 0.97) 100%);
+      box-shadow:
+        var(--shadow-dark),
+        inset 0 0 0 6px rgba(20, 11, 13, 0.56),
+        inset 0 0 0 7px rgba(242, 201, 190, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       text-align: center;
-      color: var(--ink-on-dark);
+      color: var(--ink-light);
       overflow: hidden;
     }
 
@@ -234,47 +265,47 @@
       width: 100%;
       display: flex;
       justify-content: center;
-      margin-top: -10px;
-      margin-bottom: 4px;
+      margin-top: -8px;
+      margin-bottom: 2px;
       z-index: 3;
     }
 
     .chandelier-halo {
       position: absolute;
-      top: 12px;
+      top: 8px;
       left: 50%;
-      width: 150px;
-      height: 110px;
+      width: 170px;
+      height: 118px;
       transform: translateX(-50%);
-      background: radial-gradient(ellipse, rgba(255, 240, 205, 0.28) 0%, rgba(232, 207, 164, 0.12) 45%, transparent 74%);
+      background: radial-gradient(ellipse, rgba(252, 224, 155, 0.36) 0%, rgba(245, 184, 75, 0.16) 44%, transparent 74%);
       pointer-events: none;
-      animation: chandelierGlow 4.4s ease-in-out infinite;
+      animation: flickerGlow 4.2s ease-in-out infinite;
     }
 
-    .gate-corner {
+    .floral-corner {
       position: absolute;
-      width: 72px;
-      height: 72px;
-      opacity: 0.72;
+      width: 82px;
+      height: 82px;
       pointer-events: none;
       z-index: 2;
+      opacity: 0.9;
     }
-    .gate-corner.bl { bottom: 8px; left: 8px; transform: rotate(90deg); }
-    .gate-corner.br { bottom: 8px; right: 8px; transform: scaleX(-1) rotate(90deg); }
+    .floral-corner.bl { bottom: 6px; left: 6px; }
+    .floral-corner.br { bottom: 6px; right: 6px; transform: scaleX(-1); }
 
     .monogram-seal {
-      width: 74px;
-      height: 74px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: radial-gradient(circle at 30% 30%, rgba(245, 230, 200, 0.2), rgba(19, 13, 10, 0.92));
-      box-shadow: 0 0 0 5px rgba(212, 180, 131, 0.14), 0 10px 24px rgba(0, 0, 0, 0.42);
+      border: 1.5px solid var(--gold-bright);
+      background: radial-gradient(circle at 30% 28%, rgba(245, 184, 75, 0.34), rgba(74, 30, 38, 0.92) 66%, rgba(20, 11, 13, 0.96));
+      box-shadow: 0 0 0 4px rgba(242, 201, 190, 0.2), 0 0 24px rgba(245, 184, 75, 0.24), 0 10px 24px rgba(0, 0, 0, 0.44);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 600;
+      font-size: 21px;
+      font-weight: 700;
       letter-spacing: 2px;
       color: var(--gold-bright);
       margin: 0 auto 12px;
@@ -285,9 +316,9 @@
     .gate-eyebrow {
       font-family: var(--font-serif);
       font-size: 12.5px;
-      letter-spacing: 3.4px;
+      letter-spacing: 3.6px;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: var(--rose-gold-light);
       margin: 4px 0 8px;
       position: relative;
       z-index: 3;
@@ -314,25 +345,25 @@
     .couple-lockup .name-amp {
       display: block;
       font-family: var(--font-script);
-      color: var(--gold-light);
+      color: var(--gold-bright);
       line-height: 0.92;
     }
 
     .gate-names {
       margin: 4px 0 10px;
-      color: var(--ink-on-dark);
-      text-shadow: 0 4px 26px rgba(244, 210, 148, 0.28);
+      color: var(--ink-light);
+      text-shadow: 0 4px 26px rgba(245, 184, 75, 0.34);
     }
     .gate-names.couple-lockup .name-line { font-size: clamp(2.2rem, 9.8vw, 3.1rem); }
-    .gate-names.couple-lockup .name-amp { font-size: clamp(1.85rem, 7.2vw, 2.4rem); margin: 2px 0; }
+    .gate-names.couple-lockup .name-amp { font-size: clamp(1.85rem, 7.2vw, 2.4rem); margin: 2px 0; color: var(--rose-gold-light); }
 
     .hero-names {
       margin: 4px 0 16px;
-      color: var(--ink-on-dark);
-      text-shadow: 0 4px 26px rgba(244, 210, 148, 0.24);
+      color: var(--ink-light);
+      text-shadow: 0 4px 28px rgba(245, 184, 75, 0.32);
     }
     .hero-names.couple-lockup .name-line { font-size: clamp(2.3rem, 10.2vw, 3.2rem); }
-    .hero-names.couple-lockup .name-amp { font-size: clamp(1.95rem, 7.8vw, 2.55rem); margin: 2px 0; }
+    .hero-names.couple-lockup .name-amp { font-size: clamp(1.95rem, 7.8vw, 2.55rem); margin: 2px 0; color: var(--gold-bright); }
 
     .qr-caption {
       margin: 0 0 18px;
@@ -340,28 +371,29 @@
     }
     .qr-caption.couple-lockup .name-line {
       font-family: var(--font-serif);
-      font-size: clamp(1.38rem, 5vw, 1.68rem);
+      font-size: clamp(1.4rem, 5.2vw, 1.72rem);
       font-weight: 600;
       line-height: 1.16;
     }
     .qr-caption.couple-lockup .name-amp {
-      font-size: clamp(1.35rem, 4.8vw, 1.65rem);
+      font-size: clamp(1.38rem, 5vw, 1.68rem);
       margin: 1px 0;
+      color: var(--rose-gold-light);
     }
 
     .footer-names {
-      margin: 10px 0 16px;
+      margin: 10px 0 18px;
       color: var(--gold-bright);
-      text-shadow: 0 4px 22px rgba(232, 207, 164, 0.2);
+      text-shadow: 0 4px 24px rgba(245, 184, 75, 0.28);
     }
     .footer-names.couple-lockup .name-line { font-size: clamp(2.15rem, 9.2vw, 2.95rem); }
-    .footer-names.couple-lockup .name-amp { font-size: clamp(1.85rem, 7.2vw, 2.4rem); margin: 2px 0; }
+    .footer-names.couple-lockup .name-amp { font-size: clamp(1.85rem, 7.2vw, 2.4rem); margin: 2px 0; color: var(--rose-gold-light); }
 
     .gate-date {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 16.5px;
       letter-spacing: 1.2px;
-      color: var(--ink-on-dark-muted);
+      color: var(--gold-bright);
       margin: 0;
       position: relative;
       z-index: 3;
@@ -375,19 +407,19 @@
       width: 100%;
       max-width: 170px;
       margin: 14px auto 12px;
-      color: var(--gold);
+      color: var(--rose-gold-light);
     }
     .gate-divider::before,
     .gate-divider::after {
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
     }
 
     .gate-general-invite {
       width: 100%;
-      max-width: 310px;
+      max-width: 314px;
       margin: 0 auto 18px;
       text-align: center;
       position: relative;
@@ -397,7 +429,7 @@
     .gate-lead {
       font-size: 12px;
       line-height: 1.6;
-      color: var(--ink-on-dark-muted);
+      color: var(--ink-cream);
       margin: 0 0 5px;
     }
 
@@ -410,8 +442,8 @@
       margin: 0;
     }
 
-    /* ==================== SATIN CHAMPAGNE BUTTONS ==================== */
-    .btn-gold {
+    /* ==================== SATIN BUTTONS ==================== */
+    .btn-amber {
       position: relative;
       overflow: hidden;
       display: inline-flex;
@@ -420,109 +452,115 @@
       gap: 9px;
       padding: 13px 28px;
       border-radius: 999px;
-      border: 1px solid var(--gold-bright);
-      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-bright) 48%, var(--gold) 100%);
-      color: var(--espresso-950);
+      border: 1px solid #FFF2CA;
+      background: linear-gradient(135deg, var(--amber-deep) 0%, var(--gold-bright) 48%, var(--amber-glow) 100%);
+      color: var(--espresso-deep);
       font-family: var(--font-ui);
       font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.4px;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(212, 180, 131, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow: 0 10px 28px rgba(245, 184, 75, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.65);
       transition: transform 0.2s var(--ease-editorial), filter 0.2s ease;
       text-decoration: none;
       z-index: 3;
     }
-    .btn-gold::after {
+    .btn-amber::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.34) 50%, transparent 75%);
-      transform: translateX(-110%);
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.44) 50%, transparent 78%);
+      transform: translateX(-115%);
       transition: transform 0.65s var(--ease-editorial);
       pointer-events: none;
     }
-    .btn-gold:hover { filter: brightness(1.05); transform: translateY(-2px); }
-    .btn-gold:hover::after { transform: translateX(110%); }
-    .btn-gold:active { transform: scale(0.97); }
+    .btn-amber:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    .btn-amber:hover::after { transform: translateX(115%); }
+    .btn-amber:active { transform: scale(0.97); }
 
-    .btn-espresso {
+    .btn-rosewood {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 12px 22px;
       border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(145deg, var(--espresso-800), var(--espresso-950));
-      color: var(--gold-bright);
+      border: 1px solid var(--rose-gold-light);
+      background: linear-gradient(135deg, var(--rosewood) 0%, var(--rosewood-mid) 58%, var(--amber-deep) 100%);
+      color: var(--ink-light);
       font-family: var(--font-ui);
       font-size: 12.5px;
       font-weight: 600;
       letter-spacing: 0.3px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(19, 13, 10, 0.24);
+      box-shadow: 0 8px 22px rgba(74, 30, 38, 0.32);
       transition: transform 0.2s var(--ease-editorial), filter 0.2s ease;
       text-decoration: none;
     }
-    .btn-espresso:hover { filter: brightness(1.14); transform: translateY(-1px); }
-    .btn-espresso:active { transform: scale(0.97); }
+    .btn-rosewood:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-rosewood:active { transform: scale(0.97); }
 
-    .btn-outline-gold {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: rgba(212, 180, 131, 0.06);
-      color: var(--gold-bright);
-      font-family: var(--font-ui);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease;
-      text-decoration: none;
-    }
-    .btn-outline-gold:hover { background: rgba(212, 180, 131, 0.16); }
-
-    .btn-outline-espresso {
+    .btn-outline-bronze {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       padding: 11px 20px;
       border-radius: 999px;
-      border: 1px solid var(--taupe-600);
+      border: 1px solid var(--bronze);
       background: transparent;
-      color: var(--espresso-800);
+      color: var(--espresso);
       font-family: var(--font-ui);
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s ease;
     }
-    .btn-outline-espresso:hover { background: rgba(43, 32, 26, 0.08); }
+    .btn-outline-bronze:hover { background: rgba(143, 100, 62, 0.12); }
 
-    /* ==================== COMMON SECTIONS ==================== */
+    .btn-outline-rose {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--dusty-rose);
+      background: transparent;
+      color: var(--rosewood);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-outline-rose:hover { background: rgba(185, 114, 112, 0.14); }
+
+    .btn-outline-rosegold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--rose-gold-light);
+      background: rgba(242, 201, 190, 0.08);
+      color: var(--rose-gold-light);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-outline-rosegold:hover { background: rgba(242, 201, 190, 0.2); }
+
+    /* ==================== SECTIONS & RHYTHM ==================== */
     .section {
       position: relative;
       padding: 64px 22px;
       text-align: center;
       overflow: hidden;
-    }
-    .section.ivory {
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(232, 207, 164, 0.18), transparent 60%),
-        var(--ivory);
-      color: var(--ink-on-ivory);
-    }
-    .section.espresso {
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(232, 207, 164, 0.12), transparent 55%),
-        linear-gradient(180deg, var(--espresso-950) 0%, var(--espresso-900) 50%, var(--espresso-950) 100%);
-      color: var(--ink-on-dark);
     }
 
     .sec-eyebrow {
@@ -530,20 +568,15 @@
       font-weight: 600;
       letter-spacing: 2.8px;
       text-transform: uppercase;
-      color: var(--ink-on-ivory-subtle);
       margin: 0 0 8px;
     }
-    .section.espresso .sec-eyebrow { color: var(--gold-light); }
-
     .sec-title {
       font-family: var(--font-serif);
-      font-size: clamp(30px, 7.5vw, 38px);
+      font-size: clamp(30px, 7.5vw, 39px);
       font-weight: 600;
       line-height: 1.15;
       margin: 0 0 12px;
-      color: var(--ink-on-ivory);
     }
-    .section.espresso .sec-title { color: var(--gold-bright); }
 
     .sec-divider {
       display: flex;
@@ -551,21 +584,21 @@
       justify-content: center;
       gap: 12px;
       margin: 0 auto 28px;
-      max-width: 210px;
-      color: var(--gold);
+      max-width: 220px;
+      color: var(--champagne);
     }
     .sec-divider::before,
     .sec-divider::after {
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
     }
 
     .body-copy {
       font-size: 13.5px;
       line-height: 1.84;
-      color: var(--ink-on-ivory-body);
+      color: var(--ink-muted);
       margin: 0 auto 24px;
       max-width: 390px;
     }
@@ -577,54 +610,61 @@
       position: relative;
       z-index: 3;
     }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* ==================== FLOATING AUDIO TOGGLE ==================== */
+    /* ==================== AUDIO TOGGLE ==================== */
     .audio-btn {
       position: fixed;
       top: calc(16px + env(safe-area-inset-top, 0px));
       right: max(16px, calc(50% - 224px));
       z-index: 150;
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold-light);
-      background: radial-gradient(circle, var(--taupe-700) 0%, var(--espresso-950) 78%);
+      border: 1.5px solid var(--gold-bright);
+      background: radial-gradient(circle, var(--rosewood-mid) 0%, var(--espresso-deep) 80%);
       color: var(--gold-bright);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
-      transition: transform 0.2s ease, opacity 0.3s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+      transition: transform 0.2s ease;
     }
-    .audio-btn:active { transform: scale(0.93); }
+    .audio-btn::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(245, 184, 75, 0.65);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .audio-btn.playing::before { animation: audioPulseRing 2s ease-out infinite; }
     .audio-btn.playing .audio-disc { animation: spinDisc 5s linear infinite; }
+    .audio-btn:active { transform: scale(0.93); }
 
-    /* ==================== HERO / BERANDA ==================== */
+    /* ==================== 1. BERANDA / HERO ==================== */
     .hero-section {
-      padding: calc(74px + env(safe-area-inset-top, 0px)) 22px 58px;
+      padding: calc(76px + env(safe-area-inset-top, 0px)) 22px 58px;
       background:
-        radial-gradient(ellipse at 50% 18%, rgba(244, 210, 148, 0.16), transparent 58%),
-        radial-gradient(ellipse at 50% 92%, rgba(232, 207, 164, 0.14), transparent 52%),
-        linear-gradient(180deg, var(--espresso-950) 0%, var(--espresso-900) 60%, var(--espresso-950) 100%);
-      color: var(--ink-on-dark);
+        radial-gradient(ellipse at 50% 16%, rgba(245, 184, 75, 0.26), transparent 56%),
+        radial-gradient(ellipse at 86% 68%, rgba(150, 75, 85, 0.28), transparent 50%),
+        linear-gradient(180deg, #1B0F11 0%, #3A1B1D 52%, #201014 100%);
+      color: var(--ink-light);
     }
 
     .hero-arch {
       position: relative;
       z-index: 4;
       width: 100%;
-      max-width: 348px;
+      max-width: 350px;
       margin: 0 auto 28px;
-      padding: 20px 22px 38px;
-      border-radius: 200px 200px 22px 22px;
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(180deg, rgba(62, 47, 38, 0.5) 0%, rgba(19, 13, 10, 0.95) 100%);
-      box-shadow: 0 0 0 6px rgba(19, 13, 10, 0.8), 0 0 0 7px rgba(212, 180, 131, 0.3), var(--shadow-dark);
+      padding: 18px 22px 38px;
+      border-radius: 205px 205px 24px 24px;
+      border: 1.5px solid var(--champagne);
+      background: linear-gradient(180deg, rgba(242, 201, 190, 0.14) 0%, rgba(43, 17, 23, 0.72) 55%, rgba(20, 11, 13, 0.94) 100%);
+      box-shadow: 0 0 0 6px rgba(20, 11, 13, 0.74), 0 0 0 7px rgba(245, 184, 75, 0.34), var(--shadow-dark);
       overflow: hidden;
     }
 
@@ -632,25 +672,27 @@
       position: relative;
       display: flex;
       justify-content: center;
-      margin: -14px auto 6px;
+      margin: -12px auto 6px;
     }
 
     .hero-kicker {
       font-size: 11px;
-      letter-spacing: 3.2px;
+      letter-spacing: 3.4px;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: var(--rose-gold-light);
       margin: 0 0 8px;
     }
 
     .hero-date-badge {
       display: inline-block;
-      padding: 7px 18px;
+      padding: 7px 19px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 180, 131, 0.52);
-      background: rgba(212, 180, 131, 0.12);
+      border: 1px solid rgba(252, 224, 155, 0.6);
+      background: rgba(74, 30, 38, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       font-family: var(--font-serif);
-      font-size: 15.5px;
+      font-size: 16px;
       letter-spacing: 0.7px;
       color: var(--gold-bright);
     }
@@ -658,54 +700,90 @@
     .hero-quote {
       position: relative;
       z-index: 4;
-      max-width: 356px;
+      max-width: 362px;
       margin: 0 auto 26px;
-      padding: 0 8px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 246, 235, 0.06);
+      border: 1px solid rgba(242, 201, 190, 0.2);
     }
     .hero-quote p {
       font-family: var(--font-serif);
       font-style: italic;
       font-size: 15.5px;
       line-height: 1.74;
-      color: var(--ink-on-dark-muted);
+      color: var(--ink-cream);
       margin: 0 0 8px;
     }
     .hero-quote span {
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 2px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: var(--amber-glow);
     }
 
     .scroll-cue {
       position: relative;
       z-index: 4;
       display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      color: var(--gold-light);
+      color: var(--gold-bright);
       text-decoration: none;
       animation: gentleBounce 2.2s ease-in-out infinite;
     }
 
-    /* ==================== MEMPELAI ==================== */
+    /* ==================== 2. MEMPELAI ==================== */
+    .mempelai-section {
+      padding-top: 46px;
+      background:
+        radial-gradient(circle at 0% 8%, #F6E0DB 0%, transparent 46%),
+        radial-gradient(circle at 100% 90%, #FBECC8 0%, transparent 48%),
+        var(--ivory);
+      color: var(--ink-dark);
+    }
+
     .salam-title {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 600;
-      color: var(--ink-on-ivory);
+      color: var(--rosewood);
       margin: 0 0 10px;
       line-height: 1.3;
     }
 
     .couple-card {
-      padding: 30px 20px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, var(--cream) 0%, var(--ivory) 100%);
-      border: 1px solid var(--gold-border);
-      box-shadow: var(--shadow-luxury), inset 0 0 0 5px rgba(247, 242, 234, 0.7), inset 0 0 0 6px rgba(212, 180, 131, 0.18);
+      position: relative;
+      overflow: hidden;
+      padding: 34px 20px 30px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .couple-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+    }
+
+    .couple-card.groom {
+      background: linear-gradient(180deg, #FFFDF8 0%, var(--satin) 100%);
+      border: 1.5px solid rgba(229, 193, 122, 0.72);
+      box-shadow: var(--shadow-card), inset 0 0 0 5px rgba(255, 251, 245, 0.75), inset 0 0 0 6px rgba(196, 125, 34, 0.22);
+    }
+    .couple-card.groom::before {
+      background: linear-gradient(90deg, var(--bronze), var(--amber-glow), var(--gold-bright), var(--amber-deep));
+    }
+
+    .couple-card.bride {
+      background: linear-gradient(180deg, #FDF1EE 0%, var(--blush-card) 100%);
+      border: 1.5px solid rgba(217, 155, 140, 0.76);
+      box-shadow: var(--shadow-card), inset 0 0 0 5px rgba(255, 248, 245, 0.72), inset 0 0 0 6px rgba(185, 114, 112, 0.22);
+    }
+    .couple-card.bride::before {
+      background: linear-gradient(90deg, var(--rosewood), var(--dusty-rose), var(--rose-gold-light), var(--rosewood-soft));
     }
 
     .portrait-wrap {
@@ -714,14 +792,21 @@
       margin: 0 auto 16px;
       border-radius: 50%;
       padding: 4px;
-      border: 1.5px solid var(--gold-dark);
-      background: radial-gradient(circle, rgba(232, 207, 164, 0.45), rgba(43, 32, 26, 0.92));
-      box-shadow: 0 0 0 4px rgba(212, 180, 131, 0.22), 0 12px 28px rgba(19, 13, 10, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
+    }
+    .portrait-wrap.groom-ring {
+      border: 2px solid var(--amber-glow);
+      background: radial-gradient(circle, var(--gold-bright), var(--amber-deep));
+      box-shadow: 0 0 0 4px rgba(229, 193, 122, 0.34), 0 12px 26px rgba(43, 17, 23, 0.22);
+    }
+    .portrait-wrap.bride-ring {
+      border: 2px solid var(--rose-gold);
+      background: radial-gradient(circle, var(--rose-gold-light), var(--dusty-rose));
+      box-shadow: 0 0 0 4px rgba(217, 155, 140, 0.36), 0 12px 26px rgba(74, 30, 38, 0.22);
     }
     .portrait-wrap.has-photo { cursor: pointer; }
 
@@ -741,51 +826,86 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: linear-gradient(145deg, var(--espresso-800), var(--espresso-950));
-      color: var(--gold-bright);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-serif);
-      font-size: 44px;
+      font-size: 46px;
       font-weight: 700;
+    }
+    .portrait-monogram.groom-bg {
+      background: linear-gradient(145deg, var(--mocha-rich), var(--espresso-deep));
+      color: var(--gold-bright);
+    }
+    .portrait-monogram.bride-bg {
+      background: linear-gradient(145deg, var(--rosewood-mid), var(--rosewood-deep));
+      color: var(--rose-gold-light);
     }
 
     .person-name {
       font-family: var(--font-serif);
-      font-size: 31px;
+      font-size: 32px;
       font-weight: 700;
-      color: var(--ink-on-ivory);
-      margin: 0 0 4px;
+      color: var(--ink-dark);
+      margin: 0 0 10px;
       line-height: 1.2;
     }
 
     .person-role {
-      font-size: 11px;
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 2.2px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--ink-on-ivory-subtle);
       margin: 0;
+    }
+    .person-role.groom-pill {
+      background: var(--espresso);
+      color: var(--gold-bright);
+      border: 1px solid var(--champagne);
+    }
+    .person-role.bride-pill {
+      background: var(--rosewood);
+      color: var(--ivory);
+      border: 1px solid var(--rose-gold-light);
     }
 
     .person-parents {
       font-size: 13px;
       line-height: 1.65;
-      color: var(--ink-on-ivory-body);
+      color: var(--ink-muted);
       max-width: 300px;
-      margin: 8px auto 0;
+      margin: 10px auto 0;
     }
 
+    .amp-floral-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
     .couple-amp {
       font-family: var(--font-script);
-      font-size: 58px;
-      color: var(--gold-dark);
+      font-size: 62px;
+      color: var(--dusty-rose);
       line-height: 1;
-      margin: 12px 0;
+      text-shadow: 0 2px 10px rgba(217, 155, 140, 0.35);
     }
 
-    /* ==================== COUNTDOWN & ACARA ==================== */
+    /* ==================== 3. ACARA & COUNTDOWN ==================== */
+    .acara-section {
+      padding-top: 50px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(245, 184, 75, 0.2), transparent 52%),
+        linear-gradient(180deg, #2C1016 0%, #491B24 52%, #210E12 100%);
+      color: var(--ink-light);
+    }
+    .acara-section .sec-eyebrow { color: var(--rose-gold-light); }
+    .acara-section .sec-title { color: var(--gold-bright); }
+
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -794,85 +914,121 @@
     }
     .cd-box {
       padding: 14px 6px;
-      border-radius: 14px;
-      border: 1px solid rgba(212, 180, 131, 0.45);
-      background: rgba(247, 242, 234, 0.06);
-      box-shadow: inset 0 1px 0 rgba(245, 230, 200, 0.14);
+      border-radius: 15px;
+      border: 1px solid rgba(245, 184, 75, 0.54);
+      background: rgba(255, 246, 235, 0.08);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(252, 224, 155, 0.28);
     }
     .cd-num {
       display: block;
       font-family: var(--font-serif);
-      font-size: clamp(28px, 7vw, 34px);
+      font-size: clamp(29px, 7.2vw, 35px);
       font-weight: 700;
       color: var(--gold-bright);
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
+      animation: digitGlow 2.8s ease-in-out infinite;
     }
     .cd-label {
       font-size: 10px;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--ink-on-dark-muted);
+      color: var(--rose-gold-light);
       margin-top: 4px;
       display: block;
     }
     .countdown-actions {
       display: flex;
       justify-content: center;
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
 
     .event-card {
-      padding: 30px 22px 26px;
+      position: relative;
+      overflow: hidden;
+      padding: 32px 22px 26px;
       border-radius: 22px;
-      background: linear-gradient(180deg, var(--ivory) 0%, var(--cream) 100%);
-      border: 1px solid var(--gold-border);
-      box-shadow: var(--shadow-luxury), inset 0 0 0 5px rgba(247, 242, 234, 0.68), inset 0 0 0 6px rgba(212, 180, 131, 0.16);
-      margin-bottom: 20px;
-      color: var(--ink-on-ivory);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      color: var(--ink-dark);
     }
+    .event-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+    }
+    .event-card.akad {
+      background: linear-gradient(180deg, var(--ivory) 0%, var(--satin) 100%);
+      border: 1.5px solid rgba(229, 193, 122, 0.72);
+    }
+    .event-card.akad::before {
+      background: linear-gradient(90deg, var(--bronze), var(--amber-glow), var(--gold-bright), var(--amber-deep));
+    }
+    .event-card.resepsi {
+      background: linear-gradient(180deg, #FBECE8 0%, var(--blush-card) 100%);
+      border: 1.5px solid rgba(217, 155, 140, 0.74);
+    }
+    .event-card.resepsi::before {
+      background: linear-gradient(90deg, var(--rosewood), var(--dusty-rose), var(--rose-gold-light), var(--rosewood-soft));
+    }
+
     .event-icon {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       margin: 0 auto 12px;
       border-radius: 50%;
-      border: 1px solid var(--gold-dark);
-      background: rgba(212, 180, 131, 0.18);
-      color: var(--espresso-800);
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .event-card.akad .event-icon {
+      border: 1.5px solid var(--amber-deep);
+      background: rgba(245, 184, 75, 0.2);
+      color: var(--amber-deep);
+    }
+    .event-card.resepsi .event-icon {
+      border: 1.5px solid var(--dusty-rose);
+      background: rgba(185, 114, 112, 0.18);
+      color: var(--rosewood);
+    }
+
     .event-title {
       font-family: var(--font-serif);
-      font-size: 30px;
+      font-size: 31px;
       font-weight: 700;
-      color: var(--ink-on-ivory);
+      color: var(--ink-dark);
       margin: 0 0 10px;
     }
     .event-meta {
       font-size: 13.5px;
       font-weight: 600;
-      color: var(--ink-on-ivory);
+      color: var(--ink-dark);
       margin: 0 0 4px;
     }
     .event-time {
       font-size: 13.5px;
       font-weight: 600;
-      color: var(--gold-dark);
       margin: 0;
     }
+    .event-card.akad .event-time { color: var(--amber-deep); }
+    .event-card.resepsi .event-time { color: var(--rosewood-mid); }
+
     .event-venue {
       font-family: var(--font-serif);
       font-size: 22px;
       font-weight: 700;
-      color: var(--taupe-700);
+      color: var(--rosewood);
       margin: 14px 0 4px;
     }
     .event-address {
       font-size: 13px;
       line-height: 1.65;
-      color: var(--ink-on-ivory-body);
+      color: var(--ink-muted);
       margin: 0 0 18px;
     }
     .event-actions {
@@ -882,25 +1038,33 @@
       gap: 10px;
     }
 
-    /* ==================== TEXTLESS GALLERY ==================== */
+    /* ==================== 4. GALERI (100% TEXTLESS) ==================== */
+    .galeri-section {
+      padding-top: 48px;
+      background: linear-gradient(180deg, #FDF5EF 0%, #F5E2DE 54%, #FAF1E6 100%);
+      color: var(--ink-dark);
+    }
+    .galeri-section .sec-title { color: var(--rosewood); }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
     .gallery-item {
       position: relative;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(184, 147, 90, 0.42);
-      background: var(--espresso-900);
-      box-shadow: 0 10px 24px rgba(19, 13, 10, 0.14);
+      background: var(--espresso);
+      box-shadow: 0 12px 26px rgba(43, 17, 23, 0.16);
       aspect-ratio: 4 / 5;
       transition: transform 0.3s var(--ease-editorial);
     }
+    .gallery-item:nth-child(odd) { border: 1.5px solid rgba(229, 193, 122, 0.72); }
+    .gallery-item:nth-child(even) { border: 1.5px solid rgba(217, 155, 140, 0.76); }
     .gallery-item.has-photo { cursor: pointer; }
-    .gallery-item.has-photo:hover { transform: translateY(-2px); }
+    .gallery-item.has-photo:hover { transform: translateY(-3px); }
     .gallery-item img {
       width: 100%;
       height: 100%;
@@ -913,7 +1077,7 @@
       position: fixed;
       inset: 0;
       z-index: 320;
-      background: rgba(15, 10, 8, 0.96);
+      background: rgba(20, 11, 13, 0.96);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: none;
@@ -927,7 +1091,7 @@
       max-height: 84dvh;
       object-fit: contain;
       border-radius: 14px;
-      border: 1px solid rgba(212, 180, 131, 0.45);
+      border: 1.5px solid rgba(229, 193, 122, 0.55);
       box-shadow: var(--shadow-dark);
     }
     .lb-ctrl {
@@ -935,8 +1099,8 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--gold);
-      background: rgba(30, 22, 18, 0.9);
+      border: 1px solid var(--gold-bright);
+      background: rgba(43, 17, 23, 0.92);
       color: var(--gold-bright);
       display: flex;
       align-items: center;
@@ -947,23 +1111,41 @@
     #lbPrev { left: 14px; top: 50%; transform: translateY(-50%); }
     #lbNext { right: 14px; top: 50%; transform: translateY(-50%); }
 
-    /* ==================== KADO DIGITAL (QR ONLY) ==================== */
+    /* ==================== 5. KADO DIGITAL (QR ONLY) ==================== */
+    .kado-section {
+      padding: 54px 22px 58px;
+      background:
+        radial-gradient(ellipse at 50% 44%, rgba(245, 184, 75, 0.16), transparent 60%),
+        linear-gradient(180deg, #200F13 0%, #3A191F 54%, #180D0F 100%);
+      color: var(--ink-light);
+    }
+
     .qr-gift-card {
       position: relative;
       overflow: hidden;
       text-align: center;
-      padding: 34px 22px 28px;
-      border-radius: 22px;
-      background: linear-gradient(155deg, var(--espresso-950) 0%, var(--taupe-700) 58%, var(--espresso-900) 100%);
-      border: 1.5px solid var(--gold);
-      color: var(--ink-on-dark);
-      box-shadow: 0 20px 42px rgba(19, 13, 10, 0.34), inset 0 0 0 5px rgba(19, 13, 10, 0.32);
+      padding: 36px 22px 30px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(43, 17, 23, 0.92) 0%, rgba(74, 30, 38, 0.88) 54%, rgba(20, 11, 13, 0.96) 100%);
+      border: 1.5px solid var(--champagne);
+      color: var(--ink-light);
+      box-shadow: var(--shadow-dark), inset 0 0 0 5px rgba(242, 201, 190, 0.14);
     }
+    .qr-gift-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--rose-gold), var(--gold-bright), var(--amber-glow), var(--rose-gold));
+    }
+
     .qr-title {
       position: relative;
       z-index: 3;
       font-family: var(--font-serif);
-      font-size: 29px;
+      font-size: 30px;
       font-weight: 700;
       color: var(--gold-bright);
       margin: 0 0 6px;
@@ -973,21 +1155,27 @@
       z-index: 3;
       font-size: 12.5px;
       line-height: 1.65;
-      color: var(--ink-on-dark-muted);
-      margin: 0 auto 20px;
+      color: var(--ink-cream);
+      margin: 0 auto 22px;
       max-width: 290px;
     }
-    .qr-frame {
+    .qr-halo-wrap {
       position: relative;
+      width: fit-content;
+      margin: 0 auto 14px;
+      padding: 6px;
+      border-radius: 24px;
+      background: radial-gradient(circle, rgba(245, 184, 75, 0.34), rgba(223, 169, 162, 0.22), transparent 72%);
       z-index: 3;
+    }
+    .qr-frame {
       width: min(100%, 228px);
       aspect-ratio: 1 / 1;
-      margin: 0 auto 14px;
       padding: 16px;
       border-radius: 18px;
       background: #FFFFFF;
-      border: 2px solid var(--gold-light);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1012,7 +1200,7 @@
       position: fixed;
       inset: 0;
       z-index: 330;
-      background: rgba(15, 10, 8, 0.96);
+      background: rgba(20, 11, 13, 0.96);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: none;
@@ -1022,12 +1210,11 @@
     }
     .qr-modal.open { display: flex; }
     .qr-modal-box {
-      position: relative;
       width: min(92vw, 350px);
       padding: 22px;
       border-radius: 22px;
       background: #FFFFFF;
-      border: 2px solid var(--gold);
+      border: 2px solid var(--gold-bright);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1039,14 +1226,15 @@
       object-fit: contain;
       display: block;
     }
-    #qrModalClose {
-      top: calc(18px + env(safe-area-inset-top, 0px));
-      right: 18px;
-    }
+    #qrModalClose { top: calc(18px + env(safe-area-inset-top, 0px)); right: 18px; }
 
     /* ==================== FOOTER ==================== */
     .footer-section {
-      padding: 58px 24px calc(116px + env(safe-area-inset-bottom, 0px));
+      padding: 46px 24px calc(116px + env(safe-area-inset-bottom, 0px));
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(245, 184, 75, 0.16), transparent 52%),
+        linear-gradient(180deg, #180D0F 0%, #2B1117 65%, #140B0D 100%);
+      color: var(--ink-light);
     }
 
     /* ==================== BOTTOM NAV DOCK (5 TABS) ==================== */
@@ -1059,11 +1247,11 @@
       width: min(94vw, 430px);
       padding: 6px 8px;
       border-radius: 999px;
-      background: rgba(26, 19, 15, 0.86);
+      background: rgba(34, 15, 19, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 180, 131, 0.42);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.56);
+      border: 1px solid rgba(229, 193, 122, 0.48);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 2px;
@@ -1077,13 +1265,13 @@
       padding: 6px 2px;
       border-radius: 999px;
       text-decoration: none;
-      color: var(--ink-on-dark-muted);
+      color: var(--ink-cream);
       font-size: 9.5px;
       font-weight: 500;
       transition: background 0.2s ease, color 0.2s ease;
     }
     .dock-link.active {
-      background: rgba(212, 180, 131, 0.2);
+      background: linear-gradient(135deg, rgba(245, 184, 75, 0.28), rgba(217, 155, 140, 0.22));
       color: var(--gold-bright);
     }
 
@@ -1096,9 +1284,9 @@
       z-index: 350;
       padding: 10px 18px;
       border-radius: 999px;
-      background: var(--espresso-900);
+      background: var(--rosewood);
       color: var(--gold-bright);
-      border: 1px solid var(--gold);
+      border: 1px solid var(--gold-bright);
       font-size: 12.5px;
       font-weight: 600;
       box-shadow: var(--shadow-dark);
@@ -1119,60 +1307,67 @@
 
   <!-- COVER GATE -->
   <div id="coverGate" class="cover-gate" role="dialog" aria-modal="true" aria-label="Buka Undangan">
-    <!-- Grand Drapery Curtain Top -->
-    <svg class="drapery-top-svg" viewBox="0 0 480 128" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <!-- Layered Champagne & Rosewood Grand Drapery -->
+    <svg class="drapery-top-svg" viewBox="0 0 480 132" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       <defs>
-        <linearGradient id="gateDrape1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#3E2F26"/>
-          <stop offset="58%" stop-color="#2B201A"/>
-          <stop offset="100%" stop-color="#130D0A" stop-opacity="0"/>
+        <linearGradient id="gdRose" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#6E2F38"/>
+          <stop offset="65%" stop-color="#4A1E26"/>
+          <stop offset="100%" stop-color="#140B0D" stop-opacity="0"/>
         </linearGradient>
-        <linearGradient id="gateDrape2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#5D4838" stop-opacity="0.72"/>
-          <stop offset="100%" stop-color="#1E1612" stop-opacity="0.1"/>
+        <linearGradient id="gdGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E5C17A" stop-opacity="0.52"/>
+          <stop offset="100%" stop-color="#4A1E26" stop-opacity="0.08"/>
         </linearGradient>
       </defs>
-      <path d="M0,0 L240,0 C190,62 96,94 0,118 Z" fill="url(#gateDrape1)"/>
-      <path d="M480,0 L240,0 C290,62 384,94 480,118 Z" fill="url(#gateDrape1)"/>
-      <path d="M0,0 C75,46 155,70 240,26 C165,78 78,94 0,88 Z" fill="url(#gateDrape2)"/>
-      <path d="M480,0 C405,46 325,70 240,26 C315,78 402,94 480,88 Z" fill="url(#gateDrape2)"/>
-      <path d="M0,48 Q120,92 240,28 Q360,92 480,48" fill="none" stroke="#D4B483" stroke-width="0.9" opacity="0.45"/>
+      <path d="M0,0 L240,0 C186,66 94,98 0,122 Z" fill="url(#gdRose)"/>
+      <path d="M480,0 L240,0 C294,66 386,98 480,122 Z" fill="url(#gdRose)"/>
+      <path d="M0,0 C76,48 158,72 240,26 C168,80 80,96 0,90 Z" fill="url(#gdGold)"/>
+      <path d="M480,0 C404,48 322,72 240,26 C312,80 400,96 480,90 Z" fill="url(#gdGold)"/>
+      <path d="M0,50 Q120,96 240,30 Q360,96 480,50" fill="none" stroke="#FCE09B" stroke-width="1" opacity="0.52"/>
     </svg>
 
-    <div class="candle-orb" style="width:170px;height:170px;bottom:-40px;left:-20px;"></div>
-    <div class="candle-orb alt" style="width:190px;height:190px;bottom:-55px;right:-30px;"></div>
+    <div class="candle-orb amber" style="width:185px;height:185px;bottom:-42px;left:-28px;"></div>
+    <div class="candle-orb rose" style="width:205px;height:205px;bottom:-58px;right:-34px;"></div>
 
     <div class="gate-frame">
-      <svg class="gate-corner bl" viewBox="0 0 100 100" fill="none" stroke="#D4B483" stroke-width="1.2" aria-hidden="true">
-        <path d="M10 90 C18 62, 42 38, 78 18" />
-        <path d="M24 72 C14 66, 12 56, 20 48 C28 54, 30 64, 24 72 Z" fill="rgba(212,180,131,0.22)" />
-        <path d="M40 54 C38 42, 46 34, 56 36 C54 46, 48 52, 40 54 Z" fill="rgba(212,180,131,0.16)" />
+      <!-- Blush-Rose & Dusty Sage Corner Sprigs -->
+      <svg class="floral-corner bl" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M8 92 C20 66 44 46 72 30" stroke="#A5B39E" stroke-width="1.3"/>
+        <path d="M22 76 C10 68 10 56 22 52 C30 60 30 70 22 76 Z" fill="#73846C" opacity="0.78"/>
+        <path d="M40 60 C38 46 48 38 58 42 C56 54 48 60 40 60 Z" fill="#A5B39E" opacity="0.7"/>
+        <circle cx="30" cy="70" r="10" fill="#DFA9A2" opacity="0.9"/>
+        <circle cx="30" cy="70" r="5" fill="#F6E4DF"/>
+        <circle cx="18" cy="82" r="7" fill="#FFFBF5" opacity="0.9"/>
+        <circle cx="48" cy="52" r="6" fill="#F2C9BE" opacity="0.88"/>
       </svg>
-      <svg class="gate-corner br" viewBox="0 0 100 100" fill="none" stroke="#D4B483" stroke-width="1.2" aria-hidden="true">
-        <path d="M10 90 C18 62, 42 38, 78 18" />
-        <path d="M24 72 C14 66, 12 56, 20 48 C28 54, 30 64, 24 72 Z" fill="rgba(212,180,131,0.22)" />
-        <path d="M40 54 C38 42, 46 34, 56 36 C54 46, 48 52, 40 54 Z" fill="rgba(212,180,131,0.16)" />
+      <svg class="floral-corner br" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M8 92 C20 66 44 46 72 30" stroke="#A5B39E" stroke-width="1.3"/>
+        <path d="M22 76 C10 68 10 56 22 52 C30 60 30 70 22 76 Z" fill="#73846C" opacity="0.78"/>
+        <path d="M40 60 C38 46 48 38 58 42 C56 54 48 60 40 60 Z" fill="#A5B39E" opacity="0.7"/>
+        <circle cx="30" cy="70" r="10" fill="#DFA9A2" opacity="0.9"/>
+        <circle cx="30" cy="70" r="5" fill="#F6E4DF"/>
+        <circle cx="18" cy="82" r="7" fill="#FFFBF5" opacity="0.9"/>
+        <circle cx="48" cy="52" r="6" fill="#F2C9BE" opacity="0.88"/>
       </svg>
 
-      <!-- Glowing Crystal Chandelier -->
+      <!-- Amber-Gold Crystal Chandelier -->
       <div class="gate-chandelier-wrap" aria-hidden="true">
         <div class="chandelier-halo"></div>
-        <svg width="118" height="84" viewBox="0 0 120 84" fill="none" style="position:relative;z-index:2;">
-          <line x1="60" y1="0" x2="60" y2="24" stroke="#E8CFA4" stroke-width="1.2"/>
-          <circle cx="60" cy="24" r="3.5" fill="#F5E6C8"/>
-          <path d="M26 42 Q44 52 60 32 Q76 52 94 42" stroke="#D4B483" stroke-width="1.1" fill="none"/>
-          <path d="M36 52 Q48 60 60 44 Q72 60 84 52" stroke="#E8CFA4" stroke-width="1" fill="none"/>
-          <line x1="60" y1="28" x2="60" y2="66" stroke="#D4B483" stroke-width="1"/>
-          <circle cx="26" cy="40" r="2.6" fill="#FFF0CD"/>
-          <circle cx="42" cy="48" r="2.2" fill="#FFF0CD"/>
-          <circle cx="60" cy="54" r="3" fill="#FFF0CD"/>
-          <circle cx="78" cy="48" r="2.2" fill="#FFF0CD"/>
-          <circle cx="94" cy="40" r="2.6" fill="#FFF0CD"/>
-          <path d="M26 45 L24 51 L26 55 L28 51 Z" fill="#F5E6C8" opacity="0.85"/>
-          <path d="M42 53 L40.5 58 L42 62 L43.5 58 Z" fill="#E8CFA4" opacity="0.85"/>
-          <path d="M60 64 L57.5 71 L60 77 L62.5 71 Z" fill="#FFF0CD" opacity="0.95"/>
-          <path d="M78 53 L76.5 58 L78 62 L79.5 58 Z" fill="#E8CFA4" opacity="0.85"/>
-          <path d="M94 45 L92 51 L94 55 L96 51 Z" fill="#F5E6C8" opacity="0.85"/>
+        <svg width="124" height="84" viewBox="0 0 120 84" fill="none" style="position:relative;z-index:2;">
+          <line x1="60" y1="0" x2="60" y2="24" stroke="#FCE09B" stroke-width="1.3"/>
+          <circle cx="60" cy="24" r="3.6" fill="#FCE09B"/>
+          <path d="M24 42 Q42 54 60 32 Q78 54 96 42" stroke="#E5C17A" stroke-width="1.2" fill="none"/>
+          <path d="M36 52 Q48 62 60 44 Q72 62 84 52" stroke="#F5B84B" stroke-width="1.1" fill="none"/>
+          <line x1="60" y1="28" x2="60" y2="66" stroke="#E5C17A" stroke-width="1"/>
+          <circle cx="24" cy="40" r="2.8" fill="#FFF6EB"/>
+          <circle cx="42" cy="48" r="2.4" fill="#FCE09B"/>
+          <circle cx="60" cy="54" r="3.2" fill="#FFF6EB"/>
+          <circle cx="78" cy="48" r="2.4" fill="#FCE09B"/>
+          <circle cx="96" cy="40" r="2.8" fill="#FFF6EB"/>
+          <path d="M24 46 L22 52 L24 56 L26 52 Z" fill="#FCE09B" opacity="0.9"/>
+          <path d="M60 64 L57.5 72 L60 78 L62.5 72 Z" fill="#FFF6EB"/>
+          <path d="M96 46 L94 52 L96 56 L98 52 Z" fill="#FCE09B" opacity="0.9"/>
         </svg>
       </div>
 
@@ -1195,7 +1390,7 @@
         <p id="gateAudience" class="gate-audience">Bapak/Ibu/Saudara/i &amp; Sahabat Sekalian</p>
       </div>
 
-      <button id="openInvitationBtn" type="button" class="btn-gold">
+      <button id="openInvitationBtn" type="button" class="btn-amber">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
           <polyline points="22,6 12,13 2,6"></polyline>
@@ -1210,44 +1405,57 @@
     <svg class="audio-disc" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
       <circle cx="12" cy="12" r="9"></circle>
       <circle cx="12" cy="12" r="2.8" fill="currentColor"></circle>
-      <path d="M12 3a9 9 0 0 1 6.3 2.6" stroke="#F5E6C8" stroke-width="2"></path>
+      <path d="M12 3a9 9 0 0 1 6.3 2.6" stroke="#F2C9BE" stroke-width="2.1"></path>
     </svg>
   </button>
 
   <!-- MAIN INVITATION -->
   <main class="invitation-shell">
 
-    <!-- BERANDA / HERO -->
+    <!-- 1. BERANDA / HERO -->
     <section id="beranda" class="section hero-section">
-      <!-- Pleated Grand Ballroom Drapery Top -->
       <svg class="drapery-top-svg" viewBox="0 0 480 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         <defs>
-          <linearGradient id="heroDrape1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5D4838" stop-opacity="0.78"/>
-            <stop offset="65%" stop-color="#2B201A" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#130D0A" stop-opacity="0"/>
+          <linearGradient id="hdRose" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6E2F38" stop-opacity="0.82"/>
+            <stop offset="65%" stop-color="#4A1E26" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#1B0F11" stop-opacity="0"/>
           </linearGradient>
         </defs>
-        <path d="M0,0 L240,0 C172,58 92,86 0,104 Z" fill="url(#heroDrape1)"/>
-        <path d="M480,0 L240,0 C308,58 388,86 480,104 Z" fill="url(#heroDrape1)"/>
-        <path d="M0,34 Q120,82 240,22 Q360,82 480,34" fill="none" stroke="#E8CFA4" stroke-width="0.9" opacity="0.42"/>
+        <path d="M0,0 L240,0 C172,58 92,86 0,106 Z" fill="url(#hdRose)"/>
+        <path d="M480,0 L240,0 C308,58 388,86 480,106 Z" fill="url(#hdRose)"/>
+        <path d="M0,36 Q120,84 240,22 Q360,84 480,36" fill="none" stroke="#FCE09B" stroke-width="1" opacity="0.46"/>
       </svg>
 
-      <div class="candle-orb" style="width:160px;height:160px;bottom:-30px;left:-28px;"></div>
-      <div class="candle-orb alt" style="width:180px;height:180px;bottom:-44px;right:-32px;"></div>
+      <div class="candle-orb amber" style="width:165px;height:165px;bottom:-30px;left:-28px;"></div>
+      <div class="candle-orb rose" style="width:180px;height:180px;bottom:-42px;right:-32px;"></div>
+      <div class="candle-orb pearl" style="width:110px;height:110px;bottom:34px;left:42%;"></div>
 
       <div class="hero-arch reveal">
+        <svg class="floral-corner bl" style="width:68px;height:68px;" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M10 90 C22 66 44 48 68 34" stroke="#A5B39E" stroke-width="1.3"/>
+          <path d="M24 74 C12 66 12 56 24 52 C32 60 32 68 24 74 Z" fill="#73846C" opacity="0.8"/>
+          <circle cx="30" cy="70" r="9" fill="#DFA9A2"/>
+          <circle cx="18" cy="82" r="6" fill="#FFFBF5"/>
+        </svg>
+        <svg class="floral-corner br" style="width:68px;height:68px;" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M10 90 C22 66 44 48 68 34" stroke="#A5B39E" stroke-width="1.3"/>
+          <path d="M24 74 C12 66 12 56 24 52 C32 60 32 68 24 74 Z" fill="#73846C" opacity="0.8"/>
+          <circle cx="30" cy="70" r="9" fill="#DFA9A2"/>
+          <circle cx="18" cy="82" r="6" fill="#FFFBF5"/>
+        </svg>
+
         <div class="hero-chandelier" aria-hidden="true">
-          <div class="chandelier-halo" style="width:120px;height:80px;top:6px;"></div>
-          <svg width="92" height="62" viewBox="0 0 120 84" fill="none" style="position:relative;z-index:2;">
-            <line x1="60" y1="0" x2="60" y2="24" stroke="#E8CFA4" stroke-width="1.3"/>
-            <path d="M28 42 Q44 52 60 32 Q76 52 92 42" stroke="#D4B483" stroke-width="1.2" fill="none"/>
-            <circle cx="28" cy="40" r="2.6" fill="#FFF0CD"/>
-            <circle cx="44" cy="48" r="2.2" fill="#FFF0CD"/>
-            <circle cx="60" cy="54" r="3" fill="#FFF0CD"/>
-            <circle cx="76" cy="48" r="2.2" fill="#FFF0CD"/>
-            <circle cx="92" cy="40" r="2.6" fill="#FFF0CD"/>
-            <path d="M60 62 L57.5 69 L60 75 L62.5 69 Z" fill="#F5E6C8"/>
+          <div class="chandelier-halo" style="width:130px;height:82px;top:4px;"></div>
+          <svg width="96" height="62" viewBox="0 0 120 84" fill="none" style="position:relative;z-index:2;">
+            <line x1="60" y1="0" x2="60" y2="24" stroke="#FCE09B" stroke-width="1.4"/>
+            <path d="M26 42 Q44 54 60 32 Q76 54 94 42" stroke="#E5C17A" stroke-width="1.3" fill="none"/>
+            <circle cx="26" cy="40" r="2.8" fill="#FFF6EB"/>
+            <circle cx="44" cy="48" r="2.4" fill="#FCE09B"/>
+            <circle cx="60" cy="54" r="3.2" fill="#FFF6EB"/>
+            <circle cx="76" cy="48" r="2.4" fill="#FCE09B"/>
+            <circle cx="94" cy="40" r="2.8" fill="#FFF6EB"/>
+            <path d="M60 62 L57.5 70 L60 76 L62.5 70 Z" fill="#FCE09B"/>
           </svg>
         </div>
 
@@ -1275,14 +1483,14 @@
       </a>
     </section>
 
-    <!-- Satin Drape Transition: Espresso -> Ivory -->
-    <svg class="section-drape-divider" viewBox="0 0 480 36" preserveAspectRatio="none" style="background:var(--ivory);" aria-hidden="true">
-      <path d="M0,0 L480,0 L480,10 Q360,36 240,16 Q120,36 0,10 Z" fill="#130D0A"/>
-      <path d="M0,10 Q120,36 240,16 Q360,36 480,10" fill="none" stroke="#D4B483" stroke-width="1" opacity="0.5"/>
+    <!-- Drapery Wave: Hero -> Mempelai -->
+    <svg class="section-drape-divider" viewBox="0 0 480 40" preserveAspectRatio="none" style="background:var(--ivory);" aria-hidden="true">
+      <path d="M0,0 L480,0 L480,12 Q360,40 240,16 Q120,40 0,12 Z" fill="#201014"/>
+      <path d="M0,12 Q120,40 240,16 Q360,40 480,12" fill="none" stroke="#E5C17A" stroke-width="1.2" opacity="0.65"/>
     </svg>
 
-    <!-- MEMPELAI -->
-    <section id="mempelai" class="section ivory" style="padding-top:46px;">
+    <!-- 2. MEMPELAI -->
+    <section id="mempelai" class="section mempelai-section">
       <div class="reveal">
         <h3 class="salam-title">Assalamu’alaikum Warahmatullahi Wabarakatuh</h3>
         <p class="body-copy">
@@ -1291,42 +1499,66 @@
       </div>
 
       <div class="sec-divider reveal" aria-hidden="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+        <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+          <path d="M2 8 Q7 3 12 8 Q7 13 2 8 Z" fill="#73846C" opacity="0.72"/>
+          <path d="M22 8 Q17 3 12 8 Q17 13 22 8 Z" fill="#73846C" opacity="0.72"/>
+          <circle cx="12" cy="8" r="4" fill="#DFA9A2"/>
+          <circle cx="12" cy="8" r="2" fill="#FFFBF5"/>
+        </svg>
       </div>
 
-      <div class="couple-card reveal">
-        <div id="groomPortraitWrap" class="portrait-wrap">
-          <div id="groomMonogram" class="portrait-monogram">A</div>
+      <div class="couple-card groom reveal">
+        <div id="groomPortraitWrap" class="portrait-wrap groom-ring">
+          <div id="groomMonogram" class="portrait-monogram groom-bg">A</div>
           <img id="groomPhoto" class="portrait-img" alt="" />
         </div>
         <h3 id="groomFullName" class="person-name">Ariq Ghufran</h3>
-        <p id="groomRole" class="person-role">Mempelai Pria</p>
+        <p id="groomRole" class="person-role groom-pill">Mempelai Pria</p>
         <p id="groomParents" class="person-parents hidden"></p>
       </div>
 
-      <div class="couple-amp reveal">&amp;</div>
+      <div class="amp-floral-wrap reveal" aria-hidden="true">
+        <svg width="52" height="22" viewBox="0 0 52 22" fill="none">
+          <path d="M2 11 Q18 11 32 11" stroke="#A5B39E" stroke-width="1.2"/>
+          <path d="M18 11 C14 4 24 2 28 9 Z" fill="#73846C" opacity="0.76"/>
+          <circle cx="34" cy="11" r="6" fill="#DFA9A2"/>
+          <circle cx="34" cy="11" r="2.8" fill="#FFFBF5"/>
+        </svg>
+        <div class="couple-amp">&amp;</div>
+        <svg width="52" height="22" viewBox="0 0 52 22" fill="none" style="transform:scaleX(-1);">
+          <path d="M2 11 Q18 11 32 11" stroke="#A5B39E" stroke-width="1.2"/>
+          <path d="M18 11 C14 4 24 2 28 9 Z" fill="#73846C" opacity="0.76"/>
+          <circle cx="34" cy="11" r="6" fill="#DFA9A2"/>
+          <circle cx="34" cy="11" r="2.8" fill="#FFFBF5"/>
+        </svg>
+      </div>
 
-      <div class="couple-card reveal">
-        <div id="bridePortraitWrap" class="portrait-wrap">
-          <div id="brideMonogram" class="portrait-monogram">E</div>
+      <div class="couple-card bride reveal">
+        <div id="bridePortraitWrap" class="portrait-wrap bride-ring">
+          <div id="brideMonogram" class="portrait-monogram bride-bg">E</div>
           <img id="bridePhoto" class="portrait-img" alt="" />
         </div>
         <h3 id="brideFullName" class="person-name">Eggy Fegri</h3>
-        <p id="brideRole" class="person-role">Mempelai Wanita</p>
+        <p id="brideRole" class="person-role bride-pill">Mempelai Wanita</p>
         <p id="brideParents" class="person-parents hidden"></p>
       </div>
     </section>
 
-    <!-- Satin Drape Transition: Ivory -> Espresso -->
-    <svg class="section-drape-divider" viewBox="0 0 480 36" preserveAspectRatio="none" style="background:var(--espresso-950);" aria-hidden="true">
-      <path d="M0,0 L480,0 L480,10 Q360,36 240,16 Q120,36 0,10 Z" fill="#F7F2EA"/>
-      <path d="M0,10 Q120,36 240,16 Q360,36 480,10" fill="none" stroke="#D4B483" stroke-width="1" opacity="0.5"/>
+    <!-- Drapery Wave: Mempelai -> Acara -->
+    <svg class="section-drape-divider" viewBox="0 0 480 40" preserveAspectRatio="none" style="background:#2C1016;" aria-hidden="true">
+      <path d="M0,0 L480,0 L480,12 Q360,40 240,16 Q120,40 0,12 Z" fill="#FFFBF5"/>
+      <path d="M0,12 Q120,40 240,16 Q360,40 480,12" fill="none" stroke="#F5B84B" stroke-width="1.2" opacity="0.65"/>
     </svg>
 
-    <!-- ACARA & COUNTDOWN -->
-    <section id="acara" class="section espresso" style="padding-top:48px;">
-      <div class="candle-orb" style="width:170px;height:170px;top:40px;left:-40px;"></div>
-      <div class="candle-orb sm" style="width:160px;height:160px;bottom:30px;right:-36px;"></div>
+    <!-- 3. ACARA & COUNTDOWN -->
+    <section id="acara" class="section acara-section">
+      <svg class="drapery-top-svg" viewBox="0 0 480 86" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <path d="M0,0 Q120,62 240,18 Q360,62 480,0 Z" fill="rgba(229,193,122,0.14)"/>
+        <path d="M0,0 Q120,62 240,18 Q360,62 480,0" fill="none" stroke="#FCE09B" stroke-width="0.9" opacity="0.35"/>
+      </svg>
+
+      <div class="candle-orb amber" style="width:170px;height:170px;top:36px;left:-42px;"></div>
+      <div class="candle-orb rose" style="width:180px;height:180px;bottom:28px;right:-40px;"></div>
 
       <div class="reveal">
         <p class="sec-eyebrow">Menghitung Hari</p>
@@ -1346,7 +1578,7 @@
         </p>
 
         <div class="countdown-actions">
-          <a id="gcalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold">
+          <a id="gcalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-amber">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
               <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -1358,7 +1590,7 @@
         </div>
       </div>
 
-      <article class="event-card reveal">
+      <article class="event-card akad reveal">
         <div class="event-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2c.5 2 3 3 3 6H9c0-3 2.5-4 3-6z"></path>
@@ -1372,17 +1604,16 @@
         <h4 id="akadVenue" class="event-venue"></h4>
         <p id="akadAddress" class="event-address"></p>
         <div class="event-actions">
-          <a id="akadMap" href="#" target="_blank" rel="noopener noreferrer" class="btn-espresso">Buka Maps</a>
-          <button id="copyAkadBtn" type="button" class="btn-outline-espresso">Salin Alamat</button>
+          <a id="akadMap" href="#" target="_blank" rel="noopener noreferrer" class="btn-amber" style="padding:11px 22px;font-size:12.5px;">Buka Maps</a>
+          <button id="copyAkadBtn" type="button" class="btn-outline-bronze">Salin Alamat</button>
         </div>
       </article>
 
-      <article class="event-card reveal">
+      <article class="event-card resepsi reveal">
         <div class="event-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 10l9-6 9 6"></path>
-            <path d="M5 10v10h14V10"></path>
-            <path d="M9 20v-5h6v5"></path>
+            <path d="M12 2l2.4 5.8L20 10.2l-5.6 2.4L12 18.4l-2.4-5.8L4 10.2l5.6-2.4L12 2z"></path>
+            <path d="M5 20h14"></path>
           </svg>
         </div>
         <h3 id="resepsiTitle" class="event-title">Resepsi Pernikahan</h3>
@@ -1391,36 +1622,66 @@
         <h4 id="resepsiVenue" class="event-venue"></h4>
         <p id="resepsiAddress" class="event-address"></p>
         <div class="event-actions">
-          <a id="resepsiMap" href="#" target="_blank" rel="noopener noreferrer" class="btn-espresso">Buka Maps</a>
-          <button id="copyResepsiBtn" type="button" class="btn-outline-espresso">Salin Alamat</button>
+          <a id="resepsiMap" href="#" target="_blank" rel="noopener noreferrer" class="btn-rosewood">Buka Maps</a>
+          <button id="copyResepsiBtn" type="button" class="btn-outline-rose">Salin Alamat</button>
         </div>
       </article>
     </section>
 
-    <!-- Satin Drape Transition: Espresso -> Ivory -->
-    <svg class="section-drape-divider" viewBox="0 0 480 36" preserveAspectRatio="none" style="background:var(--ivory);" aria-hidden="true">
-      <path d="M0,0 L480,0 L480,10 Q360,36 240,16 Q120,36 0,10 Z" fill="#130D0A"/>
-      <path d="M0,10 Q120,36 240,16 Q360,36 480,10" fill="none" stroke="#D4B483" stroke-width="1" opacity="0.5"/>
+    <!-- Drapery Wave: Acara -> Galeri -->
+    <svg class="section-drape-divider" viewBox="0 0 480 40" preserveAspectRatio="none" style="background:#FDF5EF;" aria-hidden="true">
+      <path d="M0,0 L480,0 L480,12 Q360,40 240,16 Q120,40 0,12 Z" fill="#210E12"/>
+      <path d="M0,12 Q120,40 240,16 Q360,40 480,12" fill="none" stroke="#DFA9A2" stroke-width="1.2" opacity="0.7"/>
     </svg>
 
-    <!-- GALERI MOMEN (STRICTLY TEXTLESS) -->
-    <section id="galeri" class="section ivory" style="padding-top:46px;">
+    <!-- 4. GALERI MOMEN (STRICTLY TEXTLESS) -->
+    <section id="galeri" class="section galeri-section">
+      <svg class="reveal" width="128" height="28" viewBox="0 0 128 28" fill="none" style="margin:0 auto 4px;display:block;" aria-hidden="true">
+        <path d="M8 14 Q36 14 54 14" stroke="#A5B39E" stroke-width="1.2"/>
+        <path d="M74 14 Q92 14 120 14" stroke="#A5B39E" stroke-width="1.2"/>
+        <path d="M36 14 C32 6 44 6 48 14 Z" fill="#73846C" opacity="0.75"/>
+        <path d="M92 14 C96 6 84 6 80 14 Z" fill="#73846C" opacity="0.75"/>
+        <circle cx="64" cy="14" r="8" fill="#DFA9A2"/>
+        <circle cx="64" cy="14" r="4" fill="#FFFBF5"/>
+        <circle cx="52" cy="14" r="4.5" fill="#F2C9BE"/>
+        <circle cx="76" cy="14" r="4.5" fill="#F2C9BE"/>
+      </svg>
       <h2 class="sec-title reveal">Galeri Momen</h2>
       <div class="sec-divider reveal" aria-hidden="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
       </div>
       <div id="galleryGrid" class="gallery-grid reveal"></div>
     </section>
 
-    <!-- KADO DIGITAL (QR CODE ONLY) -->
-    <section id="kado" class="section ivory" style="padding-top: 8px; padding-bottom: 54px;">
+    <!-- Drapery Wave: Galeri -> Kado -->
+    <svg class="section-drape-divider" viewBox="0 0 480 40" preserveAspectRatio="none" style="background:#200F13;" aria-hidden="true">
+      <path d="M0,0 L480,0 L480,12 Q360,40 240,16 Q120,40 0,12 Z" fill="#FAF1E6"/>
+      <path d="M0,12 Q120,40 240,16 Q360,40 480,12" fill="none" stroke="#E5C17A" stroke-width="1.2" opacity="0.65"/>
+    </svg>
+
+    <!-- 5. KADO DIGITAL (QR CODE ONLY) -->
+    <section id="kado" class="section kado-section">
+      <div class="candle-orb amber" style="width:170px;height:170px;top:24px;right:-36px;"></div>
+      <div class="candle-orb rose" style="width:160px;height:160px;bottom:24px;left:-32px;"></div>
+
       <div class="qr-gift-card reveal">
-        <div class="candle-orb alt" style="width:150px;height:150px;top:-40px;right:-30px;"></div>
-        <div class="candle-orb sm" style="width:140px;height:140px;bottom:-36px;left:-28px;"></div>
+        <svg class="floral-corner bl" style="width:62px;height:62px;opacity:0.78;" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M10 90 C22 66 44 48 68 34" stroke="#A5B39E" stroke-width="1.3"/>
+          <circle cx="28" cy="72" r="8" fill="#DFA9A2"/>
+          <circle cx="18" cy="82" r="5" fill="#FFFBF5"/>
+        </svg>
+        <svg class="floral-corner br" style="width:62px;height:62px;opacity:0.78;" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M10 90 C22 66 44 48 68 34" stroke="#A5B39E" stroke-width="1.3"/>
+          <circle cx="28" cy="72" r="8" fill="#DFA9A2"/>
+          <circle cx="18" cy="82" r="5" fill="#FFFBF5"/>
+        </svg>
+
         <h3 class="qr-title">Kado Digital (QR)</h3>
         <p class="qr-subtitle">Pindai menggunakan kamera atau aplikasi dompet digital.</p>
-        <div id="qrFrame" class="qr-frame" role="button" tabindex="0" aria-label="Perbesar QR">
-          <img id="qrImage" alt="" />
+        <div class="qr-halo-wrap">
+          <div id="qrFrame" class="qr-frame" role="button" tabindex="0" aria-label="Perbesar QR">
+            <img id="qrImage" alt="" />
+          </div>
         </div>
         <div class="qr-caption couple-lockup">
           <span class="name-line">Ariq Ghufran</span>
@@ -1428,29 +1689,31 @@
           <span class="name-line">Eggy Fegri</span>
         </div>
         <div class="qr-actions">
-          <button id="zoomQrBtn" type="button" class="btn-gold">Perbesar QR</button>
-          <button id="downloadQrBtn" type="button" class="btn-outline-gold">Unduh Kode QR</button>
+          <button id="zoomQrBtn" type="button" class="btn-amber">Perbesar QR</button>
+          <button id="downloadQrBtn" type="button" class="btn-outline-rosegold">Unduh Kode QR</button>
         </div>
       </div>
     </section>
 
-    <!-- Satin Drape Transition: Ivory -> Espresso -->
-    <svg class="section-drape-divider" viewBox="0 0 480 36" preserveAspectRatio="none" style="background:var(--espresso-950);" aria-hidden="true">
-      <path d="M0,0 L480,0 L480,10 Q360,36 240,16 Q120,36 0,10 Z" fill="#F7F2EA"/>
-      <path d="M0,10 Q120,36 240,16 Q360,36 480,10" fill="none" stroke="#D4B483" stroke-width="1" opacity="0.5"/>
-    </svg>
-
     <!-- FOOTER -->
-    <footer class="section espresso footer-section">
-      <div class="candle-orb" style="width:190px;height:190px;bottom:-40px;left:50%;transform:translateX(-50%);"></div>
+    <footer class="section footer-section">
+      <div class="candle-orb amber" style="width:200px;height:200px;bottom:-50px;left:50%;transform:translateX(-50%);"></div>
       <div class="reveal">
-        <p class="body-copy" style="color:var(--ink-on-dark-muted);">
+        <svg width="144" height="28" viewBox="0 0 144 28" fill="none" style="margin:0 auto 14px;display:block;" aria-hidden="true">
+          <path d="M8 14 Q42 14 60 14" stroke="#A5B39E" stroke-width="1.2"/>
+          <path d="M84 14 Q102 14 136 14" stroke="#A5B39E" stroke-width="1.2"/>
+          <path d="M40 14 C36 6 48 6 52 14 Z" fill="#73846C" opacity="0.8"/>
+          <path d="M104 14 C108 6 96 6 92 14 Z" fill="#73846C" opacity="0.8"/>
+          <circle cx="72" cy="14" r="8" fill="#DFA9A2"/>
+          <circle cx="72" cy="14" r="4" fill="#FFFBF5"/>
+        </svg>
+        <p class="body-copy" style="color:var(--ink-cream);">
           Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
         </p>
-        <p style="font-family:var(--font-serif);font-style:italic;font-size:21px;color:var(--gold-light);margin:0 0 18px;">
+        <p style="font-family:var(--font-serif);font-style:italic;font-size:21px;color:var(--rose-gold-light);margin:0 0 18px;">
           Wassalamu’alaikum Warahmatullahi Wabarakatuh
         </p>
-        <p style="font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-on-dark-muted);margin:0 0 4px;">
+        <p style="font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-cream);margin:0 0 4px;">
           Kami yang berbahagia,
         </p>
         <h3 class="footer-names couple-lockup">
@@ -1458,10 +1721,9 @@
           <span class="name-amp">&amp;</span>
           <span class="name-line">Eggy Fegri</span>
         </h3>
-        <svg width="176" height="24" viewBox="0 0 176 24" fill="none" stroke="#D4B483" stroke-width="1.2" aria-hidden="true">
-          <path d="M8 12 Q48 22 88 12 Q128 2 168 12" />
-          <path d="M40 12 Q88 2 136 12" opacity="0.5"/>
-          <circle cx="88" cy="12" r="2.6" fill="#F5E6C8" />
+        <svg width="176" height="22" viewBox="0 0 176 22" fill="none" stroke="#E5C17A" stroke-width="1.2" aria-hidden="true">
+          <path d="M8 11 Q48 21 88 11 Q128 1 168 11" />
+          <circle cx="88" cy="11" r="2.8" fill="#FCE09B" />
         </svg>
       </div>
     </footer>
@@ -1560,7 +1822,7 @@
         startUTC: "20270327T010000Z",
         endUTC: "20270328T090000Z",
         location: "Masjid Raya Baiturrahman & Aula Stadion Harapan Bangsa, Banda Aceh",
-        details: "Akad Nikah: Sabtu, 27 Maret 2027 pukul 08.00–10.00 WIB di Masjid Raya Baiturrahman. Resepsi Pernikahan: Minggu, 28 Maret 2027 pukul 11.00–16.00 WIB di Aula Stadion Harapan Bangsa, Banda Aceh."
+        details: "Akad Nikah: Sabtu, 27 Maret 2027 (08.00–10.00 WIB) di Masjid Raya Baiturrahman. Resepsi Pernikahan: Minggu, 28 Maret 2027 (11.00–16.00 WIB) di Aula Stadion Harapan Bangsa, Banda Aceh."
       },
       gallery: [1, 2, 3, 4, 5, 6].map((i) => [
         `./foto/foto${i}.jpeg`, `./foto${i}.jpeg`, `./images/foto${i}.jpeg`,
@@ -1604,113 +1866,109 @@
       next();
     }
 
-    /* 6 Distinct, 100% Textless Candlelit Champagne & Mocha SVG Vignettes */
+    /* 6 Richly Colored, 100% Textless Romantic Ballroom & Floral SVG Vignettes */
     function makeGalleryVignette(variant = 0) {
       const artworks = [
-        /* 1: Grand arched drapery & chandelier */
+        /* 1: Warm amber chandelier under velvet rosewood arch */
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="v1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3E2F26"/><stop offset="55%" stop-color="#1E1612"/><stop offset="100%" stop-color="#130D0A"/></linearGradient>
-          <radialGradient id="g1" cx="50%" cy="30%" r="48%"><stop offset="0%" stop-color="#F5E6C8" stop-opacity="0.34"/><stop offset="100%" stop-color="#130D0A" stop-opacity="0"/></radialGradient></defs>
-          <rect width="400" height="500" fill="url(#v1)"/><rect width="400" height="500" fill="url(#g1)"/>
-          <path d="M0 0 C90 95 145 145 200 68 C255 145 310 95 400 0 Z" fill="#5D4838" opacity="0.55"/>
-          <path d="M68 440 L68 230 C68 125 332 125 332 230 L332 440" fill="none" stroke="#D4B483" stroke-width="1.8" opacity="0.55"/>
-          <line x1="200" y1="0" x2="200" y2="148" stroke="#E8CFA4" stroke-width="1.8"/>
-          <path d="M136 184 Q168 214 200 162 Q232 214 264 184" fill="none" stroke="#E8CFA4" stroke-width="2"/>
-          <circle cx="136" cy="182" r="5" fill="#FFF0CD"/><circle cx="168" cy="196" r="4" fill="#FFF0CD"/>
-          <circle cx="200" cy="204" r="6" fill="#FFF0CD"/><circle cx="232" cy="196" r="4" fill="#FFF0CD"/>
-          <circle cx="264" cy="182" r="5" fill="#FFF0CD"/>
-          <path d="M200 214 L194 232 L200 246 L206 232 Z" fill="#F5E6C8" opacity="0.9"/>
+          <defs><linearGradient id="g1bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4A1E26"/><stop offset="56%" stop-color="#2B1117"/><stop offset="100%" stop-color="#140B0D"/></linearGradient>
+          <radialGradient id="g1hl" cx="50%" cy="32%" r="46%"><stop offset="0%" stop-color="#F5B84B" stop-opacity="0.46"/><stop offset="100%" stop-color="#140B0D" stop-opacity="0"/></radialGradient></defs>
+          <rect width="400" height="500" fill="url(#g1bg)"/><rect width="400" height="500" fill="url(#g1hl)"/>
+          <path d="M0 0 C90 95 145 145 200 66 C255 145 310 95 400 0 Z" fill="#6E2F38" opacity="0.66"/>
+          <path d="M68 440 L68 230 C68 124 332 124 332 230 L332 440" fill="none" stroke="#E5C17A" stroke-width="2" opacity="0.65"/>
+          <line x1="200" y1="0" x2="200" y2="150" stroke="#FCE09B" stroke-width="2"/>
+          <path d="M134 184 Q167 216 200 162 Q233 216 266 184" fill="none" stroke="#FCE09B" stroke-width="2.2"/>
+          <circle cx="134" cy="182" r="6" fill="#FFF6EB"/><circle cx="168" cy="196" r="4.5" fill="#FCE09B"/>
+          <circle cx="200" cy="204" r="7" fill="#FFF6EB"/><circle cx="232" cy="196" r="4.5" fill="#FCE09B"/>
+          <circle cx="266" cy="182" r="6" fill="#FFF6EB"/>
+          <path d="M200 214 L194 234 L200 248 L206 234 Z" fill="#FCE09B"/>
         </svg>`,
-        /* 2: Glowing glass pillar candles cluster */
+        /* 2: Rosewood drapery & blush silk folds */
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="v2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2B201A"/><stop offset="100%" stop-color="#130D0A"/></linearGradient>
-          <radialGradient id="g2" cx="50%" cy="62%" r="46%"><stop offset="0%" stop-color="#F4D294" stop-opacity="0.34"/><stop offset="100%" stop-color="#130D0A" stop-opacity="0"/></radialGradient></defs>
-          <rect width="400" height="500" fill="url(#v2)"/><rect width="400" height="500" fill="url(#g2)"/>
-          <rect x="112" y="250" width="44" height="150" rx="6" fill="#EFE7DA" opacity="0.82"/>
-          <rect x="176" y="196" width="52" height="204" rx="6" fill="#F7F2EA" opacity="0.9"/>
-          <rect x="248" y="274" width="42" height="126" rx="6" fill="#E5D8C5" opacity="0.8"/>
-          <path d="M134 214 Q142 232 134 244 Q126 232 134 214 Z" fill="#FFF0CD"/>
-          <path d="M202 152 Q212 174 202 190 Q192 174 202 152 Z" fill="#FFF0CD"/>
-          <path d="M269 240 Q277 256 269 268 Q261 256 269 240 Z" fill="#FFF0CD"/>
-          <rect x="98" y="232" width="72" height="174" rx="8" fill="none" stroke="#D4B483" stroke-width="1.4" opacity="0.45"/>
-          <rect x="160" y="176" width="84" height="230" rx="8" fill="none" stroke="#E8CFA4" stroke-width="1.4" opacity="0.5"/>
-          <rect x="234" y="256" width="70" height="150" rx="8" fill="none" stroke="#D4B483" stroke-width="1.4" opacity="0.45"/>
-          <line x1="68" y1="406" x2="332" y2="406" stroke="#D4B483" stroke-width="1.5" opacity="0.45"/>
+          <defs><linearGradient id="g2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6E2F38"/><stop offset="52%" stop-color="#3A191F"/><stop offset="100%" stop-color="#140B0D"/></linearGradient>
+          <radialGradient id="g2hl" cx="50%" cy="54%" r="48%"><stop offset="0%" stop-color="#F2C9BE" stop-opacity="0.34"/><stop offset="100%" stop-color="#140B0D" stop-opacity="0"/></radialGradient></defs>
+          <rect width="400" height="500" fill="url(#g2bg)"/><rect width="400" height="500" fill="url(#g2hl)"/>
+          <path d="M0 0 Q100 130 200 44 Q300 130 400 0 L400 84 Q300 192 200 102 Q100 192 0 84 Z" fill="#964B55" opacity="0.62"/>
+          <path d="M0 104 Q100 216 200 134 Q300 216 400 104" fill="none" stroke="#FCE09B" stroke-width="1.6" opacity="0.65"/>
+          <circle cx="132" cy="316" r="24" fill="#F5B84B" opacity="0.24"/>
+          <circle cx="262" cy="278" r="28" fill="#DFA9A2" opacity="0.26"/>
+          <circle cx="204" cy="368" r="34" fill="#FFF6EB" opacity="0.18"/>
         </svg>`,
-        /* 3: Ivory satin ribbon bow */
+        /* 3: Blush & ivory roses with dusty-sage leaves */
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="v3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3E2F26"/><stop offset="100%" stop-color="#1E1612"/></linearGradient></defs>
-          <rect width="400" height="500" fill="url(#v3)"/>
-          <rect x="56" y="64" width="288" height="372" rx="14" fill="none" stroke="#D4B483" stroke-width="1.5" opacity="0.4"/>
-          <path d="M200 232 C142 162 82 192 106 244 C122 280 168 264 200 242 Z" fill="#F7F2EA" opacity="0.9"/>
-          <path d="M200 232 C258 162 318 192 294 244 C278 280 232 264 200 242 Z" fill="#EFE7DA" opacity="0.88"/>
-          <path d="M192 246 C172 308 150 356 122 396 L154 388 L178 398 C192 346 200 296 200 250 Z" fill="#E5D8C5" opacity="0.86"/>
-          <path d="M208 246 C228 308 250 356 278 396 L246 388 L222 398 C208 346 200 296 200 250 Z" fill="#F7F2EA" opacity="0.9"/>
-          <ellipse cx="200" cy="240" rx="22" ry="18" fill="#D4B483"/>
+          <defs><linearGradient id="g3bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6E4DF"/><stop offset="100%" stop-color="#FAF0EC"/></linearGradient></defs>
+          <rect width="400" height="500" fill="url(#g3bg)"/>
+          <circle cx="200" cy="236" r="126" fill="none" stroke="#D99B8C" stroke-width="1.6" opacity="0.65"/>
+          <path d="M200 250 C130 232 118 188 148 158 C182 180 200 218 200 250 Z" fill="#73846C" opacity="0.78"/>
+          <path d="M200 250 C270 232 282 188 252 158 C218 180 200 218 200 250 Z" fill="#A5B39E" opacity="0.82"/>
+          <circle cx="164" cy="202" r="36" fill="#DFA9A2" opacity="0.92"/>
+          <circle cx="236" cy="206" r="34" fill="#F2C9BE" opacity="0.95"/>
+          <circle cx="200" cy="240" r="42" fill="#FFFBF5"/>
+          <path d="M184 240 C184 226 216 226 216 240 C216 256 192 256 192 242" fill="none" stroke="#B97270" stroke-width="1.8"/>
+          <path d="M196 282 L188 408 M204 282 L212 408" stroke="#4E5E4B" stroke-width="2.2" opacity="0.75"/>
+          <path d="M164 338 Q200 356 236 338" fill="none" stroke="#C47D22" stroke-width="4.5" stroke-linecap="round"/>
         </svg>`,
-        /* 4: Minimalist creamy white rose bouquet silhouette */
+        /* 4: Glowing pillar candles with amber-peach halos */
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="v4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2B201A"/><stop offset="100%" stop-color="#130D0A"/></linearGradient></defs>
-          <rect width="400" height="500" fill="url(#v4)"/>
-          <circle cx="200" cy="236" r="118" fill="none" stroke="#D4B483" stroke-width="1.2" opacity="0.38"/>
-          <path d="M200 250 C140 235 128 196 154 166 C182 184 200 218 200 250 Z" fill="#8C725A" opacity="0.5"/>
-          <path d="M200 250 C260 235 272 196 246 166 C218 184 200 218 200 250 Z" fill="#8C725A" opacity="0.45"/>
-          <circle cx="170" cy="204" r="34" fill="#EFE7DA" opacity="0.9"/>
-          <circle cx="232" cy="206" r="32" fill="#E5D8C5" opacity="0.88"/>
-          <circle cx="200" cy="238" r="38" fill="#F7F2EA" opacity="0.95"/>
-          <path d="M186 238 C186 226 214 226 214 238 C214 252 192 252 192 240" fill="none" stroke="#B8935A" stroke-width="1.6"/>
-          <path d="M196 276 L190 400 M204 276 L210 400" stroke="#D4B483" stroke-width="2" opacity="0.7"/>
-          <path d="M168 332 Q200 348 232 332" fill="none" stroke="#E8CFA4" stroke-width="4" stroke-linecap="round"/>
+          <defs><linearGradient id="g4bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#321D1D"/><stop offset="100%" stop-color="#140B0D"/></linearGradient>
+          <radialGradient id="g4hl" cx="50%" cy="56%" r="48%"><stop offset="0%" stop-color="#F5B84B" stop-opacity="0.44"/><stop offset="55%" stop-color="#DFA9A2" stop-opacity="0.16"/><stop offset="100%" stop-color="#140B0D" stop-opacity="0"/></radialGradient></defs>
+          <rect width="400" height="500" fill="url(#g4bg)"/><rect width="400" height="500" fill="url(#g4hl)"/>
+          <rect x="112" y="250" width="44" height="150" rx="6" fill="#F7EFE4" opacity="0.88"/>
+          <rect x="176" y="196" width="52" height="204" rx="6" fill="#FFFBF5" opacity="0.95"/>
+          <rect x="248" y="274" width="42" height="126" rx="6" fill="#F2C9BE" opacity="0.88"/>
+          <path d="M134 210 Q144 232 134 244 Q124 232 134 210 Z" fill="#FCE09B"/>
+          <path d="M202 146 Q214 172 202 190 Q190 172 202 146 Z" fill="#FCE09B"/>
+          <path d="M269 236 Q279 256 269 268 Q259 256 269 236 Z" fill="#FCE09B"/>
+          <rect x="98" y="232" width="72" height="174" rx="8" fill="none" stroke="#E5C17A" stroke-width="1.6" opacity="0.55"/>
+          <rect x="160" y="176" width="84" height="230" rx="8" fill="none" stroke="#FCE09B" stroke-width="1.6" opacity="0.62"/>
+          <rect x="234" y="256" width="70" height="150" rx="8" fill="none" stroke="#E5C17A" stroke-width="1.6" opacity="0.55"/>
+          <line x1="68" y1="406" x2="332" y2="406" stroke="#E5C17A" stroke-width="1.8" opacity="0.55"/>
         </svg>`,
-        /* 5: Tall banquet candlesticks & champagne flutes */
+        /* 5: Ivory satin ribbon bow on soft rosewood */
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="v5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3E2F26"/><stop offset="100%" stop-color="#130D0A"/></linearGradient>
-          <radialGradient id="g5" cx="50%" cy="28%" r="40%"><stop offset="0%" stop-color="#FFF0CD" stop-opacity="0.28"/><stop offset="100%" stop-color="#130D0A" stop-opacity="0"/></radialGradient></defs>
-          <rect width="400" height="500" fill="url(#v5)"/><rect width="400" height="500" fill="url(#g5)"/>
-          <line x1="128" y1="168" x2="128" y2="404" stroke="#D4B483" stroke-width="5"/>
-          <ellipse cx="128" cy="404" rx="28" ry="8" fill="#B8935A"/>
-          <rect x="121" y="114" width="14" height="54" rx="3" fill="#F7F2EA"/>
-          <path d="M128 86 Q134 100 128 110 Q122 100 128 86 Z" fill="#FFF0CD"/>
-          <line x1="272" y1="196" x2="272" y2="404" stroke="#D4B483" stroke-width="5"/>
-          <ellipse cx="272" cy="404" rx="28" ry="8" fill="#B8935A"/>
-          <rect x="265" y="146" width="14" height="50" rx="3" fill="#F7F2EA"/>
-          <path d="M272 118 Q278 132 272 142 Q266 132 272 118 Z" fill="#FFF0CD"/>
-          <path d="M180 264 L212 264 L204 342 C202 350 190 350 188 342 Z" fill="rgba(232,207,164,0.28)" stroke="#E8CFA4" stroke-width="1.5"/>
-          <line x1="196" y1="348" x2="196" y2="404" stroke="#E8CFA4" stroke-width="2"/>
-          <ellipse cx="196" cy="404" rx="20" ry="5" fill="#D4B483"/>
+          <defs><linearGradient id="g5bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4A1E26"/><stop offset="100%" stop-color="#2B1117"/></linearGradient></defs>
+          <rect width="400" height="500" fill="url(#g5bg)"/>
+          <rect x="54" y="62" width="292" height="376" rx="14" fill="none" stroke="#E5C17A" stroke-width="1.6" opacity="0.5"/>
+          <path d="M200 232 C142 162 82 192 106 244 C122 280 168 264 200 242 Z" fill="#FFFBF5" opacity="0.94"/>
+          <path d="M200 232 C258 162 318 192 294 244 C278 280 232 264 200 242 Z" fill="#F2C9BE" opacity="0.92"/>
+          <path d="M192 246 C172 308 150 356 122 396 L154 388 L178 398 C192 346 200 296 200 250 Z" fill="#F7EFE4" opacity="0.9"/>
+          <path d="M208 246 C228 308 250 356 278 396 L246 388 L222 398 C208 346 200 296 200 250 Z" fill="#FFFBF5" opacity="0.94"/>
+          <ellipse cx="200" cy="240" rx="22" ry="18" fill="#F5B84B"/>
         </svg>`,
-        /* 6: Warm draped ballroom glow */
+        /* 6: Champagne flutes & warm amber bokeh */
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-          <defs><linearGradient id="v6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5D4838"/><stop offset="48%" stop-color="#2B201A"/><stop offset="100%" stop-color="#130D0A"/></linearGradient>
-          <radialGradient id="g6" cx="50%" cy="50%" r="52%"><stop offset="0%" stop-color="#F5E6C8" stop-opacity="0.3"/><stop offset="100%" stop-color="#130D0A" stop-opacity="0"/></radialGradient></defs>
-          <rect width="400" height="500" fill="url(#v6)"/><rect width="400" height="500" fill="url(#g6)"/>
-          <path d="M0 0 Q100 120 200 40 Q300 120 400 0 L400 72 Q300 176 200 94 Q100 176 0 72 Z" fill="#8C725A" opacity="0.48"/>
-          <path d="M0 90 Q100 200 200 124 Q300 200 400 90" fill="none" stroke="#E8CFA4" stroke-width="1.4" opacity="0.5"/>
-          <circle cx="140" cy="310" r="18" fill="#F4D294" opacity="0.22"/>
-          <circle cx="256" cy="272" r="24" fill="#FFF0CD" opacity="0.2"/>
-          <circle cx="204" cy="364" r="28" fill="#E8CFA4" opacity="0.18"/>
-          <circle cx="102" cy="382" r="12" fill="#FFF0CD" opacity="0.24"/>
-          <circle cx="298" cy="356" r="16" fill="#F4D294" opacity="0.24"/>
+          <defs><linearGradient id="g6bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3A191F"/><stop offset="100%" stop-color="#140B0D"/></linearGradient>
+          <radialGradient id="g6hl" cx="50%" cy="34%" r="48%"><stop offset="0%" stop-color="#FCE09B" stop-opacity="0.34"/><stop offset="100%" stop-color="#140B0D" stop-opacity="0"/></radialGradient></defs>
+          <rect width="400" height="500" fill="url(#g6bg)"/><rect width="400" height="500" fill="url(#g6hl)"/>
+          <circle cx="110" cy="150" r="24" fill="#F5B84B" opacity="0.24"/>
+          <circle cx="290" cy="170" r="30" fill="#DFA9A2" opacity="0.26"/>
+          <circle cx="200" cy="120" r="18" fill="#FFF6EB" opacity="0.22"/>
+          <path d="M148 220 L182 220 L173 318 C170 328 158 328 156 318 Z" fill="rgba(252,224,155,0.34)" stroke="#FCE09B" stroke-width="1.8"/>
+          <line x1="165" y1="326" x2="165" y2="394" stroke="#E5C17A" stroke-width="2.2"/>
+          <ellipse cx="165" cy="394" rx="22" ry="6" fill="#E5C17A"/>
+          <path d="M218 232 L252 232 L244 328 C242 336 230 336 227 328 Z" fill="rgba(242,201,190,0.34)" stroke="#F2C9BE" stroke-width="1.8"/>
+          <line x1="235" y1="334" x2="235" y2="394" stroke="#D99B8C" stroke-width="2.2"/>
+          <ellipse cx="235" cy="394" rx="22" ry="6" fill="#D99B8C"/>
         </svg>`
       ];
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(artworks[variant % artworks.length]);
     }
 
-    /* Minimalist Dark-Espresso & Champagne-Gold QR Icon (100% textless) */
+    /* Vibrant Espresso + Amber + Dusty-Rose QR Corner-Finder Graphic (100% textless) */
     function makeQrGraphic() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260">
         <rect width="260" height="260" fill="#FFFFFF"/>
-        <rect x="18" y="18" width="224" height="224" rx="14" fill="none" stroke="#D4B483" stroke-width="2" stroke-dasharray="6 6"/>
-        <rect x="46" y="46" width="52" height="52" rx="6" fill="none" stroke="#2B201A" stroke-width="7"/>
-        <rect x="62" y="62" width="20" height="20" rx="2" fill="#2B201A"/>
-        <rect x="162" y="46" width="52" height="52" rx="6" fill="none" stroke="#2B201A" stroke-width="7"/>
-        <rect x="178" y="62" width="20" height="20" rx="2" fill="#2B201A"/>
-        <rect x="46" y="162" width="52" height="52" rx="6" fill="none" stroke="#2B201A" stroke-width="7"/>
-        <rect x="62" y="178" width="20" height="20" rx="2" fill="#2B201A"/>
-        <rect x="118" y="118" width="24" height="24" rx="4" fill="#B8935A"/>
-        <rect x="166" y="166" width="16" height="16" fill="#2B201A"/>
-        <rect x="192" y="166" width="16" height="16" fill="#2B201A"/>
-        <rect x="166" y="192" width="16" height="16" fill="#2B201A"/>
+        <rect x="18" y="18" width="224" height="224" rx="14" fill="none" stroke="#E5C17A" stroke-width="2" stroke-dasharray="6 6"/>
+        <rect x="46" y="46" width="52" height="52" rx="6" fill="none" stroke="#2B191B" stroke-width="7"/>
+        <rect x="62" y="62" width="20" height="20" rx="2" fill="#4A1E26"/>
+        <rect x="162" y="46" width="52" height="52" rx="6" fill="none" stroke="#2B191B" stroke-width="7"/>
+        <rect x="178" y="62" width="20" height="20" rx="2" fill="#B97270"/>
+        <rect x="46" y="162" width="52" height="52" rx="6" fill="none" stroke="#2B191B" stroke-width="7"/>
+        <rect x="62" y="178" width="20" height="20" rx="2" fill="#C47D22"/>
+        <rect x="118" y="118" width="24" height="24" rx="4" fill="#F5B84B"/>
+        <rect x="166" y="166" width="16" height="16" fill="#2B191B"/>
+        <rect x="192" y="166" width="16" height="16" fill="#4A1E26"/>
+        <rect x="166" y="192" width="16" height="16" fill="#C47D22"/>
       </svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
@@ -1859,22 +2117,23 @@
 
     const audio = new WeddingAudioEngine();
 
-    /* Delicate Floating Champagne-Gold Dust */
+    /* Multi-Hue Floating Bokeh Sparkles (Honey Amber + Blush Rose + Warm Pearl) */
     function initParticles() {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const canvas = document.getElementById("particlesCanvas");
       const ctx = canvas.getContext("2d");
       let w = 0, h = 0;
       const list = [];
+      const colors = ["#F5B84B", "#DFA9A2", "#FFF6EB"];
       function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
       resize();
       window.addEventListener("resize", resize);
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 28; i++) {
         list.push({
           x: Math.random() * w, y: Math.random() * h,
-          r: 1.3 + Math.random() * 2.5, vy: 0.18 + Math.random() * 0.34,
-          vx: (Math.random() - 0.5) * 0.28, a: 0.14 + Math.random() * 0.28,
-          soft: i % 3 === 0
+          r: 1.5 + Math.random() * 2.8, vy: 0.18 + Math.random() * 0.36,
+          vx: (Math.random() - 0.5) * 0.28, a: 0.18 + Math.random() * 0.32,
+          c: colors[i % colors.length]
         });
       }
       function tick() {
@@ -1884,7 +2143,7 @@
           if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
           ctx.save();
           ctx.globalAlpha = p.a;
-          ctx.fillStyle = p.soft ? "#F5E6C8" : "#D4B483";
+          ctx.fillStyle = p.c;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fill();
@@ -1895,7 +2154,6 @@
       tick();
     }
 
-    /* Loaded Media State */
     const loadedGalleryUrls = [];
     let activeGalleryIdx = 0;
     let resolvedQrUrl = null;
