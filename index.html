@@ -122,7 +122,7 @@
       opacity: 0.35;
     }
 
-    /* Style Kartu ringan tanpa animasi box-shadow berat */
+    /* Style Kartu ringan tanpa 'paint' agar cop mohor A&E tidak terpotong */
     .canvas-card {
       position: absolute;
       z-index: 1;
@@ -134,9 +134,10 @@
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
       color: var(--espresso);
       text-align: center;
+      overflow: visible;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      contain: layout style paint;
+      contain: layout style;
     }
 
     .canvas-card.dark {
@@ -159,6 +160,8 @@
     #node-penutup  { left: 500px; top: 1460px; transform: rotate(0deg) translateZ(0);    width: 400px; }
 
     .card-seal {
+      position: relative;
+      z-index: 5;
       width: 40px;
       height: 40px;
       border-radius: 50%;
