@@ -28,8 +28,8 @@
       --font-script: 'Great Vibes', cursive;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-      /* Transisi lebih cepat & responsif di iPhone & Android */
-      --ease-camera: cubic-bezier(0.22, 1, 0.36, 1);
+      /* Easing kamera lembut & aesthetic */
+      --ease-camera: cubic-bezier(0.32, 0.08, 0.24, 1);
     }
 
     *, *::before, *::after {
@@ -74,7 +74,7 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transform: translate3d(0, 0, 0) scale(1);
-      transition: transform 0.85s var(--ease-camera);
+      transition: transform 1.25s var(--ease-camera);
       contain: layout style;
     }
 
@@ -796,7 +796,7 @@
 
       window.addEventListener("load", () => {
         flyTo("overview");
-        setTimeout(() => flyTo(0), 500);
+        setTimeout(() => flyTo(0), 900);
       });
       window.addEventListener("resize", () => flyTo(currentTarget));
 
