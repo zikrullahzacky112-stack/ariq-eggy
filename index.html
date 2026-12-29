@@ -35,6 +35,7 @@
       --shadow-lux: 0 20px 46px rgba(12, 9, 8, 0.42);
       --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-cinematic: cubic-bezier(0.65, 0, 0.35, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,8 +58,12 @@
       position: absolute; inset: 0; width: 100%; height: 100%;
       overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
       opacity: 0; pointer-events: none; visibility: hidden; z-index: 1;
+      will-change: transform, opacity, clip-path, filter;
     }
     .slide.is-active { opacity: 1; pointer-events: auto; visibility: visible; z-index: 10; }
+    .slide.is-leaving { opacity: 1; visibility: visible; pointer-events: none; z-index: 9; }
+    .slide.is-entering { opacity: 1; visibility: visible; pointer-events: none; z-index: 12; }
+
     .slide-body {
       position: relative; z-index: 3; min-height: 100%;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -67,57 +72,128 @@
     .slide-content { width: 100%; text-align: center; }
 
     .s-anim {
-      opacity: 0; transform: translateY(20px) scale(0.98);
-      transition: opacity 0.72s var(--ease-lux), transform 0.72s var(--ease-lux);
+      opacity: 0; transform: translateY(22px) scale(0.96);
+      transition: opacity 0.8s var(--ease-lux), transform 0.8s var(--ease-lux);
       transition-delay: var(--d, 0ms);
     }
     .slide.is-revealed .s-anim { opacity: 1; transform: translateY(0) scale(1); }
 
-    /* GLAMOUR CURTAIN TRANSITION OVERLAY */
-    .glamour-curtain-overlay {
-      position: absolute; inset: 0; z-index: 110; pointer-events: none;
-      overflow: hidden; opacity: 0; visibility: hidden;
+    /* GENTLE FLOAT & SHIMMER */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
-    .glamour-curtain-overlay.is-active { opacity: 1; visibility: visible; }
-    .gc-panel {
-      position: absolute; top: 0; bottom: 0; width: 51%;
-      will-change: transform; transition: transform 0.56s var(--ease-curtain);
-    }
-    .gc-left {
-      left: 0; transform: translate3d(-102%, 0, 0);
-      border-right: 1.5px solid rgba(216, 183, 122, 0.58);
-      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.65);
-      background: repeating-linear-gradient(90deg, rgba(255, 253, 249, 0.03) 0px, rgba(0, 0, 0, 0.16) 28px, rgba(107, 81, 61, 0.16) 56px, rgba(0, 0, 0, 0.2) 84px), linear-gradient(160deg, #0E0A08 0%, #241913 55%, #120E0C 100%);
-    }
-    .gc-right {
-      right: 0; transform: translate3d(102%, 0, 0);
-      border-left: 1.5px solid rgba(216, 183, 122, 0.58);
-      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.65);
-      background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0px, rgba(107, 81, 61, 0.16) 28px, rgba(0, 0, 0, 0.16) 56px, rgba(255, 253, 249, 0.03) 84px), linear-gradient(200deg, #0E0A08 0%, #241913 55%, #120E0C 100%);
-    }
-    .glamour-curtain-overlay.is-closing .gc-left,
-    .glamour-curtain-overlay.is-closing .gc-right { transform: translate3d(0, 0, 0); }
+    .float-slow { animation: gentleFloat 5.2s ease-in-out infinite; }
+    .float-delay { animation: gentleFloat 5.2s ease-in-out 1.4s infinite; }
 
-    .gc-seam {
-      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; z-index: 3; opacity: 0;
-      transform: translateX(-50%);
-      background: linear-gradient(180deg, transparent 0%, #FFFDF9 48%, #EBD3A3 56%, transparent 100%);
-      box-shadow: 0 0 28px 10px rgba(235, 211, 163, 0.8);
+    .shimmer-card { position: relative; overflow: hidden; }
+    .shimmer-card::after {
+      content: ""; position: absolute; top: -50%; left: -120%; width: 55%; height: 200%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 248, 228, 0.22) 50%, transparent 80%);
+      transform: skewX(-20deg); pointer-events: none;
+      animation: cardSweep 7.5s ease-in-out infinite;
     }
-    .glamour-curtain-overlay.is-flash .gc-seam { animation: seamBurst 0.65s var(--ease-lux) forwards; }
-    .gc-badge {
-      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.8);
-      z-index: 4; opacity: 0; text-align: center;
-      font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600;
-      letter-spacing: 0.16em; color: var(--gold-100);
-      transition: opacity 0.28s ease, transform 0.4s var(--ease-lux);
+    @keyframes cardSweep { 0%, 62% { left: -120%; } 100% { left: 165%; } }
+
+    /* =====================================================================
+       TRANSISI KREATIF (TANPA GESER KANAN-KIRI)
+       ===================================================================== */
+
+    /* 1. TIRAI SUTRA VERTIKAL (Beranda <-> Mempelai) */
+    @keyframes curtainRaiseOut {
+      0% { transform: scale(1); filter: brightness(1); opacity: 1; }
+      100% { transform: scale(0.95); filter: brightness(0.5); opacity: 0.2; }
     }
-    .glamour-curtain-overlay.is-closing .gc-badge { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    @keyframes curtainRaiseIn {
+      0% { clip-path: inset(100% 0% 0% 0%); opacity: 1; }
+      100% { clip-path: inset(0% 0% 0% 0%); opacity: 1; }
+    }
+    @keyframes curtainDropOut {
+      0% { clip-path: inset(0% 0% 0% 0%); opacity: 1; }
+      100% { clip-path: inset(100% 0% 0% 0%); opacity: 1; }
+    }
+    @keyframes curtainDropIn {
+      0% { transform: scale(0.95); filter: brightness(0.5); opacity: 0.3; }
+      100% { transform: scale(1); filter: brightness(1); opacity: 1; }
+    }
+    .anim-raise-out { animation: curtainRaiseOut 0.9s var(--ease-cinematic) forwards; }
+    .anim-raise-in { animation: curtainRaiseIn 0.9s var(--ease-curtain) forwards; }
+    .anim-drop-out { animation: curtainDropOut 0.9s var(--ease-curtain) forwards; }
+    .anim-drop-in { animation: curtainDropIn 0.9s var(--ease-cinematic) forwards; }
+
+    /* 2. GOLDEN IRIS BLOOM (Mempelai <-> Acara) */
+    @keyframes irisOut {
+      0% { transform: scale(1); filter: brightness(1); opacity: 1; }
+      100% { transform: scale(1.12); filter: brightness(0.45) blur(4px); opacity: 0.15; }
+    }
+    @keyframes irisIn {
+      0% { clip-path: circle(0% at 50% 50%); opacity: 1; }
+      100% { clip-path: circle(150% at 50% 50%); opacity: 1; }
+    }
+    @keyframes irisCloseOut {
+      0% { clip-path: circle(150% at 50% 50%); opacity: 1; }
+      100% { clip-path: circle(0% at 50% 50%); opacity: 1; }
+    }
+    @keyframes irisCloseIn {
+      0% { transform: scale(1.12); filter: brightness(0.45) blur(4px); opacity: 0.25; }
+      100% { transform: scale(1); filter: brightness(1) blur(0px); opacity: 1; }
+    }
+    .anim-iris-out { animation: irisOut 0.95s var(--ease-cinematic) forwards; }
+    .anim-iris-in { animation: irisIn 0.95s var(--ease-cinematic) forwards; }
+    .anim-iris-close-out { animation: irisCloseOut 0.9s var(--ease-cinematic) forwards; }
+    .anim-iris-close-in { animation: irisCloseIn 0.9s var(--ease-cinematic) forwards; }
+
+    /* 3. DIAMOND REVEAL (Acara <-> Galeri) */
+    @keyframes diamondOut {
+      0% { transform: scale(1); filter: brightness(1); opacity: 1; }
+      100% { transform: scale(0.92); filter: brightness(0.4); opacity: 0.2; }
+    }
+    @keyframes diamondIn {
+      0% { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); opacity: 1; }
+      100% { clip-path: polygon(50% -65%, 165% 50%, 50% 165%, -65% 50%); opacity: 1; }
+    }
+    .anim-diamond-out { animation: diamondOut 0.95s var(--ease-cinematic) forwards; }
+    .anim-diamond-in { animation: diamondIn 0.95s var(--ease-cinematic) forwards; }
+
+    /* 4. SPOTLIGHT CURTAIN DROP (Galeri <-> Kado Digital) */
+    @keyframes spotDropOut {
+      0% { transform: scale(1); filter: brightness(1); opacity: 1; }
+      100% { transform: scale(0.95); filter: brightness(0.4); opacity: 0.2; }
+    }
+    @keyframes spotDropIn {
+      0% { clip-path: inset(0% 0% 100% 0%); opacity: 1; }
+      100% { clip-path: inset(0% 0% 0% 0%); opacity: 1; }
+    }
+    .anim-spot-out { animation: spotDropOut 0.92s var(--ease-cinematic) forwards; }
+    .anim-spot-in { animation: spotDropIn 0.92s var(--ease-curtain) forwards; }
+
+    /* 5. ROYAL VELVET DISSOLVE (Kado <-> Penutup) */
+    @keyframes dissolveOut {
+      0% { opacity: 1; transform: scale(1); filter: blur(0px); }
+      100% { opacity: 0; transform: scale(1.08); filter: blur(6px); }
+    }
+    @keyframes dissolveIn {
+      0% { opacity: 0; transform: scale(0.92); filter: blur(6px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+    }
+    .anim-dissolve-out { animation: dissolveOut 0.92s var(--ease-cinematic) forwards; }
+    .anim-dissolve-in { animation: dissolveIn 0.95s var(--ease-cinematic) forwards; }
+
+    .room-flash {
+      position: absolute; inset: 0; z-index: 95; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(235, 211, 163, 0.45) 0%, rgba(216, 183, 122, 0.1) 45%, transparent 72%);
+    }
+    .room-flash.is-go { animation: flashPulse 0.85s var(--ease-lux) forwards; }
+    @keyframes flashPulse {
+      0% { opacity: 0; transform: scale(0.7); }
+      40% { opacity: 1; transform: scale(1.12); }
+      100% { opacity: 0; transform: scale(1.48); }
+    }
 
     .spark {
       position: absolute; border-radius: 50%; background: var(--gold-100);
-      box-shadow: 0 0 10px rgba(235, 211, 163, 0.95); z-index: 5;
-      animation: sparkFly 0.95s var(--ease-lux) forwards;
+      box-shadow: 0 0 12px rgba(235, 211, 163, 0.98); z-index: 98; pointer-events: none;
+      animation: sparkFly 0.98s var(--ease-lux) forwards;
     }
     @keyframes sparkFly {
       0% { transform: translate(0, 0) scale(1); opacity: 1; }
@@ -153,18 +229,18 @@
     .couple-lockup.hero-size .cname { font-size: clamp(2.05rem, 8.8vw, 2.75rem); }
     .couple-lockup.hero-size .camp { font-size: clamp(1.9rem, 7.6vw, 2.5rem); }
 
-    /* DRAPERY, CHANDELIER, DIVIDER & BOKEH */
+    /* CHANDELIER, DIVIDER & BOKEH + PETALS */
     .chandelier-wrap { position: relative; z-index: 2; display: flex; justify-content: center; margin: 0 auto; pointer-events: none; }
     .chandelier-glow {
-      position: absolute; top: 46%; left: 50%; width: 184px; height: 144px;
+      position: absolute; top: 46%; left: 50%; width: 196px; height: 152px;
       transform: translate(-50%, -50%); border-radius: 50%;
-      background: radial-gradient(circle, rgba(235, 211, 163, 0.34) 0%, rgba(216, 183, 122, 0.1) 46%, transparent 72%);
-      animation: candlePulse 4.6s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(235, 211, 163, 0.38) 0%, rgba(216, 183, 122, 0.12) 46%, transparent 72%);
+      animation: candlePulse 4.2s ease-in-out infinite;
     }
-    .chandelier-svg { position: relative; z-index: 1; width: 112px; height: auto; filter: drop-shadow(0 8px 20px rgba(216, 183, 122, 0.32)); }
+    .chandelier-svg { position: relative; z-index: 1; width: 112px; height: auto; filter: drop-shadow(0 8px 20px rgba(216, 183, 122, 0.35)); }
     @keyframes candlePulse {
-      0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.96); }
-      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+      0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.95); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
     }
 
     .ornament-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px auto; width: 100%; max-width: 220px; }
@@ -176,14 +252,26 @@
     .bokeh-layer { position: absolute; inset: 0; pointer-events: none; z-index: 25; overflow: hidden; }
     .bokeh-dot {
       position: absolute; border-radius: 50%; opacity: 0;
-      background: radial-gradient(circle, rgba(250, 241, 223, 0.78) 0%, rgba(216, 183, 122, 0.34) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(250, 241, 223, 0.85) 0%, rgba(216, 183, 122, 0.36) 45%, transparent 72%);
       animation: floatBokeh linear infinite;
+    }
+    .gold-petal {
+      position: absolute; top: -18px; border-radius: 60% 10% 60% 10%; opacity: 0;
+      background: linear-gradient(135deg, rgba(245, 229, 196, 0.82), rgba(216, 183, 122, 0.45));
+      box-shadow: 0 0 8px rgba(235, 211, 163, 0.45);
+      animation: petalFall linear infinite;
     }
     @keyframes floatBokeh {
       0% { transform: translateY(105vh) scale(0.7); opacity: 0; }
-      18% { opacity: 0.45; }
-      82% { opacity: 0.28; }
-      100% { transform: translateY(-12vh) scale(1.08); opacity: 0; }
+      18% { opacity: 0.5; }
+      82% { opacity: 0.3; }
+      100% { transform: translateY(-12vh) scale(1.1); opacity: 0; }
+    }
+    @keyframes petalFall {
+      0% { transform: translate(0, -5vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.45; }
+      100% { transform: translate(45px, 108vh) rotate(320deg); opacity: 0; }
     }
 
     /* BUTTONS */
@@ -194,18 +282,18 @@
       letter-spacing: 0.03em; text-decoration: none; cursor: pointer; border: none; overflow: hidden;
       transition: transform 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux), background 0.25s ease;
     }
-    .btn:active { transform: scale(0.96); }
+    .btn:active { transform: scale(0.95); }
     .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
     .btn-gold {
       background: var(--gold-grad); color: var(--charcoal);
-      box-shadow: 0 8px 22px rgba(216, 183, 122, 0.28), inset 0 1px 0 rgba(255, 253, 249, 0.55);
+      box-shadow: 0 8px 22px rgba(216, 183, 122, 0.32), inset 0 1px 0 rgba(255, 253, 249, 0.6);
     }
     .btn-gold::after {
       content: ""; position: absolute; top: 0; left: -110%; width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 253, 249, 0.58), transparent);
-      transform: skewX(-22deg); animation: satinSheen 4.4s ease-in-out infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 253, 249, 0.65), transparent);
+      transform: skewX(-22deg); animation: satinSheen 3.8s ease-in-out infinite;
     }
-    @keyframes satinSheen { 0%, 58% { left: -110%; } 100% { left: 165%; } }
+    @keyframes satinSheen { 0%, 55% { left: -110%; } 100% { left: 165%; } }
     .btn-outline-gold { background: rgba(27, 21, 18, 0.45); color: var(--gold-100); border: 1px solid rgba(216, 183, 122, 0.65); }
     .btn-espresso { background: linear-gradient(135deg, #2B211B 0%, #16110E 100%); color: var(--ivory); box-shadow: 0 6px 16px rgba(18, 14, 12, 0.22); }
     .btn-outline-espresso { background: transparent; color: var(--espresso); border: 1px solid var(--taupe-mid); }
@@ -215,7 +303,7 @@
       gap: 10px; margin-top: 22px; width: 100%;
     }
 
-    /* COVER GATE */
+    /* COVER GATE (BUKA TIRAI BELUDRU EMAS) */
     .cover-gate { position: absolute; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; pointer-events: auto; }
     .cover-gate.is-gone { visibility: hidden; pointer-events: none; }
     .gate-curtain { position: absolute; top: 0; bottom: 0; width: 51%; z-index: 1; will-change: transform; transition: transform 1.15s var(--ease-curtain); }
@@ -257,6 +345,7 @@
       box-shadow: 0 0 0 5px rgba(216, 183, 122, 0.12), 0 12px 26px rgba(0, 0, 0, 0.45);
       font-family: var(--font-serif); font-size: 1.36rem; font-weight: 600;
       letter-spacing: 0.08em; color: var(--gold-100);
+      animation: gentleFloat 4.6s ease-in-out infinite;
     }
     .eyebrow { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-200); margin-bottom: 6px; }
     .gate-date { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--taupe-light); margin-top: 2px; }
@@ -264,24 +353,27 @@
     .gate-audience .lead { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--taupe-soft); line-height: 1.5; margin-bottom: 6px; }
     .gate-audience .who { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600; color: var(--ivory); line-height: 1.35; }
 
-    /* AUDIO BUTTON */
-    .audio-btn {
+    /* INDIKATOR MUSIK BERPUTAR (MURNI VISUAL, TIDAK BISA DIMATIKAN) */
+    .music-disc {
       position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; z-index: 65;
-      width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--gold-200); color: var(--gold-100);
+      width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--gold-200); color: var(--gold-100);
       background: linear-gradient(145deg, rgba(43, 30, 22, 0.92), rgba(18, 14, 12, 0.92));
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      opacity: 0; pointer-events: none; transition: opacity 0.6s ease, transform 0.25s ease;
+      opacity: 0; transition: opacity 0.6s ease;
     }
-    .audio-btn.is-visible { opacity: 1; pointer-events: auto; }
-    .audio-btn svg { width: 17px; height: 17px; }
-    .audio-btn.is-playing svg { animation: spinSlow 6s linear infinite; }
-    .audio-btn.is-playing::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid rgba(216, 183, 122, 0.55); animation: ringPulse 2.2s ease-out infinite; }
+    .music-disc.is-visible { opacity: 1; }
+    .music-disc svg { width: 16px; height: 16px; animation: spinSlow 5.5s linear infinite; }
+    .music-disc::before {
+      content: ""; position: absolute; inset: -5px; border-radius: 50%;
+      border: 1px solid rgba(216, 183, 122, 0.55);
+      animation: ringPulse 2.1s ease-out infinite;
+    }
     @keyframes spinSlow { to { transform: rotate(360deg); } }
-    @keyframes ringPulse { 0% { transform: scale(0.92); opacity: 0.75; } 100% { transform: scale(1.28); opacity: 0; } }
+    @keyframes ringPulse { 0% { transform: scale(0.92); opacity: 0.8; } 100% { transform: scale(1.32); opacity: 0; } }
 
-    /* SLIDES */
+    /* SLIDES STYLING */
     .section-title { font-family: var(--font-serif); font-size: 1.86rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.02em; }
     .section-subtitle { font-size: 0.82rem; line-height: 1.56; max-width: 330px; margin: 0 auto; }
 
@@ -352,7 +444,7 @@
     .gallery-tile.has-photo { cursor: pointer; }
     .gallery-tile svg.tile-art { width: 100%; height: 100%; display: block; }
     .gallery-tile img { display: none; width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease-lux); }
-    .gallery-tile.has-photo:hover img { transform: scale(1.06); }
+    .gallery-tile.has-photo:hover img { transform: scale(1.07); }
 
     .sec-kado { background: radial-gradient(circle at 50% 35%, rgba(107, 81, 61, 0.36) 0%, transparent 60%), linear-gradient(180deg, #16110E 0%, #2A1F18 52%, #130F0C 100%); color: var(--ivory); }
     .gift-card {
@@ -423,28 +515,21 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-shell" id="appShell">
     <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
+    <div class="room-flash" id="roomFlash" aria-hidden="true"></div>
 
-    <!-- HANYA TOMBOL AUDIO -->
-    <button type="button" class="audio-btn" id="audioBtn" aria-label="Putar atau jeda musik">
-      <svg id="audioIconPlay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- INDIKATOR MUSIK BERPUTAR (MURNI VISUAL, TIDAK BISA DIMATIKAN) -->
+    <div class="music-disc" id="musicDisc" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>
       </svg>
-      <svg id="audioIconMute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-        <path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-    </button>
-
-    <!-- OVERLAY TIRAI EMAS GLAMOUR -->
-    <div class="glamour-curtain-overlay" id="glamourCurtain" aria-hidden="true">
-      <div class="gc-panel gc-left"></div>
-      <div class="gc-panel gc-right"></div>
-      <div class="gc-seam"></div>
-      <div class="gc-badge">A &amp; E</div>
     </div>
 
-    <!-- COVER GATE -->
+    <!-- AUDIO MULTI-PATH (AUTO-DETECT + AUTOPLAY + LOOP) -->
+    <audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline></audio>
+
+    <!-- COVER GATE (BUKA TIRAI BELUDRU EMAS) -->
     <section class="cover-gate" id="coverGate" aria-label="Sampul Undangan">
       <div class="gate-curtain gate-curtain-left"></div>
       <div class="gate-curtain gate-curtain-right"></div>
@@ -492,7 +577,7 @@
       <section class="slide sec-hero is-active" data-slide="0" id="beranda">
         <div class="slide-body">
           <div class="slide-content">
-            <div class="hero-arch s-anim" style="--d:80ms">
+            <div class="hero-arch shimmer-card float-slow s-anim" style="--d:80ms">
               <p class="eyebrow">The Wedding Of</p>
               <div class="couple-lockup gold-text hero-size">
                 <span class="cname">Ariq Ghufran</span>
@@ -523,7 +608,7 @@
             <p class="salam-ar s-anim" style="--d:60ms">Assalamu&rsquo;alaikum Warahmatullahi Wabarakatuh</p>
             <p class="section-subtitle s-anim" style="--d:120ms">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:</p>
             <div class="couple-cards">
-              <article class="person-card groom s-anim" style="--d:180ms">
+              <article class="person-card groom shimmer-card float-slow s-anim" style="--d:180ms">
                 <div class="portrait-ring">
                   <div class="portrait-circle"><span class="portrait-monogram" id="groomMono">A</span><img id="groomImg" alt="Ariq Ghufran" /></div>
                 </div>
@@ -531,7 +616,7 @@
                 <h2 class="person-name">Ariq Ghufran</h2>
               </article>
               <div class="couple-and s-anim" style="--d:240ms">&amp;</div>
-              <article class="person-card bride s-anim" style="--d:300ms">
+              <article class="person-card bride shimmer-card float-delay s-anim" style="--d:300ms">
                 <div class="portrait-ring">
                   <div class="portrait-circle"><span class="portrait-monogram" id="brideMono">E</span><img id="brideImg" alt="Eggy Fegri" /></div>
                 </div>
@@ -562,15 +647,15 @@
             <div class="ornament-divider s-anim" style="--d:140ms"><span></span></div>
 
             <div class="countdown-grid s-anim" style="--d:180ms" id="countdownGrid">
-              <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Hari</div></div>
-              <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Jam</div></div>
-              <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Menit</div></div>
-              <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Detik</div></div>
+              <div class="cd-box float-slow"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Hari</div></div>
+              <div class="cd-box float-delay"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Jam</div></div>
+              <div class="cd-box float-slow"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Menit</div></div>
+              <div class="cd-box float-delay"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Detik</div></div>
             </div>
             <p class="cd-status" id="cdStatus">Alhamdulillah, rangkaian acara telah tiba.</p>
 
             <div class="event-cards">
-              <article class="event-card akad s-anim" style="--d:240ms">
+              <article class="event-card akad shimmer-card s-anim" style="--d:240ms">
                 <div class="event-head">
                   <div class="event-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="5"></circle><circle cx="15" cy="12" r="5"></circle></svg></div>
                   <h3 class="event-title">Akad Nikah</h3>
@@ -587,7 +672,7 @@
                 </div>
               </article>
 
-              <article class="event-card resepsi s-anim" style="--d:320ms">
+              <article class="event-card resepsi shimmer-card s-anim" style="--d:320ms">
                 <div class="event-head">
                   <div class="event-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.3L12 16.5 5.8 21l2.4-7.3L2 9.2h7.6z"></path></svg></div>
                   <h3 class="event-title">Resepsi Pernikahan</h3>
@@ -648,11 +733,11 @@
             <p class="eyebrow s-anim" style="--d:60ms">Tanda Kasih</p>
             <h2 class="section-title s-anim" style="--d:100ms">Kado Digital</h2>
             <div class="ornament-divider s-anim" style="--d:140ms"><span></span></div>
-            <div class="gift-card s-anim" style="--d:200ms">
+            <div class="gift-card shimmer-card s-anim" style="--d:200ms">
               <h3 class="gift-card-title">Kado Digital (QR)</h3>
               <p class="gift-card-desc">Pindai menggunakan kamera atau aplikasi dompet digital.</p>
               <div class="qr-stage">
-                <div class="qr-frame" id="qrFrame" role="button" tabindex="0" aria-label="Perbesar kode QR">
+                <div class="qr-frame float-slow" id="qrFrame" role="button" tabindex="0" aria-label="Perbesar kode QR">
                   <div class="qr-inner">
                     <img id="qrImg" alt="QRIS Ariq &amp; Eggy" />
                     <div class="qr-placeholder" id="qrPlaceholder">
@@ -697,7 +782,7 @@
       <section class="slide sec-penutup" data-slide="5" id="penutup">
         <div class="slide-body">
           <div class="slide-content">
-            <div class="closing-card s-anim" style="--d:100ms">
+            <div class="closing-card shimmer-card float-slow s-anim" style="--d:100ms">
               <p class="eyebrow">Doa &amp; Penutup</p>
               <p class="footer-note">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
               <p class="footer-salam">Wassalamu&rsquo;alaikum Warahmatullahi Wabarakatuh</p>
@@ -739,6 +824,13 @@
   <script>
     const CONFIG = {
       eventTargetISO: "2027-03-27T08:00:00+07:00",
+      audioCandidates: [
+        "./backsound.mp3",
+        "./Backsound.mp3",
+        "./music/backsound.mp3",
+        "./audio/backsound.mp3",
+        "./backsound.MP3"
+      ],
       groomPhotoCandidates: [
         "./Ariq1.jpeg", "./foto/Ariq1.jpeg", "./images/Ariq1.jpeg",
         "./ariq1.jpeg", "./foto/ariq1.jpeg", "./Ariq1.jpg", "./foto/Ariq1.jpg"
@@ -755,9 +847,6 @@
         "./QrUndangan.jpeg", "./foto/QrUndangan.jpeg", "./images/QrUndangan.jpeg",
         "./qrundangan.jpeg", "./foto/qrundangan.jpeg",
         "./QrUndangan.jpg", "./foto/QrUndangan.jpg", "./QrUndangan.png", "./foto/QrUndangan.png"
-      ],
-      audioCandidates: [
-        "./music/backsound.mp3", "./backsound.mp3", "./audio/backsound.mp3", "./foto/backsound.mp3"
       ]
     };
 
@@ -775,18 +864,66 @@
     }
 
     (function () {
+      const appShell = document.getElementById("appShell");
       const coverGate = document.getElementById("coverGate");
       const openBtn = document.getElementById("openInvitationBtn");
-      const glamourCurtain = document.getElementById("glamourCurtain");
+      const roomFlash = document.getElementById("roomFlash");
       const slides = Array.from(document.querySelectorAll(".slide"));
-      const audioBtn = document.getElementById("audioBtn");
-      const audioIconPlay = document.getElementById("audioIconPlay");
-      const audioIconMute = document.getElementById("audioIconMute");
       const bokehLayer = document.getElementById("bokehLayer");
       const toastEl = document.getElementById("toast");
 
-      let currentIndex = 0, isTransitioning = false, isPlaying = false;
-      let audioEl = null, audioUrl = null;
+      let currentIndex = 0;
+      let isTransitioning = false;
+
+      // === AUDIO AUTO-DETECT MULTI-PATH (SELALU HIDUP, TANPA PAUSE) ===
+      const bgMusic = document.getElementById("bgMusic");
+      const musicDisc = document.getElementById("musicDisc");
+      let audioIdx = 0;
+
+      function setAudioCandidate(idx) {
+        if (idx >= CONFIG.audioCandidates.length) return;
+        audioIdx = idx;
+        bgMusic.src = CONFIG.audioCandidates[idx];
+        bgMusic.load();
+      }
+
+      bgMusic.addEventListener("error", () => {
+        if (audioIdx + 1 < CONFIG.audioCandidates.length) {
+          setAudioCandidate(audioIdx + 1);
+          forcePlayAudio();
+        }
+      });
+
+      setAudioCandidate(0);
+
+      function forcePlayAudio() {
+        if (!bgMusic || !bgMusic.src) return;
+        bgMusic.volume = 0.85;
+        bgMusic.muted = false;
+        const p = bgMusic.play();
+        if (p !== undefined) {
+          p.then(() => {
+            musicDisc.classList.add("is-visible");
+          }).catch(() => {});
+        }
+      }
+
+      window.addEventListener("load", forcePlayAudio);
+
+      ["click", "touchstart", "pointerdown", "scroll"].forEach((evt) => {
+        window.addEventListener(evt, () => {
+          if (bgMusic && bgMusic.paused) forcePlayAudio();
+        }, { passive: true });
+      });
+
+      bgMusic.addEventListener("pause", () => {
+        setTimeout(() => {
+          if (!document.hidden) forcePlayAudio();
+        }, 120);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && bgMusic && bgMusic.paused) forcePlayAudio();
+      });
 
       // Nama tamu dari URL (?to=Nama+Tamu)
       const params = new URLSearchParams(window.location.search);
@@ -800,7 +937,7 @@
         showToast._t = setTimeout(() => toastEl.classList.remove("is-show"), 2200);
       }
 
-      // Copy tombol alamat
+      // Copy alamat
       document.querySelectorAll("[data-copy]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const text = btn.getAttribute("data-copy");
@@ -812,7 +949,7 @@
         });
       });
 
-      // Bokeh emas
+      // Bokeh emas melayang ke atas
       for (let i = 0; i < 16; i++) {
         const dot = document.createElement("span");
         dot.className = "bokeh-dot";
@@ -820,9 +957,22 @@
         dot.style.width = `${size}px`;
         dot.style.height = `${size}px`;
         dot.style.left = `${Math.random() * 100}%`;
-        dot.style.animationDuration = `${9 + Math.random() * 11}s`;
-        dot.style.animationDelay = `${Math.random() * 10}s`;
+        dot.style.animationDuration = `${8 + Math.random() * 10}s`;
+        dot.style.animationDelay = `${Math.random() * 9}s`;
         bokehLayer.appendChild(dot);
+      }
+
+      // Kelopak emas lembut jatuh dari atas
+      for (let i = 0; i < 9; i++) {
+        const petal = document.createElement("span");
+        petal.className = "gold-petal";
+        const size = 6 + Math.random() * 6;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 1.3}px`;
+        petal.style.left = `${Math.random() * 95}%`;
+        petal.style.animationDuration = `${11 + Math.random() * 9}s`;
+        petal.style.animationDelay = `${Math.random() * 10}s`;
+        bokehLayer.appendChild(petal);
       }
 
       function spawnSparks(container, count = 24) {
@@ -831,7 +981,7 @@
           sp.className = "spark";
           const size = 2.5 + Math.random() * 4.5;
           const angle = Math.random() * Math.PI * 2;
-          const dist = 70 + Math.random() * 165;
+          const dist = 70 + Math.random() * 175;
           sp.style.width = `${size}px`;
           sp.style.height = `${size}px`;
           sp.style.left = "50%";
@@ -839,95 +989,93 @@
           sp.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
           sp.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
           container.appendChild(sp);
-          setTimeout(() => sp.remove(), 1000);
+          setTimeout(() => sp.remove(), 1020);
         }
       }
 
-      // Auto-detect musik
-      (function detectAudio(list) {
-        let idx = 0;
-        const next = () => {
-          if (idx >= list.length) return;
-          const url = list[idx++];
-          const a = new Audio();
-          let done = false;
-          const finish = (ok) => {
-            if (done) return;
-            done = true; a.oncanplay = null; a.onerror = null;
-            if (ok) audioUrl = url; else next();
-          };
-          a.preload = "metadata";
-          a.oncanplay = () => finish(true);
-          a.onerror = () => finish(false);
-          setTimeout(() => finish(false), 1800);
-          a.src = url;
-        };
-        next();
-      })(CONFIG.audioCandidates);
-
-      function syncAudioUI() {
-        audioBtn.classList.toggle("is-playing", isPlaying);
-        audioIconPlay.style.display = isPlaying ? "block" : "none";
-        audioIconMute.style.display = isPlaying ? "none" : "block";
+      function triggerRoomFlash() {
+        roomFlash.classList.remove("is-go");
+        void roomFlash.offsetWidth;
+        roomFlash.classList.add("is-go");
       }
 
-      function playAudio() {
-        if (!audioUrl) return;
-        if (!audioEl) { audioEl = new Audio(audioUrl); audioEl.loop = true; audioEl.volume = 0.72; }
-        audioEl.play().then(() => { isPlaying = true; syncAudioUI(); }).catch(() => {});
-      }
-
-      audioBtn.addEventListener("click", () => {
-        if (!audioUrl) { showToast("File backsound.mp3 belum ditemukan."); return; }
-        if (isPlaying && audioEl) { audioEl.pause(); isPlaying = false; syncAudioUI(); }
-        else playAudio();
-      });
-
-      // Buka undangan (Cover Gate -> Slide 1)
+      // Buka undangan (TIRAI BELUDRU EMAS)
       openBtn.addEventListener("click", () => {
         if (coverGate.classList.contains("is-opening")) return;
+        forcePlayAudio();
         coverGate.classList.add("is-opening");
-        spawnSparks(coverGate, 28);
-        audioBtn.classList.add("is-visible");
-        playAudio();
+        spawnSparks(coverGate, 34);
+        musicDisc.classList.add("is-visible");
         slides[0].classList.add("is-active");
         setTimeout(() => slides[0].classList.add("is-revealed"), 320);
         setTimeout(() => coverGate.classList.add("is-gone"), 1200);
       });
 
-      // Pindah slide dengan tirai emas glamour
-      function goToSlideGlamour(targetIndex) {
+      // TRANSISI KREATIF (TIDAK ADA GESER KANAN-KIRI)
+      function getTransitionClasses(from, to) {
+        const isFwd = to > from;
+        const pair = Math.min(from, to);
+
+        if (Math.abs(to - from) > 1) {
+          return { outCls: "anim-dissolve-out", inCls: "anim-dissolve-in", duration: 920 };
+        }
+        if (pair === 0) {
+          // 0 <-> 1 : Tirai Sutra Vertikal (Naik / Turun)
+          return isFwd
+            ? { outCls: "anim-raise-out", inCls: "anim-raise-in", duration: 920 }
+            : { outCls: "anim-drop-out", inCls: "anim-drop-in", duration: 920 };
+        }
+        if (pair === 1) {
+          // 1 <-> 2 : Golden Iris Bloom
+          return isFwd
+            ? { outCls: "anim-iris-out", inCls: "anim-iris-in", duration: 960 }
+            : { outCls: "anim-iris-close-out", inCls: "anim-iris-close-in", duration: 910 };
+        }
+        if (pair === 2) {
+          // 2 <-> 3 : Diamond Reveal
+          return isFwd
+            ? { outCls: "anim-diamond-out", inCls: "anim-diamond-in", duration: 960 }
+            : { outCls: "anim-dissolve-out", inCls: "anim-dissolve-in", duration: 920 };
+        }
+        if (pair === 3) {
+          // 3 <-> 4 : Spotlight Curtain Drop
+          return isFwd
+            ? { outCls: "anim-spot-out", inCls: "anim-spot-in", duration: 940 }
+            : { outCls: "anim-raise-out", inCls: "anim-raise-in", duration: 920 };
+        }
+        // 4 <-> 5 : Royal Velvet Dissolve
+        return { outCls: "anim-dissolve-out", inCls: "anim-dissolve-in", duration: 940 };
+      }
+
+      function goToSlideCreative(targetIndex) {
         if (isTransitioning || targetIndex === currentIndex || targetIndex < 0 || targetIndex >= slides.length) return;
         isTransitioning = true;
 
-        glamourCurtain.classList.add("is-active");
-        glamourCurtain.classList.remove("is-flash");
-        void glamourCurtain.offsetWidth;
-        glamourCurtain.classList.add("is-closing");
+        const outSlide = slides[currentIndex];
+        const inSlide = slides[targetIndex];
+        const { outCls, inCls, duration } = getTransitionClasses(currentIndex, targetIndex);
+
+        inSlide.scrollTop = 0;
+        outSlide.classList.remove("is-revealed");
+        outSlide.classList.add("is-leaving", outCls);
+        inSlide.classList.add("is-entering", inCls);
+
+        triggerRoomFlash();
+        spawnSparks(appShell, 22);
+
+        setTimeout(() => inSlide.classList.add("is-revealed"), Math.round(duration * 0.4));
 
         setTimeout(() => {
-          slides[currentIndex].classList.remove("is-active", "is-revealed");
+          outSlide.classList.remove("is-active", "is-leaving", outCls);
+          inSlide.classList.remove("is-entering", inCls);
+          inSlide.classList.add("is-active");
           currentIndex = targetIndex;
-          slides[currentIndex].scrollTop = 0;
-          slides[currentIndex].classList.add("is-active");
-
-          glamourCurtain.classList.add("is-flash");
-          spawnSparks(glamourCurtain, 22);
-
-          setTimeout(() => {
-            glamourCurtain.classList.remove("is-closing");
-            setTimeout(() => slides[currentIndex].classList.add("is-revealed"), 180);
-          }, 220);
-
-          setTimeout(() => {
-            glamourCurtain.classList.remove("is-active", "is-flash");
-            isTransitioning = false;
-          }, 860);
-        }, 560);
+          isTransitioning = false;
+        }, duration);
       }
 
       document.querySelectorAll("[data-goto]").forEach((btn) => {
-        btn.addEventListener("click", () => goToSlideGlamour(parseInt(btn.getAttribute("data-goto"), 10)));
+        btn.addEventListener("click", () => goToSlideCreative(parseInt(btn.getAttribute("data-goto"), 10)));
       });
 
       // Countdown ke 27 Maret 2027 08:00 WIB
